@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squash Ball Tracking</title>
+<meta name="description" content="Documentation of a computer-vision system that finds and follows the ball in squash match video. Prepared for Incedo by Sanjay Kumar, with 3D work by Amudhan Manimaran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Cpath d='M4 22h24M16 22v8' stroke='%23c8323a' stroke-width='2'/%3E%3Ccircle cx='20' cy='11' r='4' fill='%23f2efe7'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="notice" id="notice" role="note">
+  <p><b>Temporary public access.</b> This repository is public for a short period so our mentor can review this documentation. It will be made private again afterwards, and any future public release will be decided only after formal communication from Incedo. <a href="#/about">Details</a></p>
+  <button type="button" aria-label="Dismiss notice" id="noticeClose">×</button>
+</div>
+
+<header class="masthead">
+  <div class="wrap mast-row">
+    <a class="brand" href="#/overview" aria-label="Squash Ball Tracking, home">
+      <svg class="brand-mark" viewBox="0 0 40 28" aria-hidden="true"><path d="M1 20h38M20 20v8M1 9h38" /><circle cx="27" cy="13" r="3.4"/></svg>
+      <span><b>Squash Ball Tracking</b><small>Computer vision · prepared for Incedo</small></span>
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme"><span class="sun">Light</span><span class="moon">Dark</span></button>
+  </div>
+  <nav class="tabs wrap" aria-label="Sections">
+    <div class="tabs-track" role="tablist">
+      <a role="tab" href="#/overview" data-tab="overview">Overview</a>
+      <a role="tab" href="#/problem" data-tab="problem">The problem</a>
+      <a role="tab" href="#/how" data-tab="how">How it works</a>
+      <a role="tab" href="#/results" data-tab="results">Results</a>
+      <a role="tab" href="#/videos" data-tab="videos">Videos</a>
+      <a role="tab" href="#/3d" data-tab="3d">3D view</a>
+      <a role="tab" href="#/technical" data-tab="technical">Technical</a>
+      <a role="tab" href="#/about" data-tab="about">About</a>
+      <span class="tabs-ink" aria-hidden="true"></span>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ================================================================ OVERVIEW -->
+<section class="page" data-page="overview">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <p class="kicker">Squash ball detection · TrackNetV1 · 2026</p>
+      <h1>Teaching a computer to follow a 40&nbsp;mm ball through a squash match</h1>
+      <p class="lede">We took a ball-tracking model that worked on a single match and rebuilt how it learns. It now marks where the ball is, frame by frame, on courts it has never seen, at the same speed as before.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#/videos">Watch the videos</a>
+        <a class="btn" href="#/how">How it works, in plain words</a>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <div class="player" data-video="reel"></div>
+      <figcaption>84-second highlight: the original model and our final model (v5) on the same footage. The green ring is where a person marked the ball.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" id="heroStats"></div>
+  </div>
+
+  <div class="wrap two-col sep">
+    <div>
+      <h2 class="h-sec">The short version</h2>
+      <p>Coaches, broadcasters and analysts all want to know where the ball went: how fast, where it bounced, who hit it. Watching that by hand is slow, so we use a computer-vision model, a program that learns to recognise things in images from examples.</p>
+      <p>Our starting point found the ball well on the one match it had learned from. On a white court it found <b>nothing</b>, and on a glass court it kept mistaking lights for the ball. We fixed that with better data, a smarter way of choosing the ball, and by teaching the system where the court lines are.</p>
+    </div>
+    <div class="cards4">
+      <a class="mini-card" href="#/problem"><span class="n">01</span><b>Why it's hard</b><span>Tiny, blurred, often hidden, and every court looks different.</span></a>
+      <a class="mini-card" href="#/how"><span class="n">02</span><b>How it works</b><span>Three frames in, a "heat map" out, then the path is followed.</span></a>
+      <a class="mini-card" href="#/results"><span class="n">03</span><b>What improved</b><span>Six versions, each measured on footage it never trained on.</span></a>
+      <a class="mini-card" href="#/3d"><span class="n">04</span><b>Into 3D</b><span>From flat video to the ball's path in a real-size court.</span></a>
+    </div>
+  </div>
+
+  <div class="wrap sep">
+    <h2 class="h-sec">At a glance</h2>
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>Find the squash ball in every frame of match video</dd></div>
+      <div><dt>Prepared for</dt><dd>Incedo</dd></div>
+      <div><dt>Model</dt><dd>TrackNetV1, 9.9 million learned numbers ("parameters")</dd></div>
+      <div><dt>Data</dt><dd>Match video frames and photos where people marked the ball, plus court-line photos</dd></div>
+      <div><dt>Main score</dt><dd>F1: how often it finds the ball in the right place without false alarms</dd></div>
+      <div><dt>Speed</dt><dd>About 16 ms per frame on a laptop graphics card</dd></div>
+      <div><dt>Built by</dt><dd>Sanjay Kumar (ball detection) · Amudhan Manimaran (3D pipeline)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================================================================ PROBLEM -->
+<section class="page" data-page="problem">
+  <div class="wrap page-head">
+    <p class="kicker">Chapter 1</p>
+    <h1>Why finding a squash ball is hard</h1>
+    <p class="lede">In a full-HD broadcast the ball covers only a handful of pixels. It moves fast enough to smear into a streak, and players hide it constantly.</p>
+  </div>
+  <div class="wrap">
+    <figure class="wide-fig">
+      <img src="media/howitworks/full_frame.jpg" alt="A broadcast frame of a squash match with the small ball circled" loading="lazy">
+      <figcaption>A real frame from our test footage. The ball is inside the yellow circle. Everything else in the picture is something the model must learn to ignore.</figcaption>
+    </figure>
+    <div class="grid3">
+      <article class="card-plain"><h3>Tiny and fast</h3><p>The ball is 40 mm across. In a 1920×1080 frame that's a few pixels, often stretched into a blur because it moves faster than the camera can freeze.</p></article>
+      <article class="card-plain"><h3>Hidden a lot</h3><p>Two players and two rackets move around it all the time, so the ball disappears and comes back many times in every rally.</p></article>
+      <article class="card-plain"><h3>Look-alikes everywhere</h3><p>Ceiling lights, reflections on the glass, logos, shoes and court-line crossings can all look like a small bright dot.</p></article>
+      <article class="card-plain"><h3>Every court is different</h3><p>Glass courts, dark arenas and white club courts. On a white wall the ball looks <i>dark</i>, the opposite of what the original model had learned.</p></article>
+      <article class="card-plain"><h3>Few examples</h3><p>The original model learned from just 1,440 marked frames of one match. A model only knows what it has been shown.</p></article>
+      <article class="card-plain"><h3>Must be quick</h3><p>To be useful live, every frame has to be processed faster than the video plays.</p></article>
+    </div>
+    <div class="callout">
+      <h3>Where the original model stood</h3>
+      <p>On the match it learned from, it found the ball very well: a score of <b data-k="orig_burst6"></b>. On a white court it had never seen, it scored <b data-k="orig_white"></b>, and on a blue glass court <b data-k="orig_glass"></b>. Our mentor's question was simple: <i>is it robust?</i> It wasn't. The rest of this site is how we changed that, and how we checked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ HOW -->
+<section class="page" data-page="how">
+  <div class="wrap page-head">
+    <p class="kicker">Chapter 2</p>
+    <h1>How it works, in plain words</h1>
+    <p class="lede">These pictures come from a real run of the final model on a clip it was never trained on.</p>
+  </div>
+  <div class="wrap">
+    <ol class="steps">
+      <li class="step">
+        <div class="step-copy"><span class="step-n">1</span><h3>Look at three frames in a row</h3>
+          <p>A single photo is ambiguous: a light and a ball can look identical. Three frames in a row show <b>movement</b>, and the ball is the small thing that moves fast. The model always looks at the previous, current and next frame together.</p></div>
+        <div class="step-media triple"><img src="media/howitworks/frame_0.jpg" alt="Frame before" loading="lazy"><img src="media/howitworks/frame_1.jpg" alt="Current frame" loading="lazy"><img src="media/howitworks/frame_2.jpg" alt="Frame after" loading="lazy"></div>
+      </li>
+      <li class="step">
+        <div class="step-copy"><span class="step-n">2</span><h3>Paint a "heat map"</h3>
+          <p>For every spot in the picture, the model estimates how likely it is to be the ball. Bright means "very likely". This is the model's actual output. Most of the image is dark, with one hot spot.</p></div>
+        <div class="step-media"><img src="media/howitworks/heatmap.jpg" alt="Heat map produced by the model, one bright spot" loading="lazy"></div>
+      </li>
+      <li class="step">
+        <div class="step-copy"><span class="step-n">3</span><h3>Pick the right hot spot</h3>
+          <p>Instead of trusting only the brightest spot, we keep the top five candidates. Anything that stays in the same place frame after frame, like a light or a logo, is ignored, because a ball in play never sits still for long.</p></div>
+        <div class="step-media"><img src="media/howitworks/result.jpg" alt="The chosen ball position circled on the frame" loading="lazy"></div>
+      </li>
+      <li class="step">
+        <div class="step-copy"><span class="step-n">4</span><h3>Follow the path</h3>
+          <p>A tracker connects the dots into a flight path. It removes points that don't fit, and fills short gaps when the ball is hidden behind a player. Filled-in points are drawn differently and are <b>never</b> counted as "found" in our scores.</p></div>
+        <div class="step-media legend-box">
+          <div><i class="lg dot"></i><span><b>Dot</b>: the ball was found in this frame</span></div>
+          <div><i class="lg ring"></i><span><b>Ring or diamond</b>: estimated position while the ball is hidden</span></div>
+          <div><i class="lg trail"></i><span><b>Trail</b>: where the ball just came from</span></div>
+          <div><i class="lg truth"></i><span><b>Green ring</b> (test videos only): where a person marked the ball</span></div>
+        </div>
+      </li>
+    </ol>
+    <div class="callout">
+      <h3>The extra idea: teach it where the court lines are</h3>
+      <p>Court lines and line crossings often fool ball detectors. We trained a second, small model to find the court markings from photos where people had marked the court's corners and lines. During training, a "ball" guess on a line with no ball there now counts as a bigger mistake.</p>
+      <p>But the ball <i>does</i> land on lines, and those are the moments that matter most (in or out). So a real ball on a line is always kept as a ball, and we showed those cases to the model twice as often. Knowing where the court is also opens the way to 3D tracking, finding the players and spotting each shot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ RESULTS -->
+<section class="page" data-page="results">
+  <div class="wrap page-head">
+    <p class="kicker">Chapter 3</p>
+    <h1>What improved, and how we know</h1>
+    <p class="lede">Every number here comes from footage the model was <b>not</b> trained on, compared against positions marked by people.</p>
+  </div>
+  <div class="wrap">
+    <div class="explain">
+      <div><h3>What counts as "found"</h3><p>A guess counts only if it lands within about 19 pixels of where a person marked the ball on a full-HD frame. That's roughly the ball's own size on screen.</p></div>
+      <div><h3>The score (F1)</h3><p>One number from 0 to 100% that rewards finding the ball <i>and</i> punishes false alarms. A model that guesses everywhere scores badly; so does one that never guesses.</p></div>
+      <div><h3>Fair testing</h3><p>The test footage was kept away from training. New test photos were checked by image fingerprint against all 9,706 training frames, so none had been seen before.</p></div>
+    </div>
+
+    <h2 class="h-sec">Original model vs final model (v5)</h2>
+    <div class="chart-legend"><span><i class="sw orig"></i>Original</span><span><i class="sw v5"></i>v5 (final)</span><span class="muted">F1 score, higher is better</span></div>
+    <div class="bars" id="barsMain" role="img" aria-label="Paired bar chart of F1 score for the original model and v5 on eight test sets"></div>
+    <p class="note-small">Video clips use the full tracking pipeline and count only real detections. Still photos use a single guess per image; every version scores lower on photos, because the model relies on movement.</p>
+
+    <h2 class="h-sec">Six versions, one step at a time</h2>
+    <div class="timeline" id="timeline"></div>
+
+    <div class="grid2 sep">
+      <div class="card-plain">
+        <h3>Same speed, all versions</h3>
+        <p>We never changed the model's design, only what and how it learned. So every version runs at about <b data-k="lat_v5"></b> per frame on a laptop graphics card (RTX 4050), roughly <b data-k="fps_v5"></b>. Broadcast video is 30–60 frames per second.</p>
+      </div>
+      <div class="card-plain">
+        <h3>On 20 real match videos</h3>
+        <p>These have no human marks, so they show behaviour rather than accuracy. The share of frames where a ball was found rose from <b data-k="bc_orig"></b> to <b data-k="bc_v5"></b>. Outputs stuck on a fixed spot, such as a light, fell from <b data-k="stuck_orig"></b> to <b data-k="stuck_v5"></b>.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h3>What is not solved yet</h3>
+      <ul>
+        <li>White courts are much better but not solved: about <b data-k="v5_white"></b> on a full white-court match the model never saw. The fix is more marked white-court video.</li>
+        <li>Version v4b is slightly better than v5 on that one white-court video. We picked v5 because it was better on our validation check and on most test sets, not on a single number.</li>
+        <li>Very different cameras, such as an overhead ceiling camera, are outside what the model has learned.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ VIDEOS -->
+<section class="page" data-page="videos">
+  <div class="wrap page-head">
+    <p class="kicker">Chapter 4</p>
+    <h1>See it for yourself: 50 rendered videos</h1>
+    <p class="lede">Click any video to watch it full size. <span class="muted">Esc closes; the arrow keys move to the next or previous video.</span></p>
+  </div>
+  <div class="wrap">
+    <div class="seg" role="tablist" data-seg="videos">
+      <button role="tab" data-sub="highlights">Highlights</button>
+      <button role="tab" data-sub="proof">Against the true ball</button>
+      <button role="tab" data-sub="labelled">26 marked clips</button>
+      <button role="tab" data-sub="matches">20 match videos</button>
+      <button role="tab" data-sub="extra">Extra footage</button>
+    </div>
+
+    <div class="sub" data-subpage="highlights">
+      <div class="legend-inline"><span><i class="lg truth"></i>green ring = where a person marked the ball</span><span><i class="lg dot"></i>dot = found</span><span><i class="lg ring"></i>diamond = estimated</span></div>
+      <div class="gallery big" id="galHighlights"></div>
+    </div>
+    <div class="sub" data-subpage="proof">
+      <p>Each quadrant is one version of the model on exactly the same frames. The counter in each corner shows how many times that version had the ball in the right place.</p>
+      <div class="gallery" id="galProof"></div>
+    </div>
+    <div class="sub" data-subpage="labelled">
+      <p>Original (left) and v5 (right) on clips where every frame has a person's mark. <b id="labWins"></b> The numbers under each clip count that clip only. The on-screen counter runs over the whole source match.</p>
+      <div class="chips" id="labChips"></div>
+      <div class="gallery" id="galLabelled"></div>
+    </div>
+    <div class="sub" data-subpage="matches">
+      <p>Twenty broadcast match videos (<span id="bcFrames"></span> frames). Each grid shows Original, v2, v3 and v5 on the same rally. These have no human marks, so the numbers describe behaviour, not accuracy.</p>
+      <div class="chips" id="matchChips"><button class="on" data-view="compare">Side by side (4 versions)</button><button data-view="v5">Final model only</button></div>
+      <div class="gallery" id="galMatches"></div>
+    </div>
+    <div class="sub" data-subpage="extra">
+      <div class="callout warn compact"><p><b>Read with care.</b> Two clips come from an overhead ceiling camera where the ball is 2–3 pixels. Many of v5's "detections" there are false (for example, at the image edge): this is a stress test outside what the model learned, not evidence. The two 15-second bursts come from the same match the original model trained on, so both models do well there.</p></div>
+      <div class="gallery" id="galExtra"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ 3D -->
+<section class="page" data-page="3d">
+  <div class="wrap page-head">
+    <p class="kicker">Chapter 5 · 3D pipeline by Amudhan Manimaran</p>
+    <h1>From flat video to a ball flying through a real court</h1>
+    <p class="lede">A video is flat, but the ball moves in three dimensions. This step works out the ball's real position in metres (across, up and deep) from a single camera.</p>
+  </div>
+  <div class="wrap">
+    <figure class="wide-fig"><div class="player" data-video="threed.burst1"></div>
+      <figcaption>Our v5 ball positions turned into 3D. The label beside the ball shows its position in metres: X across, Y height, Z distance from the front wall.</figcaption></figure>
+
+    <div class="grid3 sep">
+      <article class="card-plain"><h3>1 · Measure the camera</h3><p>A few points with known real positions, such as the court corners and the T, are marked in the picture. From those, the system works out where the camera stands and how it's zoomed.</p></article>
+      <article class="card-plain"><h3>2 · Split the rally into flights</h3><p>Every hit or bounce starts a new flight. The path is cut wherever the ball suddenly changes direction.</p></article>
+      <article class="card-plain"><h3>3 · Let physics fill the depth</h3><p>For each flight, it finds the 3D throw that, with gravity and air drag, would appear exactly where the ball was seen. It also tries "bounced off the floor" and "off the front wall", and keeps the best fit.</p></article>
+    </div>
+
+    <div class="frame-3d">
+      <div class="frame-3d-head"><h3>Interactive 3D court</h3><span class="muted">Drag to rotate, scroll to zoom</span></div>
+      <div class="frame-3d-body" id="traj3d"><button class="btn primary" id="load3d" type="button">Load the 3D court (5 MB)</button></div>
+    </div>
+
+    <div class="grid2 sep">
+      <div class="card-plain"><h3>What we checked</h3><p>Part of this clip overlaps footage where people marked the ball. With the camera measurement corrected, <b data-k="td_within"></b> of the 3D points land on the true ball when projected back into the picture, with a typical miss of <b data-k="td_err"></b>.</p></div>
+      <div class="card-plain"><h3>What comes next</h3><p>Today the camera points are marked by hand, and they only fit one camera zoom. Our court-line model can find them automatically for every shot. That is the bridge to 3D on any broadcast, and to placing the players on the court.</p></div>
+    </div>
+    <p class="more"><a href="#/technical/threed">Technical details of the 3D pipeline →</a></p>
+  </div>
+</section>
+
+<!-- ================================================================ TECHNICAL -->
+<section class="page" data-page="technical">
+  <div class="wrap page-head">
+    <p class="kicker">For engineers</p>
+    <h1>Technical documentation</h1>
+    <p class="lede">The same work, with the details: the model, the pipeline, the training, the data, how we evaluated, and the 3D maths.</p>
+  </div>
+  <div class="wrap tech">
+    <div class="seg" role="tablist" data-seg="technical">
+      <button role="tab" data-sub="pipeline">Pipeline</button>
+      <button role="tab" data-sub="training">Training</button>
+      <button role="tab" data-sub="datasets">Datasets</button>
+      <button role="tab" data-sub="evaluation">Evaluation</button>
+      <button role="tab" data-sub="framelevel">Frame-level</button>
+      <button role="tab" data-sub="court">Court model</button>
+      <button role="tab" data-sub="threed">3D pipeline</button>
+      <button role="tab" data-sub="roadmap">Roadmap</button>
+    </div>
+
+    <div class="sub prose" data-subpage="pipeline">
+      <h2>Inference pipeline</h2>
+      <div class="flow"><span>frames t−1, t, t+1</span><span>TrackNetV1 → heat map 512×288</span><span>top-5 peaks, sub-pixel</span><span>static-spot suppressor</span><span>α-β tracker</span><span>fixed-lag refinement</span><span>overlay + CSV</span></div>
+      <h3>Model</h3>
+      <p>TrackNetV1: a VGG-style encoder–decoder that takes 3 stacked RGB frames (9 channels, 512×288) and outputs a per-pixel ball probability. It has 9.88 M parameters and runs in fp16 with channels-last memory on CUDA. The architecture is unchanged from the original; every improvement came from data, loss and post-processing.</p>
+      <h3>Post-processing</h3>
+      <ul>
+        <li><b>Candidates.</b> Max-pool NMS keeps the top-5 peaks, each refined to a sub-pixel centroid over the upper half of the peak. Near-duplicate tied peaks are removed.</li>
+        <li><b>Static-spot suppressor.</b> An exponential moving average of the coarse response per 36×64 cell. A candidate is rejected when its cell's EMA from before this frame exceeds ratio × its score. It decides on persistence, never on brightness.</li>
+        <li><b>Tracker.</b> An α-β filter. Each candidate is gated against both the constant-velocity prediction and the last position, because the ball reverses violently off walls and rackets. Start and keep thresholds use hysteresis, very confident detections start a track immediately, and the track coasts for a few frames through occlusion.</li>
+        <li><b>Refinement (4-frame look-ahead).</b> A two-sided outlier test fits a polynomial to the inliers before and after each point. A point that matches neither side is dropped, then rescued by another candidate on the path or re-filled by a degree-2 (gravity) fit. Long static runs are removed. Interpolated points are flagged and excluded from detection metrics.</li>
+      </ul>
+      <h3>Latency</h3>
+      <p>Measured on an RTX 4050 laptop GPU over 400 decoded 1080p frames. The figure covers upload + resize + network + peak extraction, and excludes video decode and encode.</p>
+      <div class="table-wrap"><table id="tblLatency"></table></div>
+      <p>The full pipeline, with tracker and refinement, takes 18–20 ms per frame (about 50 FPS) and uses 182 MB of GPU memory. Refinement adds 4 frames of delay (67 ms at 60 FPS). With 1080p decoding and annotated video writing, end-to-end speed is 18–37 FPS, because video encoding becomes the limit.</p>
+    </div>
+
+    <div class="sub prose" data-subpage="training">
+      <h2>Training</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Version</th><th>Starts from</th><th>Change</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Original</td><td>—</td><td>TrackNetV1 trained on bursts 1–4 of one match</td><td>Baseline</td></tr>
+          <tr><td>v2</td><td>Original</td><td>Outside-court hard negatives (loss only outside a court polygon on unlabelled frames) + augmentation</td><td>Lights and crowd fired as balls</td></tr>
+          <tr><td>v3</td><td>Original</td><td>+ 3 venues rebuilt from Roboflow frame sequences (London Classic, blue glass); 12 epochs</td><td>Only one venue in training</td></tr>
+          <tr><td>v4a</td><td>v3</td><td>+ white/club-court sequences from TF exports; lr 3e-5</td><td>White courts at 0–6%</td></tr>
+          <tr><td>v4b</td><td>v3</td><td>+ 3,420 labelled stills fed as (f,f,f), sampled at ~15% (<code>split_weights</code>)</td><td>White-court appearance; stills have no motion cue, hence the cap</td></tr>
+          <tr><td><b>v5</b></td><td>v4b</td><td>+ CourtNet line penalty (<code>court_line_weight 1.0</code>) and ball-on-marking oversampling ×2; lr 2e-5; best epoch 7 of 10</td><td>Line false positives; balls on lines must stay positive</td></tr>
+        </tbody></table></div>
+      <h3>Loss and sampling</h3>
+      <ul>
+        <li><b>Weighted BCE</b>: mean((1 + 10·target) · BCE), computed from logits in fp32 so it stays stable under mixed precision, with a per-pixel loss mask (0 = unsupervised).</li>
+        <li><b>Court-line weighting</b>: mask × (1 + w) on CourtNet marking pixels. Pixels where the target is ≥ 0.1 (the ball) are reset to the plain weight, so a ball on a line is never penalised.</li>
+        <li><b>Weighted sampling</b>: 3,000 samples drawn per epoch with replacement. The pool for v4b/v5 is 7,922 samples (6,714 with a ball, 1,208 without).</li>
+      </ul>
+      <h3>Temporally consistent augmentation</h3>
+      <p>Each transform is drawn once and applied identically to all three frames, so the motion cue survives. The set: horizontal flip (0.5), photometric (0.8), affine with scale 0.85–1.15 and translate 6% (0.4), JPEG (0.3), noise (0.2), synthetic static glare placed away from the ball (0.2), moving light pairs (0.1), occluders beside but never over the ball (0.2), and blur centred on the ball (0.2).</p>
+      <h3>Hardware and run times</h3>
+      <p>The automatic batch size picks the largest batch under 60% of the 6 GB of VRAM (6 on the RTX 4050), with AMP. An epoch takes about 520 s, so v4b and v5 each took about 1.5 h. CourtNet trained for 40 epochs at about 50 s each. Every checkpoint is kept with SHA-256 archives, and one config line rolls back to any version.</p>
+      <h3>Validation score per run</h3>
+      <p>The validation set covers burst 5, the blue glass clip and white court sq3 (799 frames, 116 without a ball). Selection used validation F1. v5 reached 0.828 against v4b's 0.818, and its false alarms on no-ball frames fell from 19 to 13 of 116.</p>
+    </div>
+
+    <div class="sub prose" data-subpage="datasets">
+      <h2>Datasets</h2>
+      <p>Every dataset is either open-source footage or images that we rebuilt and labelled into training material, or footage marked by our team. Test material is excluded from training by source name.</p>
+      <div class="table-wrap"><table id="tblData"></table></div>
+      <h3>Rebuilding Roboflow exports into video</h3>
+      <ol>
+        <li>The file names <code>&lt;video&gt;-&lt;frame&gt;_jpg.rf.&lt;hash&gt;</code> showed that the image sets were whole matches cut into frames. We grouped the exported copies by frame index.</li>
+        <li>About 50% of the copies had been mirrored as augmentation. We chose one consistent orientation per video by matching each frame to its predecessor, and mirrored the labels to match.</li>
+        <li>Missing indices were filled with the previous frame, but those frames were never labelled.</li>
+        <li>Scene cuts (70–85 per video) were detected, and frames next to a cut were left unlabelled.</li>
+        <li>One box became visibility 1 at the box centre, no box became visibility 0, and more than one box was left unlabelled.</li>
+      </ol>
+      <p>These sequences run at about 4 FPS effective, because the export kept roughly every 7th frame.</p>
+      <h3>Inventory of the downloaded archives</h3>
+      <p>We checked 37 Roboflow zips:</p>
+      <ul>
+        <li>Most ball sets were duplicates of each other; for example, v2 and v3 of one project were identical, and v4 was grayscale.</li>
+        <li>One project contained our white-court test video, so it was excluded entirely.</li>
+        <li>The useful new material was the court-keypoint sets, used for CourtNet, and three still-image sets, which became our new test bank.</li>
+      </ul>
+      <h3>Test-bank deduplication</h3>
+      <p>Every candidate test image was compared against all 9,706 training and validation frames with a 16×16 average hash (Hamming distance ≤ 12); matches were removed. <code>ts_gameplay</code> was excluded because it consists of blurred augmentation copies, not real footage.</p>
+    </div>
+
+    <div class="sub prose" data-subpage="evaluation">
+      <h2>Evaluation protocol</h2>
+      <ul>
+        <li><b>Hit:</b> a predicted point within 5 px of the label at 512×288, which is 18.75 px at 1080p. A detection that misses the label counts as both a false positive and a false negative.</li>
+        <li><b>Video clips:</b> tracker + refinement, scored on direct detections only; interpolated frames are never counted. <b>Stills:</b> single-frame argmax, accepted at a score ≥ 0.05.</li>
+        <li>The validation sets (burst 5, blue glass b, sq3) guided every decision. The test sets (burst 6, unseen white court, test bank) were never used to choose anything.</li>
+        <li>Unlabelled broadcast videos are scored on behaviour indicators only: share of frames with output, out-of-court rate, stuck-on-a-static-spot rate, and jumps over 120 px.</li>
+      </ul>
+      <h3>F1 by version (official report)</h3>
+      <div class="table-wrap"><table id="tblVersions"></table></div>
+      <h3>Live-video indicators (20 broadcast videos, tracker + refinement)</h3>
+      <div class="table-wrap"><table id="tblLive"></table></div>
+      <h3>Ball on a court marking (recall)</h3>
+      <div class="table-wrap"><table id="tblBom"></table></div>
+    </div>
+
+    <div class="sub prose" data-subpage="framelevel">
+      <h2>Frame-level analysis</h2>
+      <p>Every labelled frame was classified for every version as correct, missed, wrong place or false alarm. The table below is recomputed from those per-frame files and agrees with the official report to within 1.5 points.</p>
+      <div class="table-wrap"><table id="tblFrame"></table></div>
+      <h3>Frames where v5 is right and the Original is wrong</h3>
+      <div class="table-wrap narrow"><table id="tblWins"></table></div>
+      <h3>Per clip: the 26 marked clips</h3>
+      <div class="table-wrap"><table id="tblSegs"></table></div>
+    </div>
+
+    <div class="sub prose" data-subpage="court">
+      <h2>CourtNet: the court-marking model</h2>
+      <ul>
+        <li><b>Model:</b> a U-Net with channels (24, 48, 96, 192) and 1.1 M parameters. It outputs two maps: court markings and court region.</li>
+        <li><b>Data:</b> 4 Roboflow keypoint sets, 1,843 images in total. The 22-point set has 1,074 images, there are two 8-point sets (512 and 93 images), and the 7-point set has 164. Skeleton edges were drawn as 5 px lines. The region target is a convex hull extended upward, supervised only from the 22-point schema, because the others miss the back court.</li>
+        <li><b>Split:</b> by source video (every 6th source goes to validation; 1,176 train / 653 val). The white-court test video is excluded.</li>
+        <li><b>Training:</b> lr 5e-4, 40 epochs. The loss is BCE (pos_weight 8) + Dice on lines, plus BCE on the region where it is supervised. A first run at lr 2e-3 diverged (line IoU 0.07).</li>
+        <li><b>Result:</b> validation line F1 at 3 px tolerance is 0.749, and region IoU about 0.92. Inference takes 6.9 ms, once per camera shot.</li>
+        <li><b>Use:</b> <code>court_lines/&lt;t&gt;.png</code> and <code>ball_on_line.json</code> per clip feed v5's loss and the ball-on-marking evaluation tag.</li>
+      </ul>
+    </div>
+
+    <div class="sub prose" data-subpage="threed">
+      <h2>3D pipeline <span class="muted">(Amudhan Manimaran)</span></h2>
+      <p>This 3D module was originally built on a public TrackNetV2 model (11.3 M parameters). An adapter, <code>src/squashball/threed/adapter.py</code>, feeds it our v5 detections; only direct detections are used, never interpolated ones. It runs the notebook's calibration and 3D stages unchanged.</p>
+      <ol>
+        <li><b>Calibration:</b> 7 court landmarks give EPnP, refined by Trust-Region Reflective least squares over the focal length and pose. The principal point is fixed at the image centre, with no distortion model.</li>
+        <li><b>2D clean-up:</b> projected court hull, velocity gate (above 1.5 × the 95th percentile), isolation filter (±5 frames), and a check for direction reversals of 150° or more.</li>
+        <li><b>Smoothing and segmentation:</b> a constant-acceleration Kalman filter per axis bridges gaps up to 0.23 s. Peaks in the 95th percentile of acceleration mark segment boundaries (segments last 1/6 s to 1 s).</li>
+        <li><b>Per segment:</b> a RANSAC quadratic (σ = 20 px), then a linear solve for P₀ and V₀ from camera rays. That seeds a non-linear Huber fit of an RK4 simulation with gravity and quadratic drag (K = 0.017 m⁻¹). Three hypotheses are tested (free, floor, front wall), with the floor and wall fits favoured by a 0.8 cost factor.</li>
+        <li><b>Output:</b> a cubic-spline dense trajectory clamped to court dimensions, confidence classes, speed, a Plotly 3D court and a depth-scaled overlay.</li>
+      </ol>
+      <h3>Validation against labels (burst1 frames 420–659)</h3>
+      <div class="table-wrap"><table id="tbl3d"></table></div>
+      <h3>Findings</h3>
+      <ul>
+        <li><b>Landmark coordinates.</b> Regulation courts put the short line 5.44 m from the front wall; 4.26 m is its distance from the back wall. The "tin bottom" points sit at floor level. With these corrected, the same clicked pixels fit with 1.81 px mean error instead of 5.18 px.</li>
+        <li><b>Calibration is per camera framing.</b> On burst 6 the broadcast zoom differs and the landmarks no longer fit. Automatic calibration from CourtNet keypoints is the planned fix.</li>
+        <li><b>The 3D stage discards correct detections.</b> On the labelled segment, every detection marked "outlier" was actually the ball. Fitting through all detections, with segmentation at bounces, is the next improvement.</li>
+        <li>The front-wall contact Z = 0.10 m is set by the wall hypothesis, not estimated independently. The peak speeds (120–165 km/h) have no ground truth.</li>
+      </ul>
+      <div class="gallery two">
+        <figure><img src="media/3d/calibration_burst1_fits.jpg" alt="Calibration landmarks fitting the burst1 frame" loading="lazy"><figcaption>burst1: the landmarks fit the court lines</figcaption></figure>
+        <figure><img src="media/3d/calibration_burst6_does_not_fit.jpg" alt="Calibration landmarks not fitting the zoomed burst6 frame" loading="lazy"><figcaption>burst 6: a different zoom, so the landmarks miss</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub prose" data-subpage="roadmap">
+      <h2>Roadmap: players and strokes</h2>
+      <p>Everything added for v5 can be reused. CourtNet supplies the court region (replacing hand-drawn polygons), the camera calibration, and the frame of reference in which players and strokes are measured.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Step</th><th>Adds</th><th>Builds on</th><th>Estimate</th></tr></thead>
+        <tbody>
+          <tr><td>1. Court keypoint head → homography</td><td>Automatic calibration for every camera shot</td><td>CourtNet + 22-point set</td><td>2–3 days</td></tr>
+          <tr><td>2. Auto-calibration in the 3D pipeline; fit through all detections</td><td>3D on any broadcast, more verified points</td><td>adapter + step 1</td><td>2–3 days</td></tr>
+          <tr><td>3. Player detection + court position</td><td>Both players tracked, feet in court metres; masks shoes and rackets</td><td>pretrained person detector + CourtNet region</td><td>3–5 days</td></tr>
+          <tr><td>4. Stroke detection</td><td>Shot events: ball direction change near a player</td><td>tracker + step 3</td><td>about 1 week</td></tr>
+          <tr><td>5. Labels to measure steps 3 and 4</td><td>About 300 player-box frames and about 500 stroke events</td><td>existing annotation tools</td><td>2–3 days</td></tr>
+        </tbody></table></div>
+      <p class="muted">These are estimates, not measurements: about 3–4 weeks for a working prototype of all five steps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ ABOUT -->
+<section class="page" data-page="about">
+  <div class="wrap page-head">
+    <p class="kicker">About this work</p>
+    <h1>Team, rights and access</h1>
+  </div>
+  <div class="wrap">
+    <div class="team">
+      <article class="person">
+        <div class="avatar" aria-hidden="true">SK</div>
+        <div><h3>Sanjay Kumar</h3><p class="role">Ball detection model, data, training, evaluation and this documentation</p>
+          <dl class="kv"><div><dt>Roll no.</dt><dd>RA2311026010321</dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/Sanjay1712KSK" rel="noopener">Sanjay1712KSK</a></dd></div></dl></div>
+      </article>
+      <article class="person">
+        <div class="avatar alt" aria-hidden="true">AM</div>
+        <div><h3>Amudhan Manimaran</h3><p class="role">3D trajectory pipeline and the TrackNetV2 work</p></div>
+      </article>
+    </div>
+    <div class="grid2 sep">
+      <div class="card-plain"><h3>Prepared for Incedo</h3><p>This squash-ball detection project, a computer-vision problem, was carried out for Incedo. It covers the detection model, its evaluation, and the groundwork for 3D tracking, player detection and stroke detection.</p></div>
+      <div class="card-plain"><h3>Repository access</h3><p>This repository is public only for a short period, so that our mentor can review this documentation. It will then be made private again. Whether it becomes public again will be decided only after formal communication from Incedo.</p></div>
+    </div>
+    <div class="callout">
+      <h3>Ownership and use</h3>
+      <p>The code, trained model weights, the training sequences and labels we rebuilt and marked, the evaluation results and this documentation are the original work of Sanjay Kumar and Amudhan Manimaran, prepared for Incedo. <b>All rights reserved.</b> They may not be copied, reused or redistributed without permission.</p>
+      <p><b>What this site contains.</b> Documentation, results and rendered demonstration videos only. The source code, the trained model weights and the training data are <b>not</b> part of this documentation repository and stay private.</p>
+      <p>Third-party material remains the property of its owners and is used here only for research and demonstration under its licence. No ownership of it is claimed. This includes the open-source datasets (Roboflow Universe projects and CVBASE'06, University of Ljubljana), the broadcast match footage, and the original TrackNet method.</p>
+    </div>
+    <h2 class="h-sec">Sources and credits</h2>
+    <ul class="credits">
+      <li><b>TrackNet</b>: the original deep-learning approach to tracking tiny, fast balls in sports video (Huang et al., 2019), which our model is based on.</li>
+      <li><b>Roboflow Universe</b>: open-source squash ball and court-keypoint image sets, which we rebuilt, filtered and checked.</li>
+      <li><b>CVBASE'06</b>: an overhead squash recording from the University of Ljubljana, used only as a stress test.</li>
+      <li><b>Broadcast footage</b>: PSA World Tour and other match videos, used for research evaluation only.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>© 2026 Sanjay Kumar &amp; Amudhan Manimaran · Prepared for Incedo · All rights reserved for original work</span>
+    <span class="muted">Every number on this site was measured and is generated from the project's result files.</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Video player">
+  <div class="lb-inner">
+    <div class="lb-top"><span id="lbTitle"></span><div><button type="button" id="lbPrev" aria-label="Previous video">‹</button><button type="button" id="lbNext" aria-label="Next video">›</button><button type="button" id="lbClose" aria-label="Close">×</button></div></div>
+    <video id="lbVideo" controls playsinline></video>
+    <p id="lbMeta" class="lb-meta"></p>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
