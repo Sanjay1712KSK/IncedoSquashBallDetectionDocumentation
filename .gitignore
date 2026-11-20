@@ -1,0 +1,9 @@
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.safetensors
+*.py
+*.ipynb
+.DS_Store
+Thumbs.db
