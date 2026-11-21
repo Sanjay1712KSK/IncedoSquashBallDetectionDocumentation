@@ -88,7 +88,7 @@
       <div><dt>Data</dt><dd>Match video frames and photos where people marked the ball, plus court-line photos</dd></div>
       <div><dt>Main score</dt><dd>F1: how often it finds the ball in the right place without false alarms</dd></div>
       <div><dt>Speed</dt><dd>About 16 ms per frame on a laptop graphics card</dd></div>
-      <div><dt>Built by</dt><dd>Sanjay Kumar (ball detection) · Amudhan Manimaran (3D pipeline)</dd></div>
+      <div><dt>Built by</dt><dd>Sanjay Kumar (ball detection, 3D port to v5) · Amudhan Manimaran (original 3D pipeline)</dd></div>
     </dl>
   </div>
 </section>
@@ -251,30 +251,65 @@
 <!-- ================================================================ 3D -->
 <section class="page" data-page="3d">
   <div class="wrap page-head">
-    <p class="kicker">Chapter 5 · 3D pipeline by Amudhan Manimaran</p>
+    <p class="kicker">Chapter 5 · 3D pipeline</p>
     <h1>From flat video to a ball flying through a real court</h1>
-    <p class="lede">A video is flat, but the ball moves in three dimensions. This step works out the ball's real position in metres (across, up and deep) from a single camera.</p>
+    <p class="lede">A video is flat. This stage works out where the ball really is in the court, in metres (across, height and distance from the front wall), and how fast it is moving, using a single broadcast camera.</p>
   </div>
   <div class="wrap">
-    <figure class="wide-fig"><div class="player" data-video="threed.burst1"></div>
-      <figcaption>Our v5 ball positions turned into 3D. The label beside the ball shows its position in metres: X across, Y height, Z distance from the front wall.</figcaption></figure>
+    <figure class="wide-fig"><div class="player" data-video="threed2.broadcast_1"></div>
+      <figcaption>A broadcast match the system had never seen. The court lines are drawn from the automatic camera calibration. The label next to the ball gives its position in metres and its speed: X across, Y height, Z distance from the front wall.</figcaption></figure>
+    <div class="stats" id="stats3d"></div>
 
-    <div class="grid3 sep">
-      <article class="card-plain"><h3>1 · Measure the camera</h3><p>A few points with known real positions, such as the court corners and the T, are marked in the picture. From those, the system works out where the camera stands and how it's zoomed.</p></article>
-      <article class="card-plain"><h3>2 · Split the rally into flights</h3><p>Every hit or bounce starts a new flight. The path is cut wherever the ball suddenly changes direction.</p></article>
-      <article class="card-plain"><h3>3 · Let physics fill the depth</h3><p>For each flight, it finds the 3D throw that, with gravity and air drag, would appear exactly where the ball was seen. It also tries "bounced off the floor" and "off the front wall", and keeps the best fit.</p></article>
+    <div class="credit-box sep">
+      <div><span class="kicker">Original pipeline</span><h3>Amudhan Manimaran</h3><p>Built the 3D trajectory pipeline on a TrackNetV2 detector: camera calibration from court landmarks, gravity-and-drag physics, the free / floor / front-wall flight models, the 3D court view and the overlay video.</p></div>
+      <div><span class="kicker">Port and extension</span><h3>Sanjay Kumar</h3><p>Ported the pipeline from TrackNetV2 to our TrackNetV1 (v5) detector, added automatic calibration from a new court-keypoint model, reworked the 3D engine, and evaluated it on 20 new broadcast videos and on clips with human ball marks.</p></div>
     </div>
+
+    <h2 class="h-sec sep">Why 3D matters</h2>
+    <div class="grid3">
+      <article class="card-plain"><h3>Real speed</h3><p>Pixels per frame mean nothing to a coach. Metres per second, and so km/h, need the ball's real position.</p></article>
+      <article class="card-plain"><h3>Where it bounced</h3><p>In or out, how deep, how close to the tin. These need the floor and walls in metres.</p></article>
+      <article class="card-plain"><h3>Players and strokes next</h3><p>The same calibrated court is where players will be placed and each stroke will be measured.</p></article>
+    </div>
+
+    <h2 class="h-sec sep">How it finds depth from one camera</h2>
+    <div class="depth">
+      <figure class="depth-fig">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Diagram: camera rays fanning into the court and a single ball arc passing through them">
+          <g class="d-court"><path d="M300 250 L540 250 L540 70 L300 70 Z"/><path d="M300 250 L250 290 M540 250 L555 290"/></g>
+          <g class="d-rays"><path d="M30 150 L360 78"/><path d="M30 150 L400 64"/><path d="M30 150 L440 70"/><path d="M30 150 L478 96"/><path d="M30 150 L510 140"/><path d="M30 150 L530 196"/></g>
+          <path class="d-arc" d="M330 120 Q 420 20 535 215"/>
+          <g class="d-dots"><circle cx="352" cy="96" r="5"/><circle cx="392" cy="70" r="5"/><circle cx="432" cy="66" r="5"/><circle cx="470" cy="86" r="5"/><circle cx="503" cy="132" r="5"/><circle cx="526" cy="186" r="5"/></g>
+          <g class="d-cam"><rect x="8" y="136" width="30" height="28" rx="4"/><path d="M38 144 L52 138 L52 162 L38 156 Z"/></g>
+          <text x="10" y="186">camera</text><text x="232" y="40">one beam per frame</text><text x="430" y="290">the only arc that fits</text>
+        </svg>
+      </figure>
+      <ol class="depth-steps">
+        <li><b>Find the camera.</b> A court-keypoint model finds up to 22 court points in the picture: corners, the T, the tin and the service line. Their real positions are known from the court's official dimensions, so the computer can work out where the camera stands, where it points and how zoomed in it is.</li>
+        <li><b>Each detection becomes a beam.</b> Knowing the camera, the ball's spot on screen tells us the exact <i>direction</i> from the camera to the ball. The ball is somewhere on that beam, but not yet how far along it.</li>
+        <li><b>A flight is a gravity arc.</b> Between two hits or bounces, the ball can only follow a smooth curve: gravity pulls it down at 9.81 m/s², and air slows it a little.</li>
+        <li><b>Find the one arc through every beam.</b> The computer searches for the single arc that crosses each frame's beam at the right moment. Too close to the camera and the ball would drop too much on screen; too far and it would drop too little. <b>Gravity is the ruler</b>, and it fixes the depth.</li>
+      </ol>
+    </div>
+    <div class="eq-box">
+      <p class="eq-title">The idea in one line</p>
+      <div class="eq">C + λ<sub>i</sub>·d<sub>i</sub> &nbsp;=&nbsp; P<sub>0</sub> + V<sub>0</sub>·t<sub>i</sub> + ½·g·t<sub>i</sub>²</div>
+      <p>Left: a point on the camera beam for frame <i>i</i> (C = camera position, d = beam direction, λ = unknown distance). Right: where a thrown ball is at time t (P<sub>0</sub> = start position, V<sub>0</sub> = start velocity, g = gravity). Solving this for all frames of a flight together gives the depth in every frame. The full maths, including air drag, is on the <a href="#/technical/threed">technical page</a>.</p>
+    </div>
+
+    <h2 class="h-sec sep">How accurate it is</h2>
+    <p class="muted" style="max-width:860px">Checked on frames where a person marked the true ball. A 3D point counts as correct when it lands within 19 px of the true ball once drawn back into the picture.</p>
+    <div class="table-wrap"><table id="tbl3dAcc"></table></div>
+
+    <h2 class="h-sec sep">20 new broadcast videos in 3D</h2>
+    <p class="muted" style="max-width:860px">Every video was calibrated automatically: no points were clicked by hand. Click a video to watch it; "3D court" opens the rotatable view.</p>
+    <div class="gallery" id="gal3d"></div>
 
     <div class="frame-3d">
       <div class="frame-3d-head"><h3>Interactive 3D court</h3><span class="muted">Drag to rotate, scroll to zoom</span></div>
-      <div class="frame-3d-body" id="traj3d"><button class="btn primary" id="load3d" type="button">Load the 3D court (5 MB)</button></div>
+      <div class="frame-3d-body" id="traj3d"><button class="btn primary" id="load3d" type="button">Load the 3D court</button></div>
     </div>
-
-    <div class="grid2 sep">
-      <div class="card-plain"><h3>What we checked</h3><p>Part of this clip overlaps footage where people marked the ball. With the camera measurement corrected, <b data-k="td_within"></b> of the 3D points land on the true ball when projected back into the picture, with a typical miss of <b data-k="td_err"></b>.</p></div>
-      <div class="card-plain"><h3>What comes next</h3><p>Today the camera points are marked by hand, and they only fit one camera zoom. Our court-line model can find them automatically for every shot. That is the bridge to 3D on any broadcast, and to placing the players on the court.</p></div>
-    </div>
-    <p class="more"><a href="#/technical/threed">Technical details of the 3D pipeline →</a></p>
+    <p class="more"><a href="#/technical/threed">Full method, formulas and per-video results →</a></p>
   </div>
 </section>
 
@@ -404,28 +439,65 @@
     </div>
 
     <div class="sub prose" data-subpage="threed">
-      <h2>3D pipeline <span class="muted">(Amudhan Manimaran)</span></h2>
-      <p>This 3D module was originally built on a public TrackNetV2 model (11.3 M parameters). An adapter, <code>src/squashball/threed/adapter.py</code>, feeds it our v5 detections; only direct detections are used, never interpolated ones. It runs the notebook's calibration and 3D stages unchanged.</p>
-      <ol>
-        <li><b>Calibration:</b> 7 court landmarks give EPnP, refined by Trust-Region Reflective least squares over the focal length and pose. The principal point is fixed at the image centre, with no distortion model.</li>
-        <li><b>2D clean-up:</b> projected court hull, velocity gate (above 1.5 × the 95th percentile), isolation filter (±5 frames), and a check for direction reversals of 150° or more.</li>
-        <li><b>Smoothing and segmentation:</b> a constant-acceleration Kalman filter per axis bridges gaps up to 0.23 s. Peaks in the 95th percentile of acceleration mark segment boundaries (segments last 1/6 s to 1 s).</li>
-        <li><b>Per segment:</b> a RANSAC quadratic (σ = 20 px), then a linear solve for P₀ and V₀ from camera rays. That seeds a non-linear Huber fit of an RK4 simulation with gravity and quadratic drag (K = 0.017 m⁻¹). Three hypotheses are tested (free, floor, front wall), with the floor and wall fits favoured by a 0.8 cost factor.</li>
-        <li><b>Output:</b> a cubic-spline dense trajectory clamped to court dimensions, confidence classes, speed, a Plotly 3D court and a depth-scaled overlay.</li>
-      </ol>
-      <h3>Validation against labels (burst1 frames 420–659)</h3>
-      <div class="table-wrap"><table id="tbl3d"></table></div>
-      <h3>Findings</h3>
+      <h2>3D pipeline</h2>
+      <p>The original pipeline was built by <b>Amudhan Manimaran</b> on a TrackNetV2 detector (<code>3D_Pipeline/AN_Track.ipynb</code>, kept unchanged as the reference). <b>Sanjay Kumar</b> ported it to TrackNetV1 v5 and extended it (<code>3D_Pipeline/squash3d/</code>). The v5 ball model is only read: its weights and detections are hashed before and after every run, and the 3D stage never writes to them.</p>
+      <div class="flow"><span>v5 direct detections (u, v)</span><span>court keypoints → camera</span><span>repeated-frame check</span><span>flight growing</span><span>physics fit, 5 hypotheses</span><span>wall-sliding check</span><span>3D table, court, overlay</span></div>
+
+      <h3>1 · Camera model and automatic calibration</h3>
+      <div class="eq">p<sub>c</sub> = R·P + t, &nbsp;&nbsp; u = f·p<sub>c,x</sub>/p<sub>c,z</sub> + c<sub>x</sub>, &nbsp;&nbsp; v = f·p<sub>c,y</sub>/p<sub>c,z</sub> + c<sub>y</sub></div>
+      <p>A pinhole camera with the principal point at the image centre and no lens distortion. The unknowns are the focal length f, rotation R and translation t. A court-keypoint network (the project's U-Net with 22 heat-map outputs, focal loss) detects the 22 points of the Roboflow "Squash court keypoints" schema. Each point has a regulation world position W<sub>k</sub>: for example, the T is at (0, 0, 5.44) m and the tin top at (±3.2, 0.48, 0) m. Calibration then minimises</p>
+      <div class="eq">min<sub>f,R,t</sub> Σ<sub>k</sub> ρ( ‖ π(W<sub>k</sub>) − (u<sub>k</sub>, v<sub>k</sub>) ‖ )</div>
+      <p>It is initialised by EPnP over a sweep of focal lengths and solved by Trust-Region-Reflective least squares (soft-L1), dropping the worst keypoint until all fit.</p>
+      <p>A calibration is accepted with at least 6 points, some of them off the floor, a mean error ≤ 0.6% of the image width, and the camera above and behind the court. Keypoints are detected every ½ second, and consecutive consistent calibrations form one camera "shot", so broadcast cuts and replays are handled.</p>
+      <p id="kpLine" class="muted"></p>
+
+      <h3>2 · From a pixel to a ray</h3>
+      <div class="eq">d = normalise( Rᵀ·K⁻¹·[u, v, 1]ᵀ ), &nbsp;&nbsp; C = −Rᵀ·t, &nbsp;&nbsp; ball = C + λ·d</div>
+
+      <h3>3 · Ball physics</h3>
+      <div class="eq">dP/dt = V, &nbsp;&nbsp; dV/dt = g − k·|V|·V, &nbsp;&nbsp; g = (0, −9.81, 0) m/s², &nbsp;&nbsp; k = ½·ρ<sub>air</sub>·C<sub>d</sub>·A / m = ½·1.2·0.55·π(0.02)² / 0.024 ≈ 0.0172 m⁻¹</div>
+      <p>The equations are integrated with 4th-order Runge–Kutta, 3 sub-steps per frame.</p>
+
+      <h3>4 · Depth: linear start, then the physics fit</h3>
+      <p>For the n detections of one flight, ignoring drag, each frame gives three linear equations:</p>
+      <div class="eq">P<sub>0</sub> + V<sub>0</sub>·t<sub>i</sub> − λ<sub>i</sub>·d<sub>i</sub> = C − ½·g·t<sub>i</sub>² &nbsp;&nbsp;→&nbsp;&nbsp; A·x = b, &nbsp; x = [P<sub>0</sub>, V<sub>0</sub>, λ<sub>1</sub>…λ<sub>n</sub>]</div>
+      <p>That is 3n equations and 6 + n unknowns, solved by least squares for n ≥ 4. The term ½·g·t² is the only one with a known metric scale: it is what fixes depth. The result seeds the full fit with drag:</p>
+      <div class="eq">min<sub>P<sub>0</sub>,V<sub>0</sub></sub> Σ<sub>i</sub> Huber( ‖ π(P(t<sub>i</sub>)) − (u<sub>i</sub>, v<sub>i</sub>) ‖ / s ) + penalty(outside court), &nbsp;&nbsp; |V| ≤ 80 m/s, &nbsp; s = 0.4% of width</div>
+      <p>Z in each frame is the third component of P(t<sub>i</sub>). Speed is |V(t)|·3.6 km/h.</p>
+
+      <h3>5 · Five flight hypotheses</h3>
+      <div class="table-wrap"><table><thead><tr><th>Hypothesis</th><th>Fixed start coordinate</th><th>Constraint</th></tr></thead><tbody>
+        <tr><td>free flight</td><td>none</td><td>—</td></tr>
+        <tr><td>floor bounce</td><td>Y<sub>0</sub> = 0.02 m (ball radius)</td><td>V<sub>y</sub> ≥ 1 m/s</td></tr>
+        <tr><td>front wall</td><td>Z<sub>0</sub> = 0.02 m</td><td>V<sub>z</sub> ≥ 1 m/s</td></tr>
+        <tr><td>left wall</td><td>X<sub>0</sub> = −3.18 m</td><td>V<sub>x</sub> ≥ 1 m/s</td></tr>
+        <tr><td>right wall</td><td>X<sub>0</sub> = +3.18 m</td><td>V<sub>x</sub> ≤ −1 m/s</td></tr>
+      </tbody></table></div>
+      <p>A contact hypothesis is chosen when its median residual is ≤ 1.15 × the free-flight residual + 0.5·s, because it is the simpler physical explanation. Confidence is high when the residual is ≤ 0.5% of the width (9.6 px at 1080p), medium when ≤ 1%, and low otherwise.</p>
+
+      <h3>What changed from the original notebook</h3>
+      <div class="table-wrap"><table><thead><tr><th>Original (TrackNetV2 notebook)</th><th>v2 (TrackNetV1 v5)</th><th>Why</th></tr></thead><tbody>
+        <tr><td>7 hand-clicked landmarks, one camera framing</td><td>Automatic calibration from 22 detected court points, per camera shot</td><td>Works on any broadcast; the clicked landmarks did not fit a zoomed burst of the same match</td></tr>
+        <tr><td>Short line at 4.26 m, tin-bottom points at 0.43 m height</td><td>Regulation geometry: short line 5.44 m from the front wall, floor points at 0 m</td><td>The same clicks fit 3× better (1.81 vs 5.18 px)</td></tr>
+        <tr><td>Velocity, isolation and direction filters before fitting</td><td>Flights grown point by point; a point is set aside only if it fits neither neighbouring flight</td><td>On labelled frames, every point the old filters removed was the real ball</td></tr>
+        <tr><td>One arc per acceleration-peak segment</td><td>A poor fit is split at its sharpest 2D turn (a missed bounce) and refitted</td><td>Fewer arcs forced across a bounce</td></tr>
+        <tr><td>3 hypotheses; front-wall contact fixed at Z = 0.10 m</td><td>5 hypotheses including the side walls; contact estimated; rebound ≥ 1 m/s</td><td>Boasts and side-wall shots; no imposed values</td></tr>
+        <tr><td>Frame times taken as frame / fps</td><td>Repeated frames detected (picture unchanged and ball unmoved) and not fitted</td><td>Some 60 FPS files repeat frames; zero-motion frames broke the timing</td></tr>
+        <tr><td>—</td><td>Flights sliding along the front or back wall are rejected as not physical; side-wall rails are kept</td><td>Catches false 2D detections on front-wall logos and lights</td></tr>
+        <tr><td>Cubic-spline gap filling</td><td>Gaps inside a flight filled from the same physics trajectory</td><td>Physically consistent; flagged as "physics fill"</td></tr>
+      </tbody></table></div>
+
+      <h3>Accuracy against human ball marks</h3>
+      <div class="table-wrap"><table id="tbl3dAccTech"></table></div>
+      <h3>All evaluated videos</h3>
+      <div class="table-wrap"><table id="tbl3dAll"></table></div>
+      <p id="safety3d" class="callout compact"></p>
+      <h3>Limits</h3>
       <ul>
-        <li><b>Landmark coordinates.</b> Regulation courts put the short line 5.44 m from the front wall; 4.26 m is its distance from the back wall. The "tin bottom" points sit at floor level. With these corrected, the same clicked pixels fit with 1.81 px mean error instead of 5.18 px.</li>
-        <li><b>Calibration is per camera framing.</b> On burst 6 the broadcast zoom differs and the landmarks no longer fit. Automatic calibration from CourtNet keypoints is the planned fix.</li>
-        <li><b>The 3D stage discards correct detections.</b> On the labelled segment, every detection marked "outlier" was actually the ball. Fitting through all detections, with segmentation at bounces, is the next improvement.</li>
-        <li>The front-wall contact Z = 0.10 m is set by the wall hypothesis, not estimated independently. The peak speeds (120–165 km/h) have no ground truth.</li>
+        <li>Monocular depth relies on the flight's curvature. Very short flights (a few frames) are uncertain and are marked low confidence.</li>
+        <li>There is no ground truth for 3D position or speed. Accuracy is measured by projecting back onto human 2D marks, and plausibility by the share of points inside the court and by realistic speeds.</li>
+        <li>Calibration fails on close-ups and replays (no court visible). Those shots get no 3D, by design.</li>
       </ul>
-      <div class="gallery two">
-        <figure><img src="media/3d/calibration_burst1_fits.jpg" alt="Calibration landmarks fitting the burst1 frame" loading="lazy"><figcaption>burst1: the landmarks fit the court lines</figcaption></figure>
-        <figure><img src="media/3d/calibration_burst6_does_not_fit.jpg" alt="Calibration landmarks not fitting the zoomed burst6 frame" loading="lazy"><figcaption>burst 6: a different zoom, so the landmarks miss</figcaption></figure>
-      </div>
     </div>
 
     <div class="sub prose" data-subpage="roadmap">
@@ -455,12 +527,12 @@
     <div class="team">
       <article class="person">
         <div class="avatar" aria-hidden="true">SK</div>
-        <div><h3>Sanjay Kumar</h3><p class="role">Ball detection model, data, training, evaluation and this documentation</p>
+        <div><h3>Sanjay Kumar</h3><p class="role">Ball detection model (TrackNetV1 v3 → v5), data, training and evaluation; ported the 3D pipeline from TrackNetV2 to TrackNetV1 and extended it (automatic calibration, v2 engine); this documentation</p>
           <dl class="kv"><div><dt>Roll no.</dt><dd>RA2311026010321</dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/Sanjay1712KSK" rel="noopener">Sanjay1712KSK</a></dd></div></dl></div>
       </article>
       <article class="person">
         <div class="avatar alt" aria-hidden="true">AM</div>
-        <div><h3>Amudhan Manimaran</h3><p class="role">3D trajectory pipeline and the TrackNetV2 work</p></div>
+        <div><h3>Amudhan Manimaran</h3><p class="role">Original 3D trajectory pipeline (camera calibration, physics solver, 3D court and overlay) and the TrackNetV2 work</p></div>
       </article>
     </div>
     <div class="grid2 sep">

@@ -96,6 +96,7 @@
   function closeLB() { lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true"); lbv.pause(); lbv.removeAttribute("src"); lbv.load(); cur = null; }
   const step = (d) => { if (!cur) return; const n = lists[cur.gid].length; openLB(cur.gid, (cur.i + d + n) % n); };
   document.addEventListener("click", (e) => {
+    if (e.target.closest(".vcard a")) return;   // links inside a card open on their own
     const c = e.target.closest(".vcard"); if (c) return openLB(c.dataset.g, +c.dataset.i);
     if (e.target === lb) closeLB();
   });
@@ -185,7 +186,59 @@
   })));
 
   /* 3D iframe on demand */
-  $("#load3d").addEventListener("click", () => { $("#traj3d").innerHTML = `<iframe src="media/3d/burst1_trajectory.html" title="Interactive 3D trajectory of the ball"></iframe>`; });
+  /* ---------- 3D v2 (TrackNetV1 v5 + squash3d) ---------- */
+  const T3 = (id, head, rows) => { const el = $("#" + id); if (el) el.innerHTML = `<thead><tr>${head.map((h) => `<th class="${h[1] || ""}">${h[0]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`; };
+  const T2 = S.threeD2 || {}, V2 = T2.videos || {}, M2 = M.threed2 || {};
+  const bnames = Object.keys(V2).filter((k) => k.startsWith("broadcast_")).sort((a, b) => +a.split("_")[1] - +b.split("_")[1]);
+  const sum = (ks, f) => ks.reduce((a, k) => a + (V2[k][f] || 0), 0);
+  const calOK = bnames.filter((k) => V2[k].camera_shots > 0);
+  const share3d = sum(bnames, "detections_with_3d_high_medium") / Math.max(1, sum(bnames, "detections_in_calibrated_frames"));
+  const calFrac = sum(bnames, "calibrated_frames") / Math.max(1, sum(bnames, "frames"));
+  const lab = (V2.burst1_15s || {}).vs_labels || {};
+  const fx1 = (x) => (x == null ? "–" : Number(x).toFixed(1));
+  const h3d = $("#gal3d") && $("#gal3d").previousElementSibling && $("#gal3d").previousElementSibling.previousElementSibling;
+  if (h3d && h3d.tagName === "H2") h3d.textContent = `${bnames.length} new broadcast videos in 3D`;
+  if (T2.interim && $("#gal3d")) $("#gal3d").insertAdjacentHTML("beforebegin", `<p class="callout compact"><b>Evaluation in progress:</b> ${bnames.length} of 20 broadcast videos were finished when this page was built; the rest are added when the run completes. The labelled accuracy results are complete.</p>`);
+  if ($("#stats3d")) $("#stats3d").innerHTML = [
+    [`${calOK.length}/${bnames.length}`, "new broadcast videos calibrated automatically"],
+    [pct(calFrac, 0), "of their frames have a working camera calibration"],
+    [pct(share3d, 0), "of ball detections in those frames get a confident 3D point"],
+    [lab["3d_high_medium_points"] ? `${lab["3d_high_medium_on_true_ball"]}/${lab["3d_high_medium_points"]}` : "–", "confident 3D points on the human-marked ball (labelled clip)"],
+  ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+  const R0 = S.threeD || {}, o1 = R0.burst1 || {}, o2 = R0.burst1_regulation || {};
+  const vl = (k) => (V2[k] || {}).vs_labels || {};
+  const accRows = [
+    ["Original notebook", "7 clicked landmarks (as given)", o1["3d_points_total"], o1["3d_points_within_tolerance_of_label"], o1.by_3d_status?.["Verified (High/Med)"]?.median_3d_reprojection_err_px, o1["3d_points_within_tolerance_of_label"], o1.labelled_visible_frames, ""],
+    ["Original notebook", "clicked landmarks, regulation-corrected", o2["3d_points_total"], o2["3d_points_within_tolerance_of_label"], o2.by_3d_status?.["Verified (High/Med)"]?.median_3d_reprojection_err_px, o2["3d_points_within_tolerance_of_label"], o2.labelled_visible_frames, ""],
+    ["v2 engine", "clicked landmarks, regulation-corrected", vl("burst1_15s_manual_calibration")["3d_high_medium_points"], vl("burst1_15s_manual_calibration")["3d_high_medium_on_true_ball"], vl("burst1_15s_manual_calibration")["3d_high_medium_median_err_px"], vl("burst1_15s_manual_calibration").of_which_on_true_ball, vl("burst1_15s_manual_calibration").labelled_balls, ""],
+    ["v2 engine", "automatic (court keypoints)", vl("burst1_15s")["3d_high_medium_points"], vl("burst1_15s")["3d_high_medium_on_true_ball"], vl("burst1_15s")["3d_high_medium_median_err_px"], vl("burst1_15s").of_which_on_true_ball, vl("burst1_15s").labelled_balls, "hl"],
+  ];
+  const accHead = [["Clip · method"], ["Calibration"], ["Confident 3D points", "n"], ["On the true ball", "n"], ["Median miss", "n"], ["Frames with a correct 3D position", "n"]];
+  const accBody = accRows.map((r) => `<tr class="${r[7]}"><td>burst1 (226 marked balls) · ${r[0]}</td><td>${r[1]}</td><td class="n">${r[2] ?? "–"}</td><td class="n">${r[3] ?? "–"}${r[2] ? ` (${pct(r[3] / r[2], 0)})` : ""}</td><td class="n">${r[4] != null ? fx1(r[4]) + " px" : "–"}</td><td class="n">${r[5] ?? "–"} / ${r[6] ?? "–"}</td></tr>`);
+  const b6 = vl("burst6_test");
+  if (b6.labelled_balls) accBody.push(`<tr class="hl"><td>burst 6 test clip (${b6.labelled_balls} marked balls) · v2 engine</td><td>automatic (the clicked landmarks do not fit this zoom)</td><td class="n">${b6["3d_high_medium_points"]}</td><td class="n">${b6["3d_high_medium_on_true_ball"]} (${pct(b6["3d_high_medium_on_true_ball"] / Math.max(1, b6["3d_high_medium_points"]), 0)})</td><td class="n">${fx1(b6["3d_high_medium_median_err_px"])} px</td><td class="n">${b6.of_which_on_true_ball} / ${b6.labelled_balls}</td></tr>`);
+  T3("tbl3dAcc", accHead, accBody); T3("tbl3dAccTech", accHead, accBody);
+
+  if ($("#gal3d")) render("gal3d", bnames.map((k, i) => {
+    const r = V2[k], m = M2[k] || {};
+    const sh = r.detections_with_3d_high_medium / Math.max(1, r.detections_in_calibrated_frames);
+    return {
+      num: i + 1, title: `Broadcast video ${k.split("_")[1]}`, tag: `${r.resolution} · ${Math.round(r.fps)} fps · ${r.camera_shots} camera shot${r.camera_shots === 1 ? "" : "s"}`, v: m,
+      html: `<div class="vstats" style="grid-template-columns:1fr auto"><span>frames calibrated</span><span class="n">${pct(r.calibrated_frames / r.frames, 0)}</span>
+        <span>detections with confident 3D</span><span class="n"><b>${pct(sh, 0)}</b></span><span>median miss</span><span class="n">${fx1(r.median_resid_px)} px</span>
+        <span>points inside the court</span><span class="n">${fx1(r.inside_court_pct)}%</span><span>speed, top 5%</span><span class="n">${r.speed_p95_kmh ? Math.round(r.speed_p95_kmh) + " km/h" : "–"}</span></div>
+        <div class="vlinks">${m.trajectory ? `<a href="${m.trajectory}" target="_blank" rel="noopener">3D court ↗</a>` : ""}${m.calibration ? `<a href="${m.calibration}" target="_blank" rel="noopener">calibration ↗</a>` : ""}</div>`,
+      meta: `${r.flights} flights · ${r.detections_with_3d_high_medium} of ${r.direct_detections} detections with confident 3D · calibration error ${fx1(r.calibration_err_px_median)} px`,
+    };
+  }));
+  T3("tbl3dAll", [["Video"], ["Frames", "n"], ["Calibrated", "n"], ["Shots", "n"], ["Calib. err px", "n"], ["Detections", "n"], ["Confident 3D", "n"], ["Median miss px", "n"], ["In court", "n"], ["Not physical", "n"], ["Speed p50 / p95 km/h", "n"]],
+    Object.keys(V2).map((k) => { const r = V2[k]; return `<tr><td>${k.replace(/_/g, " ")}<small>${r.calibration}</small></td><td class="n">${r.frames}</td><td class="n">${pct(r.calibrated_frames / r.frames, 0)}</td><td class="n">${r.camera_shots}</td><td class="n">${fx1(r.calibration_err_px_median)}</td><td class="n">${r.direct_detections}</td><td class="n">${r.detections_with_3d_high_medium} (${pct(r.detections_with_3d_high_medium / Math.max(1, r.detections_in_calibrated_frames), 0)})</td><td class="n">${fx1(r.median_resid_px)}</td><td class="n">${fx1(r.inside_court_pct)}%</td><td class="n">${r.rejected_not_physical ?? 0}</td><td class="n">${r.speed_p50_kmh ? Math.round(r.speed_p50_kmh) + " / " + Math.round(r.speed_p95_kmh) : "–"}</td></tr>`; }));
+  if ($("#safety3d") && T2.safety) $("#safety3d").innerHTML = `<b>Model safety check:</b> the v5 checkpoint and all ${T2.safety.files_checked - 1} detection files were SHA-256 hashed before and after the evaluation: <b>${T2.safety.unchanged ? "unchanged" : "CHANGED"}</b> (v5 sha256 ${String(T2.safety.v5_sha256).slice(0, 12)}…). The 3D stage only reads the ball model's output.`;
+  const kp = S.courtkp || {};
+  const mb = /([0-9.]+) ->/.exec(kp.best || ""), mt = /train (\d+) images \/ (\d+) sources, val (\d+) images \/ (\d+) sources/.exec(kp.log_first || "");
+  if ($("#kpLine") && mb) $("#kpLine").textContent = `Court-keypoint model: ${pct(+mb[1])} of keypoints within 5 px (at 512×288) on validation videos never used in training` + (mt ? ` (trained on ${mt[1]} images from ${mt[2]} source videos; validated on ${mt[3]} images from ${mt[4]} other videos).` : ".");
+  $("#load3d").addEventListener("click", () => { const t = (M2.broadcast_1 || {}).trajectory || "media/3d/burst1_trajectory.html"; $("#traj3d").innerHTML = `<iframe src="${t}" title="Interactive 3D trajectory of the ball"></iframe>`; });
 
   /* ---------- technical tables ---------- */
   const T = (id, head, rows) => { const el = $("#" + id); if (el) el.innerHTML = `<thead><tr>${head.map((h) => `<th class="${h[1] || ""}">${h[0]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`; };
