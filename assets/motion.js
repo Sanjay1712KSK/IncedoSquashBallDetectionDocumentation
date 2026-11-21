@@ -16,7 +16,7 @@
     [".stat, .mini-card, .card-plain, .step, .tl, .bar-row, .callout, .person, .facts > div, .explain > div, .credit-box > div, .eq-box, .seg, .chips, .chart-legend, .note-small, .two-col > div:not(.cards4), .depth > *, .legend-box, .flow", ""],
     [".wide-fig, .hero-media, .gallery figure, .table-wrap, .frame-3d, .vcard, .next-ch", "rv-zoom"],
     [".about-cta, .scroll-cue, .scene-copy > p, .beats, .scene-note", ""],
-    [".tile, .connect, .stage", "rv-zoom"],
+    [".tile, .stage", "rv-zoom"],
     [".timeline, .bars", ""],
   ];
 

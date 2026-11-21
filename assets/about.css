@@ -1,4 +1,4 @@
-/* About page: product-page layout (big centred hero, bento highlights, large team cards, connect panel). */
+/* About page: product-page layout (big centred hero, bento highlights, large team cards). */
 
 /* hero: centred, very large, shrinks slightly as you scroll (set by motion.js via --hs / --ho) */
 .about-hero{display:block;text-align:center;padding-top:clamp(24px,6vw,72px);padding-bottom:clamp(24px,5vw,56px);margin-bottom:0;
@@ -50,19 +50,6 @@
 .person.pro:hover{transform:translateY(-6px);box-shadow:0 34px 70px -34px color-mix(in srgb,var(--accent) 55%,transparent)}
 .person.pro{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s,border-color .4s}
 
-/* connect panel */
-.connect{margin-top:72px;text-align:center;border-radius:32px;padding:clamp(36px,6vw,72px) 24px;position:relative;overflow:hidden;isolation:isolate;
-  background:#100e09;color:#fff8e6;border:1px solid var(--rule)}
-.connect::before{content:"";position:absolute;inset:-40%;z-index:-1;
-  background:conic-gradient(from 0deg at 50% 50%,transparent 0 20%,rgba(245,158,11,.35) 30%,transparent 40% 70%,rgba(250,204,21,.25) 80%,transparent 90%);
-  animation:spin 18s linear infinite}
-.connect::after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:31px;background:radial-gradient(80% 120% at 50% 0%,rgba(245,158,11,.18),transparent 60%),#100e09}
-.connect h2{font-size:clamp(30px,4.4vw,56px);line-height:1.02;letter-spacing:-.045em;margin:0 auto 14px;max-width:16ch;color:#fff8e6}
-.connect > p:not(.kicker){color:#c4bca2;max-width:520px;margin:0 auto;font-size:17px}
-.connect-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.connect .btn:not(.primary){background:rgba(255,248,230,.06);color:#fff8e6;border-color:rgba(255,248,230,.2)}
-.connect .btn:not(.primary):hover{color:#fff8e6;border-color:rgba(255,248,230,.5)}
-
 .about-hero + .wrap .grid2.sep{margin-top:56px}
 
-@media (prefers-reduced-motion:reduce){.t-orb,.connect::before{animation:none}.about-hero{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.t-orb{animation:none}.about-hero{transform:none;opacity:1}}
