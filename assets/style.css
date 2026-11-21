@@ -294,3 +294,5 @@ html,body{overflow-x:clip}
 .eq{font:500 15.5px/1.7 var(--mono);background:var(--paper-2);border:1px solid var(--rule-2);border-left:3px solid var(--v5);border-radius:6px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:nowrap;color:var(--ink)}
 .eq sub{font-size:.72em}
 .vlinks{display:flex;gap:12px;font-size:13px;margin-top:4px}
+
+#sel3d{font:500 13px var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:3px 6px;margin-right:4px}

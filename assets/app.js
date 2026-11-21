@@ -238,7 +238,24 @@
   const kp = S.courtkp || {};
   const mb = /([0-9.]+) ->/.exec(kp.best || ""), mt = /train (\d+) images \/ (\d+) sources, val (\d+) images \/ (\d+) sources/.exec(kp.log_first || "");
   if ($("#kpLine") && mb) $("#kpLine").textContent = `Court-keypoint model: ${pct(+mb[1])} of keypoints within 5 px (at 512×288) on validation videos never used in training` + (mt ? ` (trained on ${mt[1]} images from ${mt[2]} source videos; validated on ${mt[3]} images from ${mt[4]} other videos).` : ".");
-  $("#load3d").addEventListener("click", () => { const t = (M2.broadcast_1 || {}).trajectory || "media/3d/burst1_trajectory.html"; $("#traj3d").innerHTML = `<iframe src="${t}" title="Interactive 3D trajectory of the ball"></iframe>`; });
+  const LBL = { burst1_15s: "burst1 (human-marked clip)", burst6_test: "burst 6 test clip (human-marked)" };
+  const keys3d = Object.keys(M2).filter((k) => M2[k].trajectory).sort((a, b) => (a.startsWith("broadcast_") ? +a.split("_")[1] : 100 + (a in LBL ? 0 : 1)) - (b.startsWith("broadcast_") ? +b.split("_")[1] : 100 + (b in LBL ? 0 : 1)));
+  const sel = $("#sel3d");
+  if (sel) sel.innerHTML = keys3d.map((k) => `<option value="${k}">${LBL[k] || k.replace("broadcast_", "Broadcast video ")}</option>`).join("");
+  const load3d = () => { const k = sel && sel.value || keys3d[0]; const t = (M2[k] || {}).trajectory || "media/3d/burst1_trajectory.html"; $("#traj3d").innerHTML = `<iframe src="${t}" title="Interactive 3D trajectory of the ball"></iframe>`; };
+  $("#load3d").addEventListener("click", load3d);
+  if (sel) sel.addEventListener("change", load3d);
+  // the human-marked clips, with their accuracy, after the broadcast videos
+  const labCards = Object.keys(LBL).filter((k) => V2[k] && M2[k]).map((k, i) => {
+    const r = V2[k], m = M2[k], L = r.vs_labels || {};
+    return { num: bnames.length + i + 1, title: LBL[k], tag: "human ball marks: accuracy measured", v: m,
+      html: `<div class="vstats" style="grid-template-columns:1fr auto"><span>marked balls</span><span class="n">${L.labelled_balls}</span>
+        <span>confident 3D points on the true ball</span><span class="n"><b>${L["3d_high_medium_on_true_ball"]}/${L["3d_high_medium_points"]}</b></span>
+        <span>frames with a correct 3D position</span><span class="n">${L.of_which_on_true_ball}</span><span>median miss</span><span class="n">${fx1(L["3d_high_medium_median_err_px"])} px</span></div>
+        <div class="vlinks">${m.trajectory ? `<a href="${m.trajectory}" target="_blank" rel="noopener">3D court ↗</a>` : ""}${m.calibration ? `<a href="${m.calibration}" target="_blank" rel="noopener">calibration ↗</a>` : ""}</div>`,
+      meta: `${L["3d_high_medium_on_true_ball"]} of ${L["3d_high_medium_points"]} confident 3D points land on the human-marked ball` };
+  });
+  if (labCards.length && lists.gal3d) { lists.gal3d = lists.gal3d.concat(labCards); $("#gal3d").insertAdjacentHTML("beforeend", labCards.map((it, i) => card(it, bnames.length + i, "gal3d")).join("")); }
 
   /* ---------- technical tables ---------- */
   const T = (id, head, rows) => { const el = $("#" + id); if (el) el.innerHTML = `<thead><tr>${head.map((h) => `<th class="${h[1] || ""}">${h[0]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`; };
