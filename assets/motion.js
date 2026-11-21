@@ -14,7 +14,8 @@
     [".page h1", "rv-split"],
     [".h-sec, .page h2", "rv-blur"],
     [".stat, .mini-card, .card-plain, .step, .tl, .bar-row, .callout, .person, .facts > div, .explain > div, .credit-box > div, .eq-box, .seg, .chips, .chart-legend, .note-small, .two-col > div:not(.cards4), .depth > *, .legend-box, .flow", ""],
-    [".wide-fig, .hero-media, .gallery figure, .table-wrap, .frame-3d, .vcard", "rv-zoom"],
+    [".wide-fig, .hero-media, .gallery figure, .table-wrap, .frame-3d, .vcard, .next-ch", "rv-zoom"],
+    [".about-cta, .scroll-cue", ""],
     [".timeline, .bars", ""],
   ];
 
@@ -220,6 +221,7 @@
     let W = 0, H = 0, dpr = 1, visible = true, raf = 0;
     const ball = { x: 80, y: 60, vx: 3.4, vy: 0, r: 6 }, trail = [], G = 0.22;
     const ptr = { x: -1e4, y: -1e4 };
+    let frameN = 0, trailColor = "#8e84ff";
     const size = () => {
       const r = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
       W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -245,8 +247,9 @@
       trail.push([ball.x, ball.y]); if (trail.length > 34) trail.shift();
 
       ctx.clearRect(0, 0, W, H);
+      if (!(frameN++ % 30)) trailColor = getComputedStyle(root).getPropertyValue("--accent").trim() || "#8e84ff";
       for (let i = 1; i < trail.length; i++) {          // fading trail, like the model's tracking overlay
-        ctx.globalAlpha = (i / trail.length) * 0.55; ctx.strokeStyle = "#e8b530"; ctx.lineWidth = 1 + (i / trail.length) * 2.5;
+        ctx.globalAlpha = (i / trail.length) * 0.6; ctx.strokeStyle = i > trail.length * 0.6 ? "#e8b530" : trailColor; ctx.lineWidth = 1 + (i / trail.length) * 2.5;
         ctx.beginPath(); ctx.moveTo(trail[i - 1][0], trail[i - 1][1]); ctx.lineTo(trail[i][0], trail[i][1]); ctx.stroke();
       }
       ctx.globalAlpha = 0.9; ctx.fillStyle = "#e8b530";
@@ -263,8 +266,66 @@
     loop();
   }
 
+  /* ---------- "up next" card at the end of every page, so there is always somewhere to go ---------- */
+  const tabLinks = $$(".tabs a[data-tab]");
+  const pageTitle = (pg) => { const h = $(`.page[data-page="${pg}"] h1`); return h ? h.textContent.replace(/\s+/g, " ").trim() : ""; };
+  tabLinks.forEach((t, i) => {
+    const page = $(`.page[data-page="${t.dataset.tab}"]`); if (!page) return;
+    const last = i === tabLinks.length - 1, nx = tabLinks[last ? 0 : i + 1], pg = nx.dataset.tab;
+    const kick = ($(`.page[data-page="${pg}"] .page-head .kicker`) || {}).textContent || nx.textContent;
+    const lede = ($(`.page[data-page="${pg}"] .lede`) || {}).textContent || "";
+    const box = document.createElement("div"); box.className = "wrap";
+    box.innerHTML = `<a class="next-ch" href="#/${pg}"><span class="nc-k">${last ? "Back to the start" : "Up next"} · ${kick.trim()}</span>
+      <span class="nc-t">${pageTitle(pg)}</span>${lede ? `<span class="nc-l">${lede.trim()}</span>` : ""}<span class="nc-arrow" aria-hidden="true"><span>→</span></span></a>`;
+    page.appendChild(box);
+  });
+
+  /* ---------- hero scroll cue ---------- */
+  const heroEl = $(".hero");
+  if (heroEl) {
+    const cue = document.createElement("button");
+    cue.type = "button"; cue.className = "scroll-cue"; cue.innerHTML = "<i></i>Scroll to explore";
+    heroEl.insertAdjacentElement("afterend", cue);
+    cue.addEventListener("click", () => {
+      const t = $("#heroStats"); if (!t) return;
+      scrollTo({ top: t.getBoundingClientRect().top + scrollY - mast.offsetHeight - 24, behavior: reduced ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- section rail: one dot per section of the current page ---------- */
+  const rail = document.createElement("nav"); rail.className = "rail"; rail.setAttribute("aria-label", "Sections on this page");
+  document.body.appendChild(rail);
+  let railIO = null;
+  function buildRail() {
+    railIO && railIO.disconnect();
+    const heads = $$(".page.on h1, .page.on h2").filter((h) => isShown(h) && h.offsetParent);
+    rail.innerHTML = "";
+    if (heads.length < 3) return;
+    heads.forEach((h, i) => {
+      const b = document.createElement("button"); b.type = "button";
+      const label = h.textContent.replace(/\s+/g, " ").trim();
+      b.innerHTML = `<span>${label.length > 46 ? label.slice(0, 44) + "…" : label}</span>`;
+      b.setAttribute("aria-label", label);
+      b.addEventListener("click", () => scrollTo({ top: i ? h.getBoundingClientRect().top + scrollY - mast.offsetHeight - 20 : 0, behavior: reduced ? "auto" : "smooth" }));
+      h.__dot = b; rail.appendChild(b);
+    });
+    railIO = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      $$("button", rail).forEach((b) => b.classList.toggle("on", b === e.target.__dot));
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    heads.forEach((h) => railIO.observe(h));
+    heads[0].__dot.classList.add("on");
+  }
+
+  /* ---------- gentle parallax on the hero video ---------- */
+  const heroMedia = $(".hero-media");
+  if (heroMedia && !reduced) addEventListener("scroll", () => {
+    if (!heroMedia.closest(".page.on")) return;
+    heroMedia.style.setProperty("--py", Math.min(60, scrollY * 0.08).toFixed(1) + "px");
+  }, { passive: true });
+
   /* ---------- wire up ---------- */
-  const refresh = () => { sync(); movePills(); onScroll(); };
+  const refresh = () => { sync(); movePills(); onScroll(); buildRail(); };
   tag(); prepImages(); spotlight(); heroBall();
   addEventListener("hashchange", () => requestAnimationFrame(refresh));   // after app.js has switched pages
   addEventListener("resize", movePills);
