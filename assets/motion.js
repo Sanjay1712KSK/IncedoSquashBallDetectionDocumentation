@@ -15,7 +15,8 @@
     [".h-sec, .page h2", "rv-blur"],
     [".stat, .mini-card, .card-plain, .step, .tl, .bar-row, .callout, .person, .facts > div, .explain > div, .credit-box > div, .eq-box, .seg, .chips, .chart-legend, .note-small, .two-col > div:not(.cards4), .depth > *, .legend-box, .flow", ""],
     [".wide-fig, .hero-media, .gallery figure, .table-wrap, .frame-3d, .vcard, .next-ch", "rv-zoom"],
-    [".about-cta, .scroll-cue", ""],
+    [".about-cta, .scroll-cue, .scene-copy > p, .beats, .scene-note", ""],
+    [".tile, .connect, .stage", "rv-zoom"],
     [".timeline, .bars", ""],
   ];
 
@@ -77,6 +78,7 @@
   /* ---------- per-element hooks ---------- */
   function onReveal(el) {
     if (el.classList.contains("stat")) countUp($(".v", el));
+    if (el.classList.contains("tile") && $(".big", el)) countUp($(".big", el));
     if (el.classList.contains("bars")) growBars(el);
   }
   function onHide(el) {
@@ -130,7 +132,7 @@
   /* ---------- cursor spotlight + tilt on cards ---------- */
   function spotlight() {
     if (!finePointer) return;
-    $$(".vcard, .mini-card, .card-plain, .person, .step, .credit-box > div").forEach((el) => {
+    $$(".vcard, .mini-card, .card-plain, .person, .step, .credit-box > div, .tile").forEach((el) => {
       if (el.dataset.spot) return;
       el.dataset.spot = "1";
       el.classList.add("spot");
@@ -322,6 +324,15 @@
   if (heroMedia && !reduced) addEventListener("scroll", () => {
     if (!heroMedia.closest(".page.on")) return;
     heroMedia.style.setProperty("--py", Math.min(60, scrollY * 0.08).toFixed(1) + "px");
+  }, { passive: true });
+
+  /* ---------- About hero: shrinks and fades a little as you scroll past it ---------- */
+  const aboutHero = $(".about-hero");
+  if (aboutHero && !reduced) addEventListener("scroll", () => {
+    if (!aboutHero.closest(".page.on")) return;
+    const k = Math.min(1, scrollY / 600);
+    aboutHero.style.setProperty("--hs", (1 - k * 0.06).toFixed(3));
+    aboutHero.style.setProperty("--ho", (1 - k * 0.5).toFixed(3));
   }, { passive: true });
 
   /* ---------- wire up ---------- */

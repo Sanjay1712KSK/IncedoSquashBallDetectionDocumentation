@@ -29,6 +29,7 @@ Every number on the site is generated from the project's result files and measur
 | Section | What you'll find |
 |---|---|
 | **Overview** | The short version, key results and an 84-second highlight reel |
+| **Explained** | Seven animated scenes that show, without any jargon, what the videos and charts mean (start here) |
 | **The problem** | Why a tiny, blurred, often hidden ball is hard to track |
 | **How it works** | Three frames in, a heat map out, then the path is followed, explained in plain words |
 | **Results** | Original vs v5 on eight test and validation sets, and the six-version timeline |
@@ -45,8 +46,11 @@ Every number on the site is generated from the project's result files and measur
 ├── assets/
 │   ├── style.css       # layout, components and colour tokens (light + dark)
 │   ├── motion.css      # scroll reveals, card interactions, hero animation
-│   ├── theme.css       # gradient theme, About page, next-chapter cards, section rail
+│   ├── theme.css       # gold gradient accents, GitHub links, next-chapter cards, section rail
+│   ├── explain.css     # "Explained" tab: animated scenes
+│   ├── about.css       # About page: hero, bento highlights, team cards, connect panel
 │   ├── app.js          # routing, tabs, charts, galleries, tables, lightbox
+│   ├── explain.js      # the seven explainer animations (SVG, step-by-step with subtitles)
 │   ├── motion.js       # animation layer (reveals, count-ups, tilt, parallax, theme wipe)
 │   └── data.js         # all measured results (window.SITE)
 ├── media/              # rendered videos, posters, 3D trajectories, figures, team photos

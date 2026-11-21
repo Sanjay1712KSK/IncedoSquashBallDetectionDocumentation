@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="assets/motion.css">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/explain.css">
+<link rel="stylesheet" href="assets/about.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130b'/%3E%3Cpath d='M4 22h24M16 22v8' stroke='%23f59e0b' stroke-width='2'/%3E%3Ccircle cx='20' cy='11' r='4' fill='%23facc15'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -168,13 +169,13 @@
           <li><button type="button">Right, our final version (v5): it stays on the ball.</button></li>
           <li><button type="button">The numbers under each video card count exactly this: balls found and false alarms.</button></li>
         </ol>
+        <p class="scene-note">Illustration only. The real numbers are printed under each video.</p>
         <a class="btn" href="#/videos/labelled">Watch the 26 marked clips →</a>
       </div>
       <figure class="stage">
         <svg viewBox="0 0 640 400" role="img" aria-label="Animation: Original vs final, side by side"></svg>
         <figcaption class="stage-cap" aria-live="polite"></figcaption>
         <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
-        <p class="stage-note">Illustration only. The real numbers are printed under each video.</p>
       </figure>
     </article>
     <article class="scene" data-scene="grid">
@@ -188,13 +189,13 @@
           <li><button type="button">Watch the yellow dot: each newer version sits on the ball more often.</button></li>
           <li><button type="button">Same footage, same moment: the only thing that changes is the model.</button></li>
         </ol>
+        <p class="scene-note">These videos have no human marks, so they show behaviour, not accuracy.</p>
         <a class="btn" href="#/videos/matches">Watch the 20 match videos →</a>
       </div>
       <figure class="stage">
         <svg viewBox="0 0 640 400" role="img" aria-label="Animation: The four-panel match videos"></svg>
         <figcaption class="stage-cap" aria-live="polite"></figcaption>
         <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
-        <p class="stage-note">These videos have no human marks, so they show behaviour, not accuracy.</p>
       </figure>
     </article>
     <article class="scene" data-scene="court">
@@ -230,13 +231,13 @@
           <li><button type="button">False alarm: a dot where there was no ball.</button></li>
           <li><button type="button">F1 combines both into one number. It is only high if the model finds the ball and avoids false alarms.</button></li>
         </ol>
+        <p class="scene-note">Illustration: 7 found, 2 missed, 1 false alarm.</p>
         <a class="btn" href="#/results">See the results →</a>
       </div>
       <figure class="stage">
         <svg viewBox="0 0 640 400" role="img" aria-label="Animation: How a version gets its score"></svg>
         <figcaption class="stage-cap" aria-live="polite"></figcaption>
         <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
-        <p class="stage-note">Illustration: 7 found, 2 missed, 1 false alarm.</p>
       </figure>
     </article>
     <article class="scene" data-scene="threed">
@@ -690,50 +691,72 @@
 <!-- ================================================================ ABOUT -->
 <section class="page" data-page="about">
   <div class="wrap about-hero">
-    <div class="page-head">
-      <p class="kicker">About this work</p>
-      <h1>Team, rights and access</h1>
-      <p class="lede">The people behind the ball-detection model, the 3D trajectory pipeline and this documentation.</p>
-    </div>
+    <p class="kicker">About this work</p>
+    <h1>Team, rights and access</h1>
+    <p class="lede">The people behind the ball-detection model, the 3D trajectory pipeline and this documentation.</p>
     <div class="about-cta">
       <a class="btn primary" href="https://github.com/Sanjay1712KSK/IncedoSquashBallDetectionDocumentation" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Check out this repository on GitHub</a>
+      <a class="btn" href="#/explained">See it explained →</a>
     </div>
   </div>
 
   <div class="wrap">
-    <div class="team">
-      <article class="person">
-        <div class="person-top">
-          <div class="photo"><img src="media/team/sanjay.jpg" alt="Sanjay Kumar" loading="lazy" width="460" height="460"></div>
-          <div>
-            <p class="kicker">Ball detection · 3D port · documentation</p>
-            <h3>Sanjay Kumar</h3>
-            <dl class="kv"><div><dt>Roll no.</dt><dd>RA2311026010321</dd></div></dl>
-          </div>
-        </div>
-        <p class="role">Ball detection model (TrackNetV1 v3 → v5), data, training and evaluation; ported the 3D pipeline from TrackNetV2 to TrackNetV1 and extended it (automatic calibration, v2 engine); this documentation</p>
-        <div class="links">
+    <div class="bento">
+      <a class="tile t-hero" href="#/results">
+        <p class="kicker">The model · TrackNetV1 → v5</p>
+        <h3>From one match to courts it has never seen.</h3>
+        <p>We took a ball-tracking model that worked on a single match and rebuilt how it learns. It now marks where the ball is, frame by frame, on courts it has never seen, at the same speed as before.</p>
+        <span class="tile-go">What improved →</span>
+        <span class="t-orb" aria-hidden="true"></span>
+      </a>
+      <a class="tile" href="#/videos"><span class="big">50</span><p>rendered videos to watch</p></a>
+      <a class="tile" href="#/results"><span class="big">6</span><p>versions, each measured on footage it never trained on</p></a>
+      <div class="tile"><span class="big">16<small> ms</small></span><p>per frame on a laptop graphics card</p></div>
+      <div class="tile"><span class="big">9.9<small> M</small></span><p>learned numbers ("parameters") in TrackNetV1</p></div>
+      <a class="tile t-wide" href="#/3d"><span class="big">3D</span><p>From flat video to the ball's path in a real-size court.</p><span class="tile-go">Open the 3D view →</span></a>
+    </div>
+
+    <h2 class="h-sec sep">The team</h2>
+    <div class="team pro-team">
+      <article class="person pro">
+        <div class="pro-photo"><img src="media/team/sanjay.jpg" alt="Sanjay Kumar" loading="lazy" width="460" height="460"></div>
+        <div class="pro-body">
+          <p class="kicker">Ball detection · 3D port · documentation</p>
+          <h3>Sanjay Kumar</h3>
+          <dl class="kv"><div><dt>Roll no.</dt><dd>RA2311026010321</dd></div></dl>
+          <p class="role">Ball detection model (TrackNetV1 v3 → v5), data, training and evaluation; ported the 3D pipeline from TrackNetV2 to TrackNetV1 and extended it (automatic calibration, v2 engine); this documentation</p>
+          <div class="links">
           <a href="https://github.com/Sanjay1712KSK" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
           <a href="https://sanjay1712ksk.github.io/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg>Portfolio</a>
           <a href="https://www.linkedin.com/in/sanjaykumarksk" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
           <a href="https://medium.com/@sanjayksk1712" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-md"/></svg>Medium</a>
         </div>
-      </article>
-      <article class="person">
-        <div class="person-top">
-          <div class="photo alt"><img src="media/team/amudhan.png" alt="Amudhan Manimaran" loading="lazy" width="460" height="460"></div>
-          <div>
-            <p class="kicker">3D trajectory pipeline · TrackNetV2</p>
-            <h3>Amudhan Manimaran</h3>
-          </div>
         </div>
-        <p class="role">Original 3D trajectory pipeline (camera calibration, physics solver, 3D court and overlay) and the TrackNetV2 work</p>
-        <div class="links">
+      </article>
+      <article class="person pro">
+        <div class="pro-photo"><img src="media/team/amudhan.png" alt="Amudhan Manimaran" loading="lazy" width="460" height="460"></div>
+        <div class="pro-body">
+          <p class="kicker">3D trajectory pipeline · TrackNetV2</p>
+          <h3>Amudhan Manimaran</h3>
+          <p class="role">Original 3D trajectory pipeline (camera calibration, physics solver, 3D court and overlay) and the TrackNetV2 work</p>
+          <div class="links">
           <a href="https://github.com/AmudhanManimaran" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
           <a href="https://amudhanmanimaran.github.io/Portfolio/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg>Portfolio</a>
           <a href="https://www.linkedin.com/in/amudhan-manimaran-3621bb32a" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
         </div>
+        </div>
       </article>
+    </div>
+
+    <div class="connect">
+      <p class="kicker">Connect with the team</p>
+      <h2>Interested in this work? Let's talk.</h2>
+      <p>For collaboration, questions about the project or opportunities, reach out to us directly.</p>
+      <div class="connect-btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/sanjaykumarksk" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>Sanjay on LinkedIn</a>
+        <a class="btn primary" href="https://www.linkedin.com/in/amudhan-manimaran-3621bb32a" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>Amudhan on LinkedIn</a>
+        <a class="btn" href="https://github.com/Sanjay1712KSK/IncedoSquashBallDetectionDocumentation" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>View on GitHub</a>
+      </div>
     </div>
 
     <div class="grid2 sep">

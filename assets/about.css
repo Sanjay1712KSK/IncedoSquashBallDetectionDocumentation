@@ -1,0 +1,68 @@
+/* About page: product-page layout (big centred hero, bento highlights, large team cards, connect panel). */
+
+/* hero: centred, very large, shrinks slightly as you scroll (set by motion.js via --hs / --ho) */
+.about-hero{display:block;text-align:center;padding-top:clamp(24px,6vw,72px);padding-bottom:clamp(24px,5vw,56px);margin-bottom:0;
+  transform:scale(var(--hs,1));opacity:var(--ho,1);transform-origin:50% 0}
+.about-hero .kicker{margin-bottom:18px}
+.about-hero h1{font-size:clamp(44px,7.4vw,96px);line-height:1;letter-spacing:-.045em;margin:0 auto 22px;max-width:14ch}
+.about-hero .lede{margin:0 auto;max-width:640px;font-size:clamp(18px,2vw,22px)}
+.about-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.about-cta .btn{padding:13px 22px;font-size:16px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:16px;margin-top:24px}
+.tile{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:26px;background:var(--card);border:1px solid var(--rule);
+  color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s}
+.tile:hover{color:var(--ink);transform:translateY(-6px) scale(1.012);border-color:transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;
+  box-shadow:0 30px 60px -30px color-mix(in srgb,var(--accent) 55%,transparent)}
+.tile p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.45}
+.tile .big{font:700 clamp(46px,5.4vw,72px)/.95 var(--serif);letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+  background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile .big small{font-size:.4em;letter-spacing:-.01em}
+.t-hero{grid-column:span 2;grid-row:span 2;justify-content:flex-end;padding:34px;
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),var(--card)}
+.t-hero h3{font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.04em;margin:0 0 8px;max-width:16ch}
+.t-hero p{font-size:16px;max-width:46ch}
+.t-wide{grid-column:1/-1;min-height:150px;
+  background:radial-gradient(70% 140% at 0% 100%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),var(--card)}
+.tile-go{margin-top:10px;font-weight:600;font-size:14px;color:var(--accent-ink);transition:transform .3s var(--ease)}
+.tile:hover .tile-go{transform:translateX(6px)}
+.t-orb{position:absolute;z-index:-1;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:var(--grad);filter:blur(40px);opacity:.35;
+  animation:orb 9s ease-in-out infinite alternate}
+@keyframes orb{to{transform:translate(-60px,50px) scale(1.25)}}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.t-hero,.t-wide{grid-column:auto;grid-row:auto}}
+
+/* team: large photo cards */
+.pro-team{gap:20px}
+.person.pro{padding:0;gap:0;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.person.pro::after{display:none}
+.pro-photo{position:relative;aspect-ratio:16/11;overflow:hidden;background:#000}
+.pro-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.pro-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,var(--card),transparent)}
+.person.pro:hover .pro-photo img{transform:scale(1.08)}
+.pro-body{padding:4px 28px 28px;margin-top:-34px;position:relative;display:flex;flex-direction:column;gap:10px}
+.pro-body h3{font-size:clamp(26px,2.8vw,34px);letter-spacing:-.04em;margin:0}
+.pro-body .kicker{margin:0;font-size:11px}
+.pro-body .role{margin:0;color:var(--ink-2)}
+.person.pro:hover{transform:translateY(-6px);box-shadow:0 34px 70px -34px color-mix(in srgb,var(--accent) 55%,transparent)}
+.person.pro{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s,border-color .4s}
+
+/* connect panel */
+.connect{margin-top:72px;text-align:center;border-radius:32px;padding:clamp(36px,6vw,72px) 24px;position:relative;overflow:hidden;isolation:isolate;
+  background:#100e09;color:#fff8e6;border:1px solid var(--rule)}
+.connect::before{content:"";position:absolute;inset:-40%;z-index:-1;
+  background:conic-gradient(from 0deg at 50% 50%,transparent 0 20%,rgba(245,158,11,.35) 30%,transparent 40% 70%,rgba(250,204,21,.25) 80%,transparent 90%);
+  animation:spin 18s linear infinite}
+.connect::after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:31px;background:radial-gradient(80% 120% at 50% 0%,rgba(245,158,11,.18),transparent 60%),#100e09}
+.connect h2{font-size:clamp(30px,4.4vw,56px);line-height:1.02;letter-spacing:-.045em;margin:0 auto 14px;max-width:16ch;color:#fff8e6}
+.connect > p:not(.kicker){color:#c4bca2;max-width:520px;margin:0 auto;font-size:17px}
+.connect-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.connect .btn:not(.primary){background:rgba(255,248,230,.06);color:#fff8e6;border-color:rgba(255,248,230,.2)}
+.connect .btn:not(.primary):hover{color:#fff8e6;border-color:rgba(255,248,230,.5)}
+
+.about-hero + .wrap .grid2.sep{margin-top:56px}
+
+@media (prefers-reduced-motion:reduce){.t-orb,.connect::before{animation:none}.about-hero{transform:none;opacity:1}}

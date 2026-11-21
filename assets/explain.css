@@ -40,7 +40,8 @@
 .story{flex:1;display:flex;gap:5px}
 .story i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;cursor:pointer}
 .story i b{display:block;height:100%;width:calc(var(--sp,0) * 100%);background:#facc15}
-.stage-note{position:absolute;top:10px;right:12px;margin:0;font:500 11px var(--mono);color:rgba(255,248,230,.7);background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px}
+.scene-note{margin:-8px 0 20px;font:500 12px/1.5 var(--mono);color:var(--ink-3)}
+.scene-note::before{content:"ⓘ ";color:var(--accent)}
 
 /* svg pieces */
 .x-lbl{fill:#fff8e6;font-size:15px;font-weight:600}
