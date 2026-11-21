@@ -1,26 +1,32 @@
-/* Squash Ball Tracking documentation site. Editorial, quiet, one accent (court-line red). */
+/* Squash Ball Tracking documentation site. Gold on black / cream; Space Grotesk + Inter + JetBrains Mono. */
 :root{
-  --paper:#f5f6fc; --paper-2:#eaecf7; --card:#ffffff; --ink:#0e1124; --ink-2:#474c66; --ink-3:#757a95;
-  --rule:#dcdfee; --rule-2:#e7e9f4; --accent:#5b4ff5; --accent-ink:#4a3fe0; --accent-2:#0eaec2; --v5:#5b4ff5; --orig:#b6bacb;
-  --good:#0f9b76; --warn:#c2620f; --shadow:0 1px 0 rgba(14,17,36,.04),0 12px 32px -14px rgba(46,38,140,.28);
-  --grad:linear-gradient(120deg,#5b4ff5 0%,#9b5cf6 48%,#0eaec2 100%);
-  --glow-a:rgba(91,79,245,.16); --glow-b:rgba(14,174,194,.13); --glow-c:rgba(155,92,246,.10);
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; --r:10px; --ease:cubic-bezier(.2,.7,.2,1);
+  --paper:#fbf8ef; --paper-2:#f3eddc; --card:#fffdf6; --ink:#16130b; --ink-2:#4f4938; --ink-3:#7c745d;
+  --rule:#e6ddc4; --rule-2:#efe8d4; --accent:#b45309; --accent-ink:#92400e; --accent-2:#d97706; --v5:#d97706; --orig:#c4bba3;
+  --good:#15803d; --warn:#b91c1c; --shadow:0 1px 0 rgba(22,19,11,.04),0 12px 32px -14px rgba(120,80,10,.28);
+  --grad:linear-gradient(120deg,#b45309 0%,#f59e0b 52%,#facc15 100%);
+  --grad-text:linear-gradient(120deg,#92400e 0%,#c2410c 40%,#d97706 100%);
+  --on-grad:#1a1405;
+  --glow-a:rgba(245,158,11,.16); --glow-b:rgba(250,204,21,.12); --glow-c:rgba(180,83,9,.08);
+  --serif:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; --r:12px; --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#090b17; --paper-2:#121531; --card:#10132a; --ink:#eceefb; --ink-2:#b0b4cf; --ink-3:#8086a6;
-  --rule:#252a4a; --rule-2:#1b1f3f; --accent:#8e84ff; --accent-ink:#a89fff; --accent-2:#3fd8ea; --v5:#8e84ff; --orig:#4a5072;
-  --good:#3fd6a8; --warn:#f0a35e; --shadow:0 1px 0 rgba(0,0,0,.25),0 14px 36px -16px rgba(0,0,0,.75);
-  --grad:linear-gradient(120deg,#8e84ff 0%,#c084fc 48%,#3fd8ea 100%);
-  --glow-a:rgba(142,132,255,.20); --glow-b:rgba(63,216,234,.12); --glow-c:rgba(192,132,252,.12); color-scheme:dark}}
+  --paper:#0e0d09; --paper-2:#1a1810; --card:#15130d; --ink:#f6f0dc; --ink-2:#c4bca2; --ink-3:#8f8870;
+  --rule:#2f2b1d; --rule-2:#232016; --accent:#f59e0b; --accent-ink:#fbbf24; --accent-2:#fde047; --v5:#f59e0b; --orig:#4f4a37;
+  --good:#4ade80; --warn:#f87171; --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 36px -16px rgba(0,0,0,.8);
+  --grad:linear-gradient(120deg,#d97706 0%,#f59e0b 50%,#fde047 100%);
+  --grad-text:linear-gradient(120deg,#f59e0b 0%,#fbbf24 50%,#fde68a 100%);
+  --on-grad:#1a1405;
+  --glow-a:rgba(245,158,11,.13); --glow-b:rgba(253,224,71,.07); --glow-c:rgba(217,119,6,.10); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#090b17; --paper-2:#121531; --card:#10132a; --ink:#eceefb; --ink-2:#b0b4cf; --ink-3:#8086a6;
-  --rule:#252a4a; --rule-2:#1b1f3f; --accent:#8e84ff; --accent-ink:#a89fff; --accent-2:#3fd8ea; --v5:#8e84ff; --orig:#4a5072;
-  --good:#3fd6a8; --warn:#f0a35e; --shadow:0 1px 0 rgba(0,0,0,.25),0 14px 36px -16px rgba(0,0,0,.75);
-  --grad:linear-gradient(120deg,#8e84ff 0%,#c084fc 48%,#3fd8ea 100%);
-  --glow-a:rgba(142,132,255,.20); --glow-b:rgba(63,216,234,.12); --glow-c:rgba(192,132,252,.12); color-scheme:dark}
+  --paper:#0e0d09; --paper-2:#1a1810; --card:#15130d; --ink:#f6f0dc; --ink-2:#c4bca2; --ink-3:#8f8870;
+  --rule:#2f2b1d; --rule-2:#232016; --accent:#f59e0b; --accent-ink:#fbbf24; --accent-2:#fde047; --v5:#f59e0b; --orig:#4f4a37;
+  --good:#4ade80; --warn:#f87171; --shadow:0 1px 0 rgba(0,0,0,.3),0 14px 36px -16px rgba(0,0,0,.8);
+  --grad:linear-gradient(120deg,#d97706 0%,#f59e0b 50%,#fde047 100%);
+  --grad-text:linear-gradient(120deg,#f59e0b 0%,#fbbf24 50%,#fde68a 100%);
+  --on-grad:#1a1405;
+  --glow-a:rgba(245,158,11,.13); --glow-b:rgba(253,224,71,.07); --glow-c:rgba(217,119,6,.10); color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}

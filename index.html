@@ -7,11 +7,12 @@
 <meta name="description" content="Documentation of a computer-vision system that finds and follows the ball in squash match video. Prepared for Incedo by Sanjay Kumar, with 3D work by Amudhan Manimaran.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/motion.css">
 <link rel="stylesheet" href="assets/theme.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1124'/%3E%3Cpath d='M4 22h24M16 22v8' stroke='%238e84ff' stroke-width='2'/%3E%3Ccircle cx='20' cy='11' r='4' fill='%23f2efe7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/explain.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130b'/%3E%3Cpath d='M4 22h24M16 22v8' stroke='%23f59e0b' stroke-width='2'/%3E%3Ccircle cx='20' cy='11' r='4' fill='%23facc15'/%3E%3C/svg%3E">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,7 +29,7 @@
 
 <header class="masthead">
   <div class="wrap mast-row">
-    <a class="brand" href="#/overview" aria-label="Squash Ball Tracking, home">
+    <a class="brand" href="#/explained" aria-label="Squash Ball Tracking, explained in animations">
       <svg class="brand-mark" viewBox="0 0 40 28" aria-hidden="true"><path d="M1 20h38M20 20v8M1 9h38" /><circle cx="27" cy="13" r="3.4"/></svg>
       <span><b>Squash Ball Tracking</b><small>Computer vision · prepared for Incedo</small></span>
     </a>
@@ -40,6 +41,7 @@
   <nav class="tabs wrap" aria-label="Sections">
     <div class="tabs-track" role="tablist">
       <a role="tab" href="#/overview" data-tab="overview">Overview</a>
+      <a role="tab" href="#/explained" data-tab="explained">Explained</a>
       <a role="tab" href="#/problem" data-tab="problem">The problem</a>
       <a role="tab" href="#/how" data-tab="how">How it works</a>
       <a role="tab" href="#/results" data-tab="results">Results</a>
@@ -101,6 +103,163 @@
       <div><dt>Speed</dt><dd>About 16 ms per frame on a laptop graphics card</dd></div>
       <div><dt>Built by</dt><dd>Sanjay Kumar (ball detection, 3D port to v5) · Amudhan Manimaran (original 3D pipeline)</dd></div>
     </dl>
+  </div>
+</section>
+
+<!-- ================================================================ EXPLAINED -->
+<section class="page" data-page="explained">
+  <div class="wrap page-head">
+    <p class="kicker">Start here</p>
+    <h1>Squash ball tracking, explained in animations</h1>
+    <p class="lede">No technical background needed. Each short animation shows what one kind of video or chart on this site is telling you. Tap any step to jump to it.</p>
+  </div>
+  <div class="wrap scenes">
+    <article class="scene" data-scene="legend">
+      <div class="scene-copy">
+        <p class="scene-n">01 / 07</p>
+        <h2>What the markings in the videos mean</h2>
+        <p>Every rendered video draws the computer's guess on top of the real match footage. Here is how to read it.</p>
+        <ol class="beats">
+          <li><button type="button">This is a squash match, seen from the broadcast camera. The small dark dot is the ball.</button></li>
+          <li><button type="button">Yellow dot: where the computer thinks the ball is.</button></li>
+          <li><button type="button">Diamond: the computer really detected the ball in this frame.</button></li>
+          <li><button type="button">Tail: where the ball has just been, so you can follow its flight.</button></li>
+          <li><button type="button">Green ring: where a person marked the ball by hand. Yellow inside green means the computer got it right.</button></li>
+        </ol>
+        <a class="btn" href="#/videos/highlights">Watch the highlight reel →</a>
+      </div>
+      <figure class="stage">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Animation: What the markings in the videos mean"></svg>
+        <figcaption class="stage-cap" aria-live="polite"></figcaption>
+        <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
+        
+      </figure>
+    </article>
+    <article class="scene" data-scene="detect">
+      <div class="scene-copy">
+        <p class="scene-n">02 / 07</p>
+        <h2>How the computer finds the ball</h2>
+        <p>The model never "sees" a ball the way we do. It looks for something small that moves.</p>
+        <ol class="beats">
+          <li><button type="button">It looks at three frames in a row, not a single photo.</button></li>
+          <li><button type="button">Stacking them makes moving things stand out from things that stay still.</button></li>
+          <li><button type="button">It paints a heat map: the brighter a spot, the more likely it is the ball.</button></li>
+          <li><button type="button">Spots that never move, like ceiling lights, are thrown out.</button></li>
+          <li><button type="button">The winning spot becomes the yellow dot you see in the videos.</button></li>
+        </ol>
+        <a class="btn" href="#/how">How it works, step by step →</a>
+      </div>
+      <figure class="stage">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Animation: How the computer finds the ball"></svg>
+        <figcaption class="stage-cap" aria-live="polite"></figcaption>
+        <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
+        
+      </figure>
+    </article>
+    <article class="scene" data-scene="compare">
+      <div class="scene-copy">
+        <p class="scene-n">03 / 07</p>
+        <h2>Original vs final, side by side</h2>
+        <p>Most comparison videos put the original model and our final model (v5) next to each other on the same footage.</p>
+        <ol class="beats">
+          <li><button type="button">Same video, two versions of the model, side by side.</button></li>
+          <li><button type="button">Left, the original: on a court it never trained on, it often loses the ball…</button></li>
+          <li><button type="button">…and sometimes marks a light instead. That is a false alarm.</button></li>
+          <li><button type="button">Right, our final version (v5): it stays on the ball.</button></li>
+          <li><button type="button">The numbers under each video card count exactly this: balls found and false alarms.</button></li>
+        </ol>
+        <a class="btn" href="#/videos/labelled">Watch the 26 marked clips →</a>
+      </div>
+      <figure class="stage">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Animation: Original vs final, side by side"></svg>
+        <figcaption class="stage-cap" aria-live="polite"></figcaption>
+        <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
+        <p class="stage-note">Illustration only. The real numbers are printed under each video.</p>
+      </figure>
+    </article>
+    <article class="scene" data-scene="grid">
+      <div class="scene-copy">
+        <p class="scene-n">04 / 07</p>
+        <h2>The four-panel match videos</h2>
+        <p>The 20 match videos show four versions of the model at once, so you can watch the improvement happen.</p>
+        <ol class="beats">
+          <li><button type="button">Four copies of the same match, one for each version of the model.</button></li>
+          <li><button type="button">Original, v2, v3 and v5 (final), in reading order.</button></li>
+          <li><button type="button">Watch the yellow dot: each newer version sits on the ball more often.</button></li>
+          <li><button type="button">Same footage, same moment: the only thing that changes is the model.</button></li>
+        </ol>
+        <a class="btn" href="#/videos/matches">Watch the 20 match videos →</a>
+      </div>
+      <figure class="stage">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Animation: The four-panel match videos"></svg>
+        <figcaption class="stage-cap" aria-live="polite"></figcaption>
+        <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
+        <p class="stage-note">These videos have no human marks, so they show behaviour, not accuracy.</p>
+      </figure>
+    </article>
+    <article class="scene" data-scene="court">
+      <div class="scene-copy">
+        <p class="scene-n">05 / 07</p>
+        <h2>Why the court lines matter</h2>
+        <p>Thin, bright court lines are the thing most often mistaken for a ball. The final version learned where they are.</p>
+        <ol class="beats">
+          <li><button type="button">Court lines look a lot like a blurred ball: thin, bright and everywhere.</button></li>
+          <li><button type="button">A second small model first finds the court lines.</button></li>
+          <li><button type="button">A guess sitting on an empty line now has to be much more convincing…</button></li>
+          <li><button type="button">…but a real ball on a line is always kept.</button></li>
+          <li><button type="button">Result: fewer false alarms, without losing real balls.</button></li>
+        </ol>
+        <a class="btn" href="#/technical/court">Court model details →</a>
+      </div>
+      <figure class="stage">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Animation: Why the court lines matter"></svg>
+        <figcaption class="stage-cap" aria-live="polite"></figcaption>
+        <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
+        
+      </figure>
+    </article>
+    <article class="scene" data-scene="score">
+      <div class="scene-copy">
+        <p class="scene-n">06 / 07</p>
+        <h2>How a version gets its score</h2>
+        <p>Every result on the Results page comes from comparing the computer's dots with marks made by people.</p>
+        <ol class="beats">
+          <li><button type="button">People marked the ball in every frame of the test clips (green rings).</button></li>
+          <li><button type="button">Found: the dot lands on the mark, within about the ball's own size.</button></li>
+          <li><button type="button">Missed: the ball was there, but the computer put no dot.</button></li>
+          <li><button type="button">False alarm: a dot where there was no ball.</button></li>
+          <li><button type="button">F1 combines both into one number. It is only high if the model finds the ball and avoids false alarms.</button></li>
+        </ol>
+        <a class="btn" href="#/results">See the results →</a>
+      </div>
+      <figure class="stage">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Animation: How a version gets its score"></svg>
+        <figcaption class="stage-cap" aria-live="polite"></figcaption>
+        <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
+        <p class="stage-note">Illustration: 7 found, 2 missed, 1 false alarm.</p>
+      </figure>
+    </article>
+    <article class="scene" data-scene="threed">
+      <div class="scene-copy">
+        <p class="scene-n">07 / 07</p>
+        <h2>From flat video to a 3D flight path</h2>
+        <p>The 3D videos rebuild where the ball actually flew inside a real-size court.</p>
+        <ol class="beats">
+          <li><button type="button">A video is flat: on its own it cannot tell near from far.</button></li>
+          <li><button type="button">The court's real size is known, so matching its corners tells us where the camera stands.</button></li>
+          <li><button type="button">Each detected ball becomes a line of sight from the camera.</button></li>
+          <li><button type="button">Physics (gravity and bounces) picks the one flight path that fits them all.</button></li>
+          <li><button type="button">The result: the ball's path in 3D, with its height, bounce spot and speed.</button></li>
+        </ol>
+        <a class="btn" href="#/3d">Open the 3D view →</a>
+      </div>
+      <figure class="stage">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Animation: From flat video to a 3D flight path"></svg>
+        <figcaption class="stage-cap" aria-live="polite"></figcaption>
+        <div class="stage-bar"><button type="button" class="stage-play" aria-label="Pause animation">❚❚</button><div class="story"></div></div>
+        
+      </figure>
+    </article>
   </div>
 </section>
 
@@ -617,6 +776,7 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/explain.js"></script>
 <script src="assets/motion.js"></script>
 </body>
 </html>
