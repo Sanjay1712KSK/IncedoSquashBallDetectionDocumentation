@@ -56,7 +56,7 @@
       <div class="bar-pair"><div class="bar orig" title="Original ${pct(o)}"><i data-w="${o}"></i><em>${pct(o)}</em></div>
       <div class="bar v5" title="v5 ${pct(v)}"><i data-w="${v}"></i><em>${pct(v)}</em></div></div></div>`;
   }).join("");
-  const growBars = () => $$("#barsMain .bar i").forEach((i) => { i.style.width = `calc(${Math.max(0.4, 100 * i.dataset.w)}% * .86)`; });
+  // bars grow when scrolled into view: see assets/motion.js
 
   /* ---------- timeline ---------- */
   const TL = [
@@ -337,7 +337,6 @@
       $$("button", seg).forEach((b) => { const on = b.dataset.sub === s; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
       $$(`.page[data-page="${pg}"] .sub`).forEach((x) => x.classList.toggle("on", x.dataset.subpage === s));
     }
-    if (pg === "results") requestAnimationFrame(() => requestAnimationFrame(growBars));
     $$("video").forEach((v) => { if (!v.closest(".page.on") && v !== lbv) v.pause(); });
     if (!route.first) window.scrollTo({ top: 0, behavior: "instant" });
     route.first = false;
