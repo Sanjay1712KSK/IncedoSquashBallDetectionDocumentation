@@ -245,9 +245,6 @@
       trail.push([ball.x, ball.y]); if (trail.length > 34) trail.shift();
 
       ctx.clearRect(0, 0, W, H);
-      const accent = getComputedStyle(root).getPropertyValue("--accent").trim() || "#b8323a";
-      ctx.globalAlpha = 0.22; ctx.strokeStyle = accent; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(0, floor); ctx.lineTo(W, floor); ctx.stroke();
       for (let i = 1; i < trail.length; i++) {          // fading trail, like the model's tracking overlay
         ctx.globalAlpha = (i / trail.length) * 0.55; ctx.strokeStyle = "#e8b530"; ctx.lineWidth = 1 + (i / trail.length) * 2.5;
         ctx.beginPath(); ctx.moveTo(trail[i - 1][0], trail[i - 1][1]); ctx.lineTo(trail[i][0], trail[i][1]); ctx.stroke();
