@@ -197,7 +197,7 @@
   const lab = (V2.burst1_15s || {}).vs_labels || {};
   const fx1 = (x) => (x == null ? "–" : Number(x).toFixed(1));
   const h3d = $("#gal3d") && $("#gal3d").previousElementSibling && $("#gal3d").previousElementSibling.previousElementSibling;
-  if (h3d && h3d.tagName === "H2") h3d.textContent = `${bnames.length} new broadcast videos in 3D`;
+  if (h3d && h3d.tagName === "H2") h3d.textContent = `${Object.keys(M2).length} videos in 3D: ${bnames.length} new broadcasts + ${Object.keys(M2).length - bnames.length} reference clips`;
   if (T2.interim && $("#gal3d")) $("#gal3d").insertAdjacentHTML("beforebegin", `<p class="callout compact"><b>Evaluation in progress:</b> ${bnames.length} of 20 broadcast videos were finished when this page was built; the rest are added when the run completes. The labelled accuracy results are complete.</p>`);
   if ($("#stats3d")) $("#stats3d").innerHTML = [
     [`${calOK.length}/${bnames.length}`, "new broadcast videos calibrated automatically"],
@@ -239,9 +239,10 @@
   const mb = /([0-9.]+) ->/.exec(kp.best || ""), mt = /train (\d+) images \/ (\d+) sources, val (\d+) images \/ (\d+) sources/.exec(kp.log_first || "");
   if ($("#kpLine") && mb) $("#kpLine").textContent = `Court-keypoint model: ${pct(+mb[1])} of keypoints within 5 px (at 512×288) on validation videos never used in training` + (mt ? ` (trained on ${mt[1]} images from ${mt[2]} source videos; validated on ${mt[3]} images from ${mt[4]} other videos).` : ".");
   const LBL = { burst1_15s: "burst1 (human-marked clip)", burst6_test: "burst 6 test clip (human-marked)" };
+  const LBLSEL = { ...LBL, burst2_15s: "15-second burst 2" };
   const keys3d = Object.keys(M2).filter((k) => M2[k].trajectory).sort((a, b) => (a.startsWith("broadcast_") ? +a.split("_")[1] : 100 + (a in LBL ? 0 : 1)) - (b.startsWith("broadcast_") ? +b.split("_")[1] : 100 + (b in LBL ? 0 : 1)));
   const sel = $("#sel3d");
-  if (sel) sel.innerHTML = keys3d.map((k) => `<option value="${k}">${LBL[k] || k.replace("broadcast_", "Broadcast video ")}</option>`).join("");
+  if (sel) sel.innerHTML = keys3d.map((k) => `<option value="${k}">${LBLSEL[k] || k.replace("broadcast_", "Broadcast video ")}</option>`).join("");
   const load3d = () => { const k = sel && sel.value || keys3d[0]; const t = (M2[k] || {}).trajectory || "media/3d/burst1_trajectory.html"; $("#traj3d").innerHTML = `<iframe src="${t}" title="Interactive 3D trajectory of the ball"></iframe>`; };
   $("#load3d").addEventListener("click", load3d);
   if (sel) sel.addEventListener("change", load3d);
@@ -255,6 +256,18 @@
         <div class="vlinks">${m.trajectory ? `<a href="${m.trajectory}" target="_blank" rel="noopener">3D court ↗</a>` : ""}${m.calibration ? `<a href="${m.calibration}" target="_blank" rel="noopener">calibration ↗</a>` : ""}</div>`,
       meta: `${L["3d_high_medium_on_true_ball"]} of ${L["3d_high_medium_points"]} confident 3D points land on the human-marked ball` };
   });
+  // other evaluated clips without ball marks (e.g. the 15 s burst 2), same stats as the broadcast cards
+  const OTHER = { burst2_15s: "15-second burst 2 (60 FPS, no ball marks)" };
+  Object.keys(OTHER).filter((k) => V2[k] && M2[k]).forEach((k) => {
+    const r = V2[k], m = M2[k], sh = r.detections_with_3d_high_medium / Math.max(1, r.detections_in_calibrated_frames);
+    labCards.push({ num: 0, title: OTHER[k], tag: `${r.resolution} · ${Math.round(r.fps)} fps · ${r.repeated_frames || 0} repeated frames handled`, v: m,
+      html: `<div class="vstats" style="grid-template-columns:1fr auto"><span>frames calibrated</span><span class="n">${pct(r.calibrated_frames / r.frames, 0)}</span>
+        <span>detections with confident 3D</span><span class="n"><b>${pct(sh, 0)}</b></span><span>median miss</span><span class="n">${fx1(r.median_resid_px)} px</span>
+        <span>points inside the court</span><span class="n">${fx1(r.inside_court_pct)}%</span><span>speed, top 5%</span><span class="n">${r.speed_p95_kmh ? Math.round(r.speed_p95_kmh) + " km/h" : "–"}</span></div>
+        <div class="vlinks">${m.trajectory ? `<a href="${m.trajectory}" target="_blank" rel="noopener">3D court ↗</a>` : ""}${m.calibration ? `<a href="${m.calibration}" target="_blank" rel="noopener">calibration ↗</a>` : ""}</div>`,
+      meta: `${r.flights} flights · ${r.detections_with_3d_high_medium} of ${r.direct_detections} detections with confident 3D` });
+  });
+  labCards.forEach((c, i) => { c.num = bnames.length + i + 1; });
   if (labCards.length && lists.gal3d) { lists.gal3d = lists.gal3d.concat(labCards); $("#gal3d").insertAdjacentHTML("beforeend", labCards.map((it, i) => card(it, bnames.length + i, "gal3d")).join("")); }
 
   /* ---------- technical tables ---------- */
