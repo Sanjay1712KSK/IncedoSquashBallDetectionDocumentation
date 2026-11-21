@@ -1,20 +1,26 @@
 /* Squash Ball Tracking documentation site. Editorial, quiet, one accent (court-line red). */
 :root{
-  --paper:#f5f2ea; --paper-2:#ece7dc; --card:#fbf9f4; --ink:#1b1a17; --ink-2:#56524a; --ink-3:#7c776c;
-  --rule:#d9d2c3; --rule-2:#e6e0d3; --accent:#b8323a; --accent-ink:#9c2930; --v5:#1f6b5c; --orig:#a8a294;
-  --good:#1f6b5c; --warn:#a4561a; --shadow:0 1px 0 rgba(27,26,23,.04),0 8px 24px -12px rgba(27,26,23,.18);
+  --paper:#f5f6fc; --paper-2:#eaecf7; --card:#ffffff; --ink:#0e1124; --ink-2:#474c66; --ink-3:#757a95;
+  --rule:#dcdfee; --rule-2:#e7e9f4; --accent:#5b4ff5; --accent-ink:#4a3fe0; --accent-2:#0eaec2; --v5:#5b4ff5; --orig:#b6bacb;
+  --good:#0f9b76; --warn:#c2620f; --shadow:0 1px 0 rgba(14,17,36,.04),0 12px 32px -14px rgba(46,38,140,.28);
+  --grad:linear-gradient(120deg,#5b4ff5 0%,#9b5cf6 48%,#0eaec2 100%);
+  --glow-a:rgba(91,79,245,.16); --glow-b:rgba(14,174,194,.13); --glow-c:rgba(155,92,246,.10);
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; --r:10px; --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#16150f; --paper-2:#1e1d17; --card:#1c1b16; --ink:#ece8de; --ink-2:#b7b1a3; --ink-3:#8d8778;
-  --rule:#34322a; --rule-2:#2a2822; --accent:#e0646b; --accent-ink:#ef8a90; --v5:#5fbfa6; --orig:#6f6a5e;
-  --good:#5fbfa6; --warn:#e3a262; --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 28px -14px rgba(0,0,0,.6); color-scheme:dark}}
+  --paper:#090b17; --paper-2:#121531; --card:#10132a; --ink:#eceefb; --ink-2:#b0b4cf; --ink-3:#8086a6;
+  --rule:#252a4a; --rule-2:#1b1f3f; --accent:#8e84ff; --accent-ink:#a89fff; --accent-2:#3fd8ea; --v5:#8e84ff; --orig:#4a5072;
+  --good:#3fd6a8; --warn:#f0a35e; --shadow:0 1px 0 rgba(0,0,0,.25),0 14px 36px -16px rgba(0,0,0,.75);
+  --grad:linear-gradient(120deg,#8e84ff 0%,#c084fc 48%,#3fd8ea 100%);
+  --glow-a:rgba(142,132,255,.20); --glow-b:rgba(63,216,234,.12); --glow-c:rgba(192,132,252,.12); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#16150f; --paper-2:#1e1d17; --card:#1c1b16; --ink:#ece8de; --ink-2:#b7b1a3; --ink-3:#8d8778;
-  --rule:#34322a; --rule-2:#2a2822; --accent:#e0646b; --accent-ink:#ef8a90; --v5:#5fbfa6; --orig:#6f6a5e;
-  --good:#5fbfa6; --warn:#e3a262; --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 28px -14px rgba(0,0,0,.6); color-scheme:dark}
+  --paper:#090b17; --paper-2:#121531; --card:#10132a; --ink:#eceefb; --ink-2:#b0b4cf; --ink-3:#8086a6;
+  --rule:#252a4a; --rule-2:#1b1f3f; --accent:#8e84ff; --accent-ink:#a89fff; --accent-2:#3fd8ea; --v5:#8e84ff; --orig:#4a5072;
+  --good:#3fd6a8; --warn:#f0a35e; --shadow:0 1px 0 rgba(0,0,0,.25),0 14px 36px -16px rgba(0,0,0,.75);
+  --grad:linear-gradient(120deg,#8e84ff 0%,#c084fc 48%,#3fd8ea 100%);
+  --glow-a:rgba(142,132,255,.20); --glow-b:rgba(63,216,234,.12); --glow-c:rgba(192,132,252,.12); color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
