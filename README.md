@@ -3,6 +3,7 @@
 **Live site:** https://sanjay1712ksk.github.io/IncedoSquashBallDetectionDocumentation/
 
 The documentation website for a computer-vision system that finds and follows a 40 mm squash ball, frame by frame, in match video.
+New documentation is being prepared
 Prepared for **Incedo** by **Sanjay Kumar** and **Amudhan Manimaran**.
 
 > This repository holds **only the documentation website**: pages, styles, measured results and rendered demonstration videos.
