@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports and data · SquashOff</title>
+<meta name="description" content="Scoring rules and every PDF report and per-frame file behind the SquashOff documentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d0e11'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23d7ee3a'/%3E%3C/svg%3E">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>SquashOff</a>
+  <div class="nav-links">
+    <a href="index.html">Overview</a>
+    <a href="pipeline.html">Integrated pipeline</a>
+    <div class="nav-dd"><button type="button" aria-haspopup="true">Models ▾</button><div class="menu"><a href="ball.html"><b>01 · Ball detection</b><span>TrackNetV1 v6h + GateNet: the ball in every frame, even as a blur.</span></a><a href="court.html"><b>02 · Court keypoints</b><span>U-Net finds 22 court points; a camera fit turns pixels into metres.</span></a><a href="players.html"><b>03 · Player detection</b><span>YOLO26-s boxes both players and keeps them as P1 and P2.</span></a><a href="pose.html"><b>04 · Pose estimation</b><span>17 body keypoints per player: the swing behind every hit.</span></a><a href="racket.html"><b>05 · Racket detection</b><span>YOLO26-s at 1280 px finds the racket head near each player.</span></a><a href="hits.html"><b>06 · Hit detection</b><span>HitNet v3 marks the frame of each hit and who made it.</span></a><a href="striker.html"><b>07 · Striker decision</b><span>A squash rule engine turns hits into whose turn it is.</span></a></div></div>
+    <a href="reports.html" class="on">Reports</a>
+    <a href="index.html#team">Team</a>
+    <a class="nav-cta btn" href="https://github.com/Sanjay1712KSK/IncedoSquashBallDetectionDocumentation" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+<main>
+<section class="model-hero"><div class="wrap"><div class="crumb"><a href="index.html">Overview</a> / Reports</div><span class="eyebrow">Method and files</span><h1>Reports and data</h1><p class="lede" style="font-size:20px;color:var(--ink-2);max-width:62ch;margin:20px 0 0">Every figure on this site comes from these files, produced by the evaluation of 9 December 2026 and copied here unchanged.</p></div></section><section class="blk"><div class="wrap"><div class="sec-head solo"><h2>How everything was scored</h2></div><div class="prose"><ul><li><b>Unseen footage only.</b> Every test video comes from footage the model being tested was not trained on. Where a set was also used to choose a setting, the page says so.</li><li><b>Fixed in advance.</b> Test sets and rules were written down before any score of this run was seen; one-time tests were not repeated after tuning.</li><li><b>Existing labels only.</b> No labels were made for this evaluation. A frame without a label for a stage is not scored for that stage.</li><li><b>Frame by frame.</b> Every scored frame is a row in a CSV with its verdict, so any number can be recounted.</li><li><b>Honest limits.</b> Pose is agreement with a teacher model; racket is a validation result; the court is scored on labelled court photos, not on our match videos.</li></ul></div><div class="table-wrap"><table><thead><tr><th>Model</th><th>Correct</th><th>Errors</th></tr></thead><tbody><tr><td>Ball</td><td>point within 20 px of the click, or no point when there is no ball</td><td>wrong (more than 20 px) · missed · false</td></tr><tr><td>Court</td><td>every labelled visible corner within 20 px</td><td>a corner farther away, or missing</td></tr><tr><td>Players</td><td>every labelled player found at IoU ≥ 0.5 and no extra box</td><td>missed player · extra or misplaced box</td></tr><tr><td>Pose</td><td>keypoint within 0.05 × player height of the teacher's</td><td>player disagrees · model missed the player</td></tr><tr><td>Racket</td><td>box at IoU ≥ 0.5 (validation)</td><td>missed racket · extra box</td></tr><tr><td>Hits</td><td>a predicted hit within 10 frames before to 4 after a labelled hit</td><td>missed hit · extra hit · wrong player</td></tr><tr><td>Striker</td><td>on a live-play frame, the system names the labelled striker</td><td>false hit · missed hit · wrong player · delay · rule engine · rally ended</td></tr></tbody></table></div></div></section><section class="blk"><div class="wrap"><div class="sec-head solo"><h2>Every report and file</h2></div><div class="verified"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#2448f0"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2" fill="none"/></svg><div>PDF reports for both pipeline runs, the court comparison and the racket validation, plus every raw evaluation file.</div></div><div class="docs" data-docs="all"></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>SquashOff</h4><p>Computer vision for squash match video: ball, court, players, pose, racket, hits and striker, tested frame by frame on footage the models never saw. Prepared for Incedo.</p>
+      <p style="margin:0">This repository is public for a short period so our mentors can review it.</p></div>
+    <div><h4>Team</h4><ul><li>Sanjay Kumar S · RA2311026010321</li><li>Amudhan Manimaran · RA2311026010580</li><li>4th year, B.Tech CSE (AIML)</li><li>SRM University, Kattankulathur</li></ul></div>
+    <div><h4>Project guides</h4><ul><li>A. Maheshwari · SRM</li><li>Prince Chelladurai · SRM</li><li>Harshvardhan Matta · Incedo</li></ul></div>
+  </div>
+  <div class="fine"><span>© 2026 Sanjay Kumar S &amp; Amudhan Manimaran. Original work prepared for Incedo. All rights reserved.</span>
+    <span>Every number on this site is read from the evaluation files of 9 December 2026. <a href="reports.html">See the reports</a></span></div>
+</div></footer>
+<script src="assets/evaldata.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
