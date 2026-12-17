@@ -12,6 +12,7 @@
   const H = E.hits, hitsAll = H.flatMap((v) => v.hits), extraAll = H.reduce((a, v) => a + v.extra.length, 0);
   const poseScored = E.strips.pose.reduce((a, s) => a + [...s.p0 + s.p1].filter((c) => "odm".includes(c)).length, 0);
 
+  const BRc = E.ball_runs.map((r) => r.codes).join(""), BRn = (c) => [...BRc].filter((x) => c.includes(x)).length;
   /* ---------- key numbers ---------- */
   const K = {
     ball_acc: pct(B.accuracy), ball_frames: num(B.frames), ball_bf: num(B.ball_frames), ball_nb: num(B.no_ball_frames), ball_correct: num(B.correct),
@@ -37,6 +38,8 @@
     cu_uv_n: num(TW["U-Net valid"].images), cu_vid: num(M.court_unseen.videos_unseen.videos),
     rk_ap: RK.AP50.toFixed(3), rk_f1: RK.best_f1_at_iou50.f1.toFixed(3), rk_p: pct(RK.best_f1_at_iou50.precision), rk_r: pct(RK.best_f1_at_iou50.recall),
     rk_img: num(RK.images), rk_box: num(RK.gt_boxes), rk_conf: RK.best_f1_at_iou50.conf.toFixed(3), rk_ms: RK.ms_per_image_median.toFixed(0) + "<small> ms</small>",
+    br_videos: num(E.ball_runs.length), br_frames: num(BRc.length), br_shown: pct(BRn("di") / BRc.length), br_gate: num(BRn("g")), br_lim: num(BRn("l")),
+    br_none: num(BRn("n")), br_venues: num(new Set(E.ball_runs.map((r) => r.venue)).size),
     rk_coco: E.racket_models["racket_coco_untrained_validation.json"].AP50.toFixed(3),
   };
   $$("[data-e]").forEach((el) => { el.innerHTML = K[el.dataset.e] ?? "–"; });
@@ -63,7 +66,8 @@
   $$("[data-docs]").forEach((el) => { el.innerHTML = (DOCS[el.dataset.docs] || []).map((x) => doc(...x)).join(""); });
 
   /* ---------- verdict codes: colour always with an icon + label ---------- */
-  const SI = { good: ["var(--st-good)", "✓"], warn: ["var(--st-warn)", "!"], serious: ["var(--st-serious)", "~"], crit: ["var(--st-crit)", "✕"] };
+  const SI = { good: ["var(--st-good)", "✓"], warn: ["var(--st-warn)", "!"], serious: ["var(--st-serious)", "~"], crit: ["var(--st-crit)", "✕"],
+    det: ["var(--st-det)", "●"], int: ["var(--st-int)", "○"], gate: ["var(--st-gate)", "−"], lim: ["var(--st-lim)", "−"], nonept: ["var(--st-nonept)", "·"] };
   const CODES = {
     ball: { c: ["good", "correct: within 20 px of the click"], e: ["good", "correct: no ball, nothing shown"], m: ["warn", "missed: ball visible, no point"], w: ["serious", "wrong place: more than 20 px"], f: ["crit", "false point on a no-ball frame"] },
     players: { o: ["good", "both players boxed (IoU ≥ 0.5)"], m: ["warn", "a player missed"], x: ["crit", "extra or misplaced box"] },
@@ -72,6 +76,8 @@
     court: { o: ["good", "every corner within 20 px"], x: ["crit", "a corner off by more than 20 px, or missing"] },
     striker: { o: ["good", "striker correct"], h: ["crit", "wrong: a false hit flipped the turn"], m: ["warn", "wrong: hit missed, turn unchanged"], w: ["serious", "wrong: hit given to the other player"],
       d: ["serious", "wrong: turn changed a few frames late"], g: ["serious", "wrong: rule-engine decision"], r: ["serious", "wrong: rally ended early"], x: ["crit", "wrong"] },
+    ballrun: { d: ["det", "ball point shown (detected)"], i: ["int", "ball point shown (interpolated)"], g: ["gate", "point removed by GateNet (P(ball) < 0.7)"],
+      l: ["lim", "point removed: guessed run longer than 2 frames"], n: ["nonept", "no point from the model"] },
     racket: { o: ["good", "every racket found, no extra box"], e: ["good", "no racket labelled, none shown"], m: ["warn", "a racket missed"], f: ["crit", "an extra box"], b: ["crit", "a racket missed and an extra box"] },
     hits: { right: ["good", "labelled hit found, right player"], wrong_hitter: ["serious", "found, but given to the other player"], missed: ["warn", "labelled hit missed"], extra: ["crit", "extra hit: no labelled hit there"] },
   };
@@ -141,6 +147,9 @@
       const u = s.seen_by_unet ? ".".repeat(s.images.length) : s.images.map((x) => (x.u ? "o" : "x")).join(""), y = s.images.map((x) => (x.y ? "o" : "x")).join("");
       return { name: s.venue, sub: s.seen_by_unet ? "U-Net trained on this court: U-Net not scored" : `${s.images.length} images · court never seen`, cls: "h2", rows: [{ stage: "court", frames: fr, codes: u, label: "U-Net", unit: "image" }, { stage: "court", frames: fr, codes: y, label: "YOLO-NAS", unit: "image" }],
         score: s.seen_by_unet ? `– · ${count(y, "o")}` : `${count(u, "o")} · ${count(y, "o")}`, scoreSub: "U-Net · YOLO-NAS OK" }; }),
+    ballrun: () => E.ball_runs.map((r) => { const sb = E.strips.ball.find((b) => b.video === r.video), x = sb ? expand(sb.runs).codes : "";
+      return { name: r.video, sub: `${r.venue} · ${num(r.codes.length)} frames${sb ? " · labelled test video" : ""}`, rows: [{ stage: "ballrun", frames: Array.from({ length: r.codes.length }, (_, i) => i), codes: r.codes }],
+        score: pct(count(r.codes, "di") / r.codes.length, 0), scoreSub: sb ? `shown · ${pct(count(x, "ce") / x.length, 0)} correct` : "frames with a ball shown" }; }),
     racket: () => { const by = {}; E.racket_images.rows.forEach((r) => (by[r.video] = by[r.video] || []).push(r));
       return Object.entries(by).sort((a, b) => +a[0] - +b[0]).map(([v, rows]) => { const codes = rows.map((r) => (r.fn && r.fp ? "b" : r.fn ? "m" : r.fp ? "f" : r.labelled ? "o" : "e")).join("");
         return { name: "clip " + v, sub: `${rows.length} validation images`, rows: [{ stage: "racket", frames: rows.map((r) => r.image), codes, unit: "image" }], score: `${count(codes, "oe")}/${codes.length}`, scoreSub: "images OK" }; }); },
@@ -207,6 +216,9 @@
   const T = (id, head, rows) => { const t = document.getElementById(id); if (t) t.innerHTML = `<thead><tr>${head.map(([h, c]) => `<th class="${c || ""}">${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`; };
   T("tBallVid", [["Video"], ["Venue"], ["Frames", "n"], ["Correct", "n"], ["Wrong", "n"], ["Missed", "n"], ["False", "n"], ["Accuracy", "n"]],
     Object.entries(M.ball.per_video).filter(([, v]) => v.set === "test").map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v.venue)}</td><td class="n">${v.frames}</td><td class="n">${v.correct}</td><td class="n">${v.wrong}</td><td class="n">${v.missed}</td><td class="n">${v.false}</td><td class="n"><b>${pct(v.accuracy)}</b></td></tr>`));
+  T("tBallRuns", [["Video"], ["Venue"], ["Frames", "n"], ["Ball shown", "n"], ["Removed by GateNet", "n"], ["Removed: guessed run", "n"], ["No point", "n"], ["Scored (labelled)", "n"]],
+    E.ball_runs.map((r) => { const c = (k) => count(r.codes, k), pv = M.ball.per_video[r.video], lab = pv && pv.set === "test";
+      return `<tr><td>${esc(r.video)}</td><td>${esc(r.venue)}</td><td class="n">${num(r.codes.length)}</td><td class="n"><b>${pct(c("di") / r.codes.length)}</b></td><td class="n">${num(c("g"))}</td><td class="n">${num(c("l"))}</td><td class="n">${num(c("n"))}</td><td class="n">${lab ? `${pv.frames} frames · ${pct(pv.accuracy)}` : "–"}</td></tr>`; }));
   T("tPlVid", [["Burst"], ["Venue"], ["Labelled frames", "n"], ["Frames OK", "n"], ["Missed player", "n"], ["Extra box", "n"]],
     E.strips.players.map((s) => { const x = expand(s.runs).codes; return `<tr><td>${esc(s.video)}</td><td>${esc(s.venue)}</td><td class="n">${x.length}</td><td class="n"><b>${count(x, "o")}</b></td><td class="n">${count(x, "m")}</td><td class="n">${count(x, "x")}</td></tr>`; }));
   T("tPlVenue", [["Venue"], ["Frames", "n"], ["Frame accuracy", "n"], ["Precision", "n"], ["Recall", "n"]],

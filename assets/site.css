@@ -2,7 +2,7 @@
 :root{
   --bg:#f7f7f5; --surface:#ffffff; --sunk:#efefec; --ink:#0d0e11; --ink-2:#464a54; --ink-3:#868b95; --line:#e3e3df; --line-2:#ececea;
   --accent:#2448f0; --accent-2:#1531b8; --accent-soft:#e9edff; --ball:#d7ee3a;
-  --st-good:#0aac23; --st-warn:#fbb315; --st-serious:#f18a59; --st-crit:#dc3c3d; --st-none:#dcdcd7;
+  --st-good:#0aac23; --st-warn:#fbb315; --st-serious:#f18a59; --st-crit:#dc3c3d; --st-none:#dcdcd7; --st-det:#2448f0; --st-int:#93a6ff; --st-gate:#4b4f5a; --st-lim:#a3a6ad; --st-nonept:#dcdcd7;
   --good-ink:#08741a; --warn-ink:#8a5a00; --serious-ink:#a4471c; --crit-ink:#b42324;
   --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
   --r:18px; --r-s:12px; --ease:cubic-bezier(.2,.7,.2,1); --max:1200px;
@@ -173,6 +173,7 @@ tbody tr:hover td{background:#fafaf8}
 .badge.good{background:color-mix(in srgb,var(--st-good) 14%,#fff);color:var(--good-ink)}
 .badge.warn{background:color-mix(in srgb,var(--st-warn) 22%,#fff);color:var(--warn-ink)}
 .badge.serious{background:color-mix(in srgb,var(--st-serious) 20%,#fff);color:var(--serious-ink)}
+.badge.muted{background:var(--sunk);color:var(--ink-2)}
 .badge.crit{background:color-mix(in srgb,var(--st-crit) 14%,#fff);color:var(--crit-ink)}
 .zoom{position:fixed;inset:0;z-index:90;background:rgba(9,10,12,.9);display:none;place-items:center;padding:24px;cursor:zoom-out}
 .zoom.on{display:grid}
