@@ -1,0 +1,478 @@
+{
+ "seen_venues_excluded": {
+  "test": {
+   "venue043": "PSA Dubai World Series Finals (yt-LpDMj_PNmQY)"
+  },
+  "valid": {
+   "venue041": "J.P.Morgan Tournament of Champions (yt-LpDMj_PNmQY)",
+   "venue010": "same court as squash-court-kp 'court' source",
+   "venue09": "same court as squash-court-kp 'court' source"
+  },
+  "train": {
+   "venue015": "same court as squash-court-kp 'court' source",
+   "venue030": "QTerminals Qatar Classic 2023 ('court' source)",
+   "venue04": "QTerminals Qatar Classic (earlier edition of the venue030 event; excluded to be safe)",
+   "venue021": "PSA World Championships Chicago (FaragVsAsalWorldChampionships2025)",
+   "venue038": "Open de France ('court' source)"
+  }
+ },
+ "seen_videos_excluded": [
+  "Match_006_Burst_003",
+  "Match_006_Burst_008",
+  "Match_007_Burst_002",
+  "Match_007_Burst_005",
+  "Match_007_Burst_R016",
+  "Match_007_Burst_R045",
+  "Match_007_Burst_R091",
+  "Match_007_Burst_R097",
+  "Match_007_Burst_R099",
+  "Match_008_Burst_001",
+  "Match_008_Burst_003"
+ ],
+ "sets": {
+  "test": {
+   "unet_unseen": {
+    "images": 96,
+    "venues": 6,
+    "frame_accuracy_20px": 0.8854166666666666,
+    "points_within_10px": 0.9010416666666666,
+    "points_within_20px": 0.9778645833333334,
+    "median_err_px": 3.3,
+    "mean_err_px": 4.64765625
+   },
+   "yolonas": {
+    "images": 96,
+    "venues": 6,
+    "frame_accuracy_20px": 0.5208333333333334,
+    "points_within_10px": 0.5872395833333334,
+    "points_within_20px": 0.8919270833333334,
+    "median_err_px": 8.6,
+    "mean_err_px": 10.241276041666667
+   },
+   "yolonas_saw_these": false,
+   "per_venue": {
+    "venue013": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue014": {
+     "unet": [
+      5,
+      16
+     ],
+     "yolonas": [
+      0,
+      16
+     ]
+    },
+    "venue02": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      14,
+      16
+     ]
+    },
+    "venue020": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      4,
+      16
+     ]
+    },
+    "venue033": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue045": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      0,
+      16
+     ]
+    }
+   }
+  },
+  "valid": {
+   "unet_unseen": {
+    "images": 64,
+    "venues": 4,
+    "frame_accuracy_20px": 0.921875,
+    "points_within_10px": 0.90234375,
+    "points_within_20px": 0.986328125,
+    "median_err_px": 4.4,
+    "mean_err_px": 5.2509765625
+   },
+   "yolonas": {
+    "images": 64,
+    "venues": 4,
+    "frame_accuracy_20px": 0.734375,
+    "points_within_10px": 0.640625,
+    "points_within_20px": 0.91796875,
+    "median_err_px": 7.85,
+    "mean_err_px": 10.044140624999999
+   },
+   "yolonas_saw_these": true,
+   "per_venue": {
+    "venue018": {
+     "unet": [
+      11,
+      16
+     ],
+     "yolonas": [
+      0,
+      16
+     ]
+    },
+    "venue031": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue039": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      15,
+      16
+     ]
+    },
+    "venue07": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    }
+   }
+  },
+  "train": {
+   "unet_unseen": {
+    "images": 416,
+    "venues": 26,
+    "frame_accuracy_20px": 0.8725961538461539,
+    "points_within_10px": 0.8704927884615384,
+    "points_within_20px": 0.9792668269230769,
+    "median_err_px": 3.6,
+    "mean_err_px": 5.31162860576923
+   },
+   "yolonas": {
+    "images": 416,
+    "venues": 26,
+    "frame_accuracy_20px": 1.0,
+    "points_within_10px": 0.9930889423076923,
+    "points_within_20px": 1.0,
+    "median_err_px": 2.3,
+    "mean_err_px": 2.666316105769231
+   },
+   "yolonas_saw_these": true,
+   "per_venue": {
+    "venue01": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue011": {
+     "unet": [
+      3,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue012": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue016": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue017": {
+     "unet": [
+      14,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue019": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue022": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue023": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue024": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue025": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue026": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue027": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue028": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue029": {
+     "unet": [
+      6,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue03": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue032": {
+     "unet": [
+      11,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue034": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue035": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue036": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue037": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue040": {
+     "unet": [
+      9,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue042": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue044": {
+     "unet": [
+      11,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue05": {
+     "unet": [
+      16,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue06": {
+     "unet": [
+      8,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    },
+    "venue08": {
+     "unet": [
+      13,
+      16
+     ],
+     "yolonas": [
+      16,
+      16
+     ]
+    }
+   }
+  }
+ },
+ "unet_all_unseen_images": {
+  "images": 576,
+  "venues": 36,
+  "frame_accuracy_20px": 0.8802083333333334,
+  "points_within_10px": 0.8791232638888888,
+  "points_within_20px": 0.9798177083333334,
+  "median_err_px": 3.6,
+  "mean_err_px": 5.194227430555555
+ },
+ "videos_unseen": {
+  "videos": 35,
+  "median_of_video_medians_front_wall_px": 16.672657217605384,
+  "median_of_video_medians_back_px": 29.521575282562537,
+  "note": "no court labels on our videos: agreement between the two models, not accuracy"
+ }
+}

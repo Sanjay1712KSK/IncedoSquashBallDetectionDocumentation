@@ -46,7 +46,7 @@
 /* svg pieces */
 .x-lbl{fill:#fff8e6;font-size:15px;font-weight:600}
 .x-sm{fill:#d9d0b8;font-size:12px}
-.x-mono{font-family:"JetBrains Mono",monospace!important;fill:#fff8e6;font-size:13px}
+.x-mono{font-family:var(--mono)!important;fill:#fff8e6;font-size:13px}
 .x-fade{transition:opacity .4s}
 
 @media (prefers-reduced-motion:reduce){.stage-cap{transition:none}}

@@ -1,0 +1,159 @@
+video,venue,frame,players_labelled,overlap,raw_tp,raw_fp,raw_fn,top2_tp,top2_fp,top2_fn,top2_mean_iou,verdict_top2,verdict_raw
+Match_004_Burst_010,Cairo,7,2,1,2,0,0,2,0,0,0.771,OK,OK
+Match_004_Burst_010,Cairo,419,2,1,2,0,0,2,0,0,0.74,OK,OK
+Match_004_Burst_010,Cairo,512,2,1,1,1,1,1,1,1,0.779,extra/misplaced box,not OK
+Match_004_Burst_010,Cairo,513,2,1,2,0,0,2,0,0,0.616,OK,OK
+Match_004_Burst_037,Cairo,490,2,1,2,0,0,2,0,0,0.642,OK,OK
+Match_004_Burst_037,Cairo,945,2,1,2,0,0,2,0,0,0.71,OK,OK
+Match_004_Burst_037,Cairo,982,2,1,2,0,0,2,0,0,0.776,OK,OK
+Match_004_Burst_064,Cairo,50,2,1,1,0,1,1,0,1,0.899,missed player,not OK
+Match_004_Burst_064,Cairo,117,2,1,2,0,0,2,0,0,0.766,OK,OK
+Match_004_Burst_100,Cairo,47,2,1,2,0,0,2,0,0,0.66,OK,OK
+Match_004_Burst_100,Cairo,191,2,1,2,0,0,2,0,0,0.652,OK,OK
+Match_004_Burst_100,Cairo,393,2,1,2,0,0,2,0,0,0.772,OK,OK
+Match_004_Burst_134,Cairo,15,2,1,1,0,1,1,0,1,0.843,missed player,not OK
+Match_004_Burst_134,Cairo,305,2,1,1,0,1,1,0,1,0.728,missed player,not OK
+Match_004_Burst_134,Cairo,374,2,1,1,0,1,1,0,1,0.604,missed player,not OK
+Match_005_Burst_009,Singapore,600,2,1,1,0,1,1,0,1,0.785,missed player,not OK
+Match_005_Burst_009,Singapore,629,2,1,1,0,1,1,0,1,0.631,missed player,not OK
+Match_005_Burst_009,Singapore,859,2,1,1,0,1,1,0,1,0.722,missed player,not OK
+Match_005_Burst_021,Singapore,0,2,0,2,0,0,2,0,0,0.736,OK,OK
+Match_005_Burst_021,Singapore,20,2,0,2,0,0,2,0,0,0.745,OK,OK
+Match_005_Burst_021,Singapore,21,2,1,2,0,0,2,0,0,0.765,OK,OK
+Match_005_Burst_021,Singapore,22,2,1,2,0,0,2,0,0,0.764,OK,OK
+Match_005_Burst_021,Singapore,23,2,1,2,0,0,2,0,0,0.62,OK,OK
+Match_005_Burst_021,Singapore,34,2,1,2,0,0,2,0,0,0.673,OK,OK
+Match_005_Burst_021,Singapore,428,2,0,2,0,0,2,0,0,0.862,OK,OK
+Match_005_Burst_025,Singapore,298,2,0,2,0,0,2,0,0,0.73,OK,OK
+Match_005_Burst_048,Singapore,83,2,1,2,0,0,2,0,0,0.688,OK,OK
+Match_005_Burst_048,Singapore,167,2,1,2,0,0,2,0,0,0.734,OK,OK
+Match_005_Burst_048,Singapore,386,2,1,2,0,0,2,0,0,0.798,OK,OK
+Match_005_Burst_062,Singapore,447,1,0,1,1,0,1,1,0,0.735,extra/misplaced box,not OK
+Match_005_Burst_079,Singapore,269,2,1,2,0,0,2,0,0,0.833,OK,OK
+Match_005_Burst_079,Singapore,379,2,1,1,0,1,1,0,1,0.794,missed player,not OK
+Match_005_Burst_100,Singapore,713,2,1,2,0,0,2,0,0,0.827,OK,OK
+Match_005_Burst_100,Singapore,749,2,1,2,0,0,2,0,0,0.671,OK,OK
+Match_005_Burst_100,Singapore,872,2,1,2,0,0,2,0,0,0.713,OK,OK
+Match_005_Burst_117,Singapore,13,2,1,2,0,0,2,0,0,0.701,OK,OK
+Match_005_Burst_117,Singapore,129,2,1,2,0,0,2,0,0,0.715,OK,OK
+Match_005_Burst_117,Singapore,363,2,1,1,1,1,1,1,1,0.873,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,0,2,1,1,0,1,1,0,1,0.853,missed player,not OK
+Match_006_Burst_008,Chicago,7,2,1,2,0,0,2,0,0,0.831,OK,OK
+Match_006_Burst_008,Chicago,57,2,0,2,0,0,2,0,0,0.72,OK,OK
+Match_006_Burst_008,Chicago,69,2,0,2,0,0,2,0,0,0.725,OK,OK
+Match_006_Burst_008,Chicago,142,2,1,2,0,0,2,0,0,0.871,OK,OK
+Match_006_Burst_008,Chicago,229,2,0,2,0,0,2,0,0,0.78,OK,OK
+Match_006_Burst_008,Chicago,276,2,1,2,0,0,2,0,0,0.785,OK,OK
+Match_006_Burst_008,Chicago,277,2,1,2,0,0,2,0,0,0.773,OK,OK
+Match_006_Burst_008,Chicago,278,2,1,2,0,0,2,0,0,0.796,OK,OK
+Match_006_Burst_008,Chicago,279,2,1,2,0,0,2,0,0,0.692,OK,OK
+Match_006_Burst_008,Chicago,280,2,1,2,0,0,2,0,0,0.757,OK,OK
+Match_006_Burst_008,Chicago,281,2,1,2,0,0,2,0,0,0.716,OK,OK
+Match_006_Burst_008,Chicago,282,2,1,2,0,0,2,0,0,0.621,OK,OK
+Match_006_Burst_008,Chicago,283,2,1,1,1,1,1,1,1,0.702,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,284,2,1,1,1,1,1,1,1,0.74,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,285,2,1,2,0,0,2,0,0,0.667,OK,OK
+Match_006_Burst_008,Chicago,286,2,1,2,0,0,2,0,0,0.643,OK,OK
+Match_006_Burst_008,Chicago,287,2,1,2,0,0,2,0,0,0.724,OK,OK
+Match_006_Burst_008,Chicago,288,2,1,2,0,0,2,0,0,0.771,OK,OK
+Match_006_Burst_008,Chicago,289,2,1,2,0,0,2,0,0,0.733,OK,OK
+Match_006_Burst_008,Chicago,290,2,1,2,0,0,2,0,0,0.732,OK,OK
+Match_006_Burst_008,Chicago,291,2,1,2,0,0,2,0,0,0.633,OK,OK
+Match_006_Burst_008,Chicago,292,2,1,2,0,0,2,0,0,0.606,OK,OK
+Match_006_Burst_008,Chicago,293,2,1,2,0,0,2,0,0,0.578,OK,OK
+Match_006_Burst_008,Chicago,294,2,1,2,0,0,2,0,0,0.622,OK,OK
+Match_006_Burst_008,Chicago,295,2,1,2,0,0,2,0,0,0.588,OK,OK
+Match_006_Burst_008,Chicago,296,2,1,2,0,0,2,0,0,0.592,OK,OK
+Match_006_Burst_008,Chicago,297,2,1,2,0,0,2,0,0,0.629,OK,OK
+Match_006_Burst_008,Chicago,298,2,1,2,0,0,2,0,0,0.651,OK,OK
+Match_006_Burst_008,Chicago,299,2,1,2,0,0,2,0,0,0.666,OK,OK
+Match_006_Burst_008,Chicago,300,2,1,2,0,0,2,0,0,0.635,OK,OK
+Match_006_Burst_008,Chicago,301,2,1,2,0,0,2,0,0,0.631,OK,OK
+Match_006_Burst_008,Chicago,302,2,1,2,0,0,2,0,0,0.69,OK,OK
+Match_006_Burst_008,Chicago,303,2,1,2,0,0,2,0,0,0.817,OK,OK
+Match_006_Burst_008,Chicago,304,2,1,2,0,0,2,0,0,0.668,OK,OK
+Match_006_Burst_008,Chicago,305,2,1,2,0,0,2,0,0,0.783,OK,OK
+Match_006_Burst_008,Chicago,306,2,1,2,0,0,2,0,0,0.747,OK,OK
+Match_006_Burst_008,Chicago,307,2,1,2,0,0,2,0,0,0.714,OK,OK
+Match_006_Burst_008,Chicago,308,2,1,2,0,0,2,0,0,0.751,OK,OK
+Match_006_Burst_008,Chicago,309,2,1,2,0,0,2,0,0,0.686,OK,OK
+Match_006_Burst_008,Chicago,314,2,1,1,1,1,1,1,1,0.848,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,315,2,1,1,1,1,1,1,1,0.779,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,316,2,1,1,1,1,1,1,1,0.78,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,317,2,1,1,1,1,1,1,1,0.857,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,318,2,1,2,0,0,2,0,0,0.648,OK,OK
+Match_006_Burst_008,Chicago,319,2,1,2,0,0,2,0,0,0.652,OK,OK
+Match_006_Burst_008,Chicago,320,2,1,2,0,0,2,0,0,0.731,OK,OK
+Match_006_Burst_008,Chicago,321,2,1,2,0,0,2,0,0,0.679,OK,OK
+Match_006_Burst_008,Chicago,322,1,0,1,1,0,1,1,0,0.664,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,323,1,0,1,1,0,1,1,0,0.678,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,324,2,1,2,0,0,2,0,0,0.702,OK,OK
+Match_006_Burst_008,Chicago,325,2,1,2,0,0,2,0,0,0.767,OK,OK
+Match_006_Burst_008,Chicago,400,2,1,2,0,0,2,0,0,0.686,OK,OK
+Match_006_Burst_008,Chicago,401,2,1,2,0,0,2,0,0,0.797,OK,OK
+Match_006_Burst_008,Chicago,402,2,1,2,0,0,2,0,0,0.886,OK,OK
+Match_006_Burst_008,Chicago,403,2,1,2,0,0,2,0,0,0.85,OK,OK
+Match_006_Burst_008,Chicago,404,2,1,2,0,0,2,0,0,0.776,OK,OK
+Match_006_Burst_008,Chicago,405,2,1,2,0,0,2,0,0,0.857,OK,OK
+Match_006_Burst_008,Chicago,406,2,1,2,0,0,2,0,0,0.727,OK,OK
+Match_006_Burst_008,Chicago,407,2,1,1,0,1,1,0,1,0.731,missed player,not OK
+Match_006_Burst_008,Chicago,408,2,1,1,0,1,1,0,1,0.744,missed player,not OK
+Match_006_Burst_008,Chicago,409,2,1,2,0,0,2,0,0,0.598,OK,OK
+Match_006_Burst_008,Chicago,410,2,1,2,0,0,2,0,0,0.687,OK,OK
+Match_006_Burst_008,Chicago,411,2,1,2,0,0,2,0,0,0.866,OK,OK
+Match_006_Burst_008,Chicago,412,2,1,2,0,0,2,0,0,0.746,OK,OK
+Match_006_Burst_008,Chicago,413,2,1,2,0,0,2,0,0,0.808,OK,OK
+Match_006_Burst_008,Chicago,414,2,1,2,0,0,2,0,0,0.726,OK,OK
+Match_006_Burst_008,Chicago,415,2,1,2,0,0,2,0,0,0.821,OK,OK
+Match_006_Burst_008,Chicago,416,2,1,2,0,0,2,0,0,0.785,OK,OK
+Match_006_Burst_008,Chicago,417,2,1,2,0,0,2,0,0,0.78,OK,OK
+Match_006_Burst_008,Chicago,418,2,1,2,0,0,2,0,0,0.771,OK,OK
+Match_006_Burst_008,Chicago,419,2,1,2,0,0,2,0,0,0.814,OK,OK
+Match_006_Burst_008,Chicago,420,2,0,2,0,0,2,0,0,0.828,OK,OK
+Match_006_Burst_008,Chicago,421,2,0,2,0,0,2,0,0,0.813,OK,OK
+Match_006_Burst_008,Chicago,422,1,0,1,1,0,1,1,0,0.645,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,455,2,0,1,1,1,1,1,1,0.516,extra/misplaced box,not OK
+Match_006_Burst_008,Chicago,482,2,1,2,0,0,2,0,0,0.777,OK,OK
+Match_006_Burst_008,Chicago,483,2,1,2,0,0,2,0,0,0.797,OK,OK
+Match_006_Burst_008,Chicago,484,2,1,2,0,0,2,0,0,0.807,OK,OK
+Match_006_Burst_008,Chicago,485,2,1,2,0,0,2,0,0,0.771,OK,OK
+Match_006_Burst_008,Chicago,486,2,1,2,0,0,2,0,0,0.708,OK,OK
+Match_006_Burst_008,Chicago,487,2,1,2,0,0,2,0,0,0.686,OK,OK
+Match_006_Burst_008,Chicago,488,2,1,2,0,0,2,0,0,0.693,OK,OK
+Match_006_Burst_008,Chicago,489,2,1,1,0,1,1,0,1,0.753,missed player,not OK
+Match_006_Burst_008,Chicago,490,2,1,2,0,0,2,0,0,0.683,OK,OK
+Match_006_Burst_008,Chicago,491,2,1,2,0,0,2,0,0,0.578,OK,OK
+Match_006_Burst_008,Chicago,599,2,1,2,0,0,2,0,0,0.723,OK,OK
+Match_006_Burst_008,Chicago,600,2,1,2,0,0,2,0,0,0.762,OK,OK
+Match_006_Burst_008,Chicago,601,2,1,2,0,0,2,0,0,0.702,OK,OK
+Match_006_Burst_008,Chicago,602,2,1,2,0,0,2,0,0,0.785,OK,OK
+Match_007_Burst_002,Chicago,55,2,1,1,0,1,1,0,1,0.764,missed player,not OK
+Match_007_Burst_002,Chicago,87,2,1,1,0,1,1,0,1,0.804,missed player,not OK
+Match_007_Burst_005,Chicago,58,2,1,2,0,0,2,0,0,0.731,OK,OK
+Match_007_Burst_005,Chicago,95,2,1,2,0,0,2,0,0,0.764,OK,OK
+Match_007_Burst_005,Chicago,191,2,1,2,0,0,2,0,0,0.711,OK,OK
+Match_007_Burst_R016,Chicago,65,2,1,1,0,1,1,0,1,0.676,missed player,not OK
+Match_007_Burst_R045,Chicago,120,2,1,2,0,0,2,0,0,0.557,OK,OK
+Match_007_Burst_R045,Chicago,155,2,1,2,0,0,2,0,0,0.7,OK,OK
+Match_007_Burst_R091,Chicago,56,2,1,2,0,0,2,0,0,0.665,OK,OK
+Match_007_Burst_R091,Chicago,173,2,1,2,0,0,2,0,0,0.721,OK,OK
+Match_007_Burst_R091,Chicago,247,2,1,1,0,1,1,0,1,0.566,missed player,not OK
+Match_007_Burst_R097,Chicago,9,2,1,1,0,1,1,0,1,0.73,missed player,not OK
+Match_007_Burst_R099,Chicago,40,2,1,2,0,0,2,0,0,0.674,OK,OK
+Match_007_Burst_R099,Chicago,137,2,1,2,0,0,2,0,0,0.811,OK,OK
+Match_007_Burst_R099,Chicago,200,2,1,2,0,0,2,0,0,0.707,OK,OK
+Match_010_Burst_R119,Paris,53,2,1,2,0,0,2,0,0,0.699,OK,OK
+Match_010_Burst_R119,Paris,120,2,0,1,0,1,1,0,1,0.805,missed player,not OK
+Match_010_Burst_R178,Paris,0,2,1,2,0,0,2,0,0,0.671,OK,OK
+Match_010_Burst_R178,Paris,61,2,1,2,0,0,2,0,0,0.648,OK,OK
+Match_010_Burst_R203,Paris,220,2,1,2,0,0,2,0,0,0.692,OK,OK
+Match_010_Burst_R203,Paris,268,2,1,2,0,0,2,0,0,0.607,OK,OK
+Match_010_Burst_R203,Paris,300,2,1,2,0,0,2,0,0,0.651,OK,OK
+Match_011_Burst_007,Paris,31,2,1,2,0,0,2,0,0,0.783,OK,OK
+Match_011_Burst_007,Paris,132,2,1,2,0,0,2,0,0,0.792,OK,OK
+Match_011_Burst_R118,Paris,20,2,1,1,0,1,1,0,1,0.71,missed player,not OK
+Match_011_Burst_R118,Paris,91,2,0,1,0,1,1,0,1,0.666,missed player,not OK
+Match_011_Burst_R235,Paris,3,2,0,2,0,0,2,0,0,0.71,OK,OK
+Match_011_Burst_R235,Paris,39,2,0,2,0,0,2,0,0,0.618,OK,OK
+Match_011_Burst_R336,Paris,25,2,1,1,0,1,1,0,1,0.763,missed player,not OK
+Match_011_Burst_R336,Paris,240,2,1,1,0,1,1,0,1,0.724,missed player,not OK

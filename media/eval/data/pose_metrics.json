@@ -1,0 +1,57 @@
+{
+ "model": "yolo26m-pose (pipeline default), imgsz 640",
+ "teacher": "yolo26x-pose @960",
+ "note": "AGREEMENT with the teacher, not accuracy: no human keypoint labels exist",
+ "L5_all": {
+  "players": 254,
+  "pck_all": 0.8716034637205136,
+  "pck_arms": 0.8761904761904762,
+  "player_ok_rate": 0.8110236220472441,
+  "model_missed": 11
+ },
+ "L5_overlap": {
+  "players": 225,
+  "pck_all": 0.870945945945946,
+  "pck_arms": 0.8777869529314616,
+  "player_ok_rate": 0.8,
+  "model_missed": 9
+ },
+ "L5_clear": {
+  "players": 29,
+  "pck_all": 0.8766066838046273,
+  "pck_arms": 0.8636363636363636,
+  "player_ok_rate": 0.896551724137931,
+  "model_missed": 2
+ },
+ "per_venue": {
+  "Cairo": {
+   "players": 21,
+   "pck_all": 0.8986013986013986,
+   "pck_arms": 0.8983050847457628,
+   "player_ok_rate": 0.9047619047619048,
+   "model_missed": 2
+  },
+  "Chicago": {
+   "players": 168,
+   "pck_all": 0.8762376237623762,
+   "pck_arms": 0.8808463251670379,
+   "player_ok_rate": 0.7916666666666666,
+   "model_missed": 6
+  },
+  "Paris": {
+   "players": 27,
+   "pck_all": 0.7557471264367817,
+   "pck_arms": 0.7730496453900709,
+   "player_ok_rate": 0.7037037037037037,
+   "model_missed": 2
+  },
+  "Singapore": {
+   "players": 38,
+   "pck_all": 0.9168356997971603,
+   "pck_arms": 0.9134615384615384,
+   "player_ok_rate": 0.9210526315789473,
+   "model_missed": 1
+  }
+ },
+ "players_without_teacher_pose": 58
+}

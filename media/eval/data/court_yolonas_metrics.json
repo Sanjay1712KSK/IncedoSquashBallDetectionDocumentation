@@ -1,0 +1,177 @@
+{
+ "model": "YOLO-NAS-Pose M court (NEW COURT UPDATE)",
+ "test_images": 112,
+ "venues": 7,
+ "rules": {
+  "kp_conf": 0.5,
+  "point_ok_px": [
+   10,
+   20
+  ],
+  "frame_ok": "every labelled point within 20 px",
+  "pixel_space": "640 x 640 test images (stretched Roboflow export)"
+ },
+ "frame_accuracy_20px": 0.5892857142857143,
+ "points_labelled": 896,
+ "points_given": 896,
+ "points_within_10px": 0.6071428571428571,
+ "points_within_20px": 0.90625,
+ "median_err_px": 8.093196579857754,
+ "mean_err_px": 9.927174026223096,
+ "per_point": {
+  "front_wall_left_top": {
+   "labelled": 112,
+   "given": 112,
+   "within_10px": 0.6785714285714286,
+   "within_20px": 0.9464285714285714,
+   "median_err_px": 8.313141556382746,
+   "mean_err_px": 8.816275866804562
+  },
+  "front_wall_right_top": {
+   "labelled": 112,
+   "given": 112,
+   "within_10px": 0.6339285714285714,
+   "within_20px": 0.9642857142857143,
+   "median_err_px": 8.303518132461598,
+   "mean_err_px": 9.116503259558224
+  },
+  "front_wall_right_bottom": {
+   "labelled": 112,
+   "given": 112,
+   "within_10px": 0.7142857142857143,
+   "within_20px": 1.0,
+   "median_err_px": 6.620427120710312,
+   "mean_err_px": 7.806290391076913
+  },
+  "front_wall_left_bottom": {
+   "labelled": 112,
+   "given": 112,
+   "within_10px": 0.7678571428571429,
+   "within_20px": 1.0,
+   "median_err_px": 7.500956442414122,
+   "mean_err_px": 7.420822335892066
+  },
+  "left_side_wall_top": {
+   "labelled": 112,
+   "given": 112,
+   "within_10px": 0.32142857142857145,
+   "within_20px": 0.7678571428571429,
+   "median_err_px": 16.242691804977984,
+   "mean_err_px": 14.25930815792329
+  },
+  "right_side_wall_top": {
+   "labelled": 112,
+   "given": 112,
+   "within_10px": 0.3392857142857143,
+   "within_20px": 0.6160714285714286,
+   "median_err_px": 16.247901450549826,
+   "mean_err_px": 16.097963521527895
+  },
+  "left_side_wall_bottom": {
+   "labelled": 112,
+   "given": 112,
+   "within_10px": 0.7767857142857143,
+   "within_20px": 0.9910714285714286,
+   "median_err_px": 4.061022185228783,
+   "mean_err_px": 6.211429768508963
+  },
+  "right_side_wall_bottom": {
+   "labelled": 112,
+   "given": 112,
+   "within_10px": 0.625,
+   "within_20px": 0.9642857142857143,
+   "median_err_px": 8.00665139359085,
+   "mean_err_px": 9.688798908492856
+  }
+ },
+ "per_venue_frame_accuracy": {
+  "venue013": [
+   16,
+   16
+  ],
+  "venue014": [
+   0,
+   16
+  ],
+  "venue02": [
+   14,
+   16
+  ],
+  "venue020": [
+   4,
+   16
+  ],
+  "venue033": [
+   16,
+   16
+  ],
+  "venue043": [
+   16,
+   16
+  ],
+  "venue045": [
+   0,
+   16
+  ]
+ },
+ "seconds": 6.7,
+ "extra_view_points_0_to_6_frame_accuracy_20px": 0.5982142857142857,
+ "extra_view_note": "points 0-6 only: kept from the retired checkpoint's report (its point 7 failed); not a pre-set rule",
+ "our_videos_output_only": {
+  "20": {
+   "frames": 994,
+   "all_8_points": 990,
+   "mean_points": 7.9678068410462775
+  },
+  "8": {
+   "frames": 1583,
+   "all_8_points": 1430,
+   "mean_points": 7.22678458622868
+  },
+  "Match_005_Burst_021": {
+   "frames": 714,
+   "all_8_points": 714,
+   "mean_points": 8.0
+  },
+  "Match_005_Burst_025": {
+   "frames": 1440,
+   "all_8_points": 1440,
+   "mean_points": 8.0
+  },
+  "Match_005_Burst_047": {
+   "frames": 600,
+   "all_8_points": 600,
+   "mean_points": 8.0
+  },
+  "Match_005_Burst_057": {
+   "frames": 1296,
+   "all_8_points": 1296,
+   "mean_points": 8.0
+  },
+  "Match_005_Burst_062": {
+   "frames": 840,
+   "all_8_points": 840,
+   "mean_points": 8.0
+  },
+  "Match_009_Burst_001": {
+   "frames": 446,
+   "all_8_points": 446,
+   "mean_points": 8.0
+  },
+  "Match_010_Burst_008": {
+   "frames": 350,
+   "all_8_points": 350,
+   "mean_points": 8.0
+  },
+  "Match_010_Burst_R203": {
+   "frames": 312,
+   "all_8_points": 312,
+   "mean_points": 8.0
+  },
+  "Match_011_Burst_R336": {
+   "frames": 283,
+   "all_8_points": 283,
+   "mean_points": 8.0
+  }
+ }
+}

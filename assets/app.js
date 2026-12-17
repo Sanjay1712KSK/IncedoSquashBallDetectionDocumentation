@@ -323,7 +323,7 @@
   /* ---------- router ---------- */
   const tabs = $$(".tabs a"), ink = $(".tabs-ink");
   const moveInk = (a) => { if (!a) return; ink.style.width = a.offsetWidth + "px"; ink.style.transform = `translateX(${a.offsetLeft}px)`; a.scrollIntoView({ block: "nearest", inline: "nearest" }); };
-  const DEF = { videos: "highlights", technical: "pipeline" };
+  const DEF = { videos: "highlights", technical: "pipeline", models: "ball" };
   function route() {
     const [, page = "overview", sub] = (location.hash || "#/overview").split("/");
     const pg = $(`.page[data-page="${page}"]`) ? page : "overview";

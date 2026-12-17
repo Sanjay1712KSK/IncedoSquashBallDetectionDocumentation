@@ -1,0 +1,1826 @@
+{
+ "pipeline": "single_pass (court kp v2 + 3D v3, TrackNetV1 v6h + post-filter, players v2, yolo26m-pose, racket v2) -> HitNet v3 + recovery -> striker rule engine; new court model drawn and compared, not used for the 3D calibration",
+ "pooled": {
+  "videos": 46,
+  "frames": 31133,
+  "ball": {
+   "labelled_frames": 599,
+   "correct": 504,
+   "wrong": 8,
+   "missed": 83,
+   "false": 4,
+   "accuracy": 0.8414023372287145
+  },
+  "players": {
+   "labelled_frames": 158,
+   "found": 281,
+   "labelled": 312,
+   "extra": 13,
+   "frame_accuracy": 0.7784810126582279
+  },
+  "pose_agreement_pck": 0.849507315616602,
+  "striker": {
+   "play_frames": 14399,
+   "play_accuracy": 0.8843650878533232,
+   "labelled_hits": 399,
+   "hits_found": 359,
+   "hits_right_hitter": 351,
+   "false_hits": 97
+  },
+  "striker_excluding_val_clips_5_8": {
+   "play_frames": 12332,
+   "play_accuracy": 0.8919004216672072
+  }
+ },
+ "per_video": {
+  "8": {
+   "venue": "Egypt Open",
+   "frames": 1583,
+   "fps_end_to_end": 4.581687839537617,
+   "ball": {
+    "labelled_frames": 150,
+    "correct": 124,
+    "wrong": 6,
+    "missed": 20,
+    "false": 0,
+    "accuracy": 0.8266666666666667
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 30,
+    "hits_found": 27,
+    "hits_right_hitter": 26,
+    "predicted_hits_unmatched": 15,
+    "play_frames": 1185,
+    "play_accuracy": 0.7629,
+    "error_causes": {
+     "delay": 36,
+     "false_hit": 105,
+     "missed_hit": 118,
+     "wrong_hitter": 22
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 8.321782400789367,
+    "within_20px": 0.976148409893993,
+    "points": 1132
+   },
+   "hitnet_split_note": "HitNet validation clip (used to choose thresholds)"
+  },
+  "20": {
+   "venue": "Australian Open",
+   "frames": 994,
+   "fps_end_to_end": 4.531783486359048,
+   "ball": {
+    "labelled_frames": 152,
+    "correct": 148,
+    "wrong": 1,
+    "missed": 3,
+    "false": 0,
+    "accuracy": 0.9736842105263158
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 25,
+    "hits_found": 21,
+    "hits_right_hitter": 21,
+    "predicted_hits_unmatched": 4,
+    "play_frames": 974,
+    "play_accuracy": 0.8932,
+    "error_causes": {
+     "delay": 39,
+     "false_hit": 17,
+     "missed_hit": 19,
+     "rally_ended": 29
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 5.052315905739922,
+    "within_20px": 1.0,
+    "points": 768
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_005_Burst_021": {
+   "venue": "Singapore",
+   "frames": 714,
+   "fps_end_to_end": 5.616919403574025,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 7,
+    "found": 14,
+    "labelled": 14,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.9473684210526315,
+   "pose_points": 152,
+   "striker": {
+    "labelled_hits": 14,
+    "hits_found": 14,
+    "hits_right_hitter": 14,
+    "predicted_hits_unmatched": 3,
+    "play_frames": 519,
+    "play_accuracy": 0.8208,
+    "error_causes": {
+     "delay": 8,
+     "engine": 3,
+     "false_hit": 82
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 5.548642920600664,
+    "within_20px": 1.0,
+    "points": 560
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_005_Burst_025": {
+   "venue": "Singapore",
+   "frames": 1440,
+   "fps_end_to_end": 6.138234637418059,
+   "ball": {
+    "labelled_frames": 147,
+    "correct": 126,
+    "wrong": 0,
+    "missed": 21,
+    "false": 0,
+    "accuracy": 0.8571428571428571
+   },
+   "players": {
+    "labelled_frames": 1,
+    "found": 2,
+    "labelled": 2,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 1.0,
+   "pose_points": 30,
+   "striker": {
+    "labelled_hits": 26,
+    "hits_found": 20,
+    "hits_right_hitter": 20,
+    "predicted_hits_unmatched": 22,
+    "play_frames": 1024,
+    "play_accuracy": 0.7715,
+    "error_causes": {
+     "delay": 9,
+     "missed_hit": 38,
+     "rally_ended": 68,
+     "false_hit": 118,
+     "engine": 1
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.286718716293537,
+    "within_20px": 1.0,
+    "points": 1112
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_005_Burst_047": {
+   "venue": "Singapore",
+   "frames": 600,
+   "fps_end_to_end": 6.03408885486082,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 7,
+    "hits_found": 7,
+    "hits_right_hitter": 7,
+    "predicted_hits_unmatched": 2,
+    "play_frames": 286,
+    "play_accuracy": 0.9895,
+    "error_causes": {
+     "delay": 2,
+     "engine": 1
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.172857636488633,
+    "within_20px": 1.0,
+    "points": 416
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_005_Burst_057": {
+   "venue": "Singapore",
+   "frames": 1296,
+   "fps_end_to_end": 5.916973172154649,
+   "ball": {
+    "labelled_frames": 150,
+    "correct": 106,
+    "wrong": 1,
+    "missed": 39,
+    "false": 4,
+    "accuracy": 0.7066666666666667
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.1705931570140375,
+    "within_20px": 1.0,
+    "points": 956
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_005_Burst_062": {
+   "venue": "Singapore",
+   "frames": 840,
+   "fps_end_to_end": 8.964570534890406,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 1,
+    "found": 1,
+    "labelled": 1,
+    "extra": 1,
+    "frame_accuracy": 0.0
+   },
+   "pose_agreement_pck": 0.8,
+   "pose_points": 15,
+   "striker": {
+    "labelled_hits": 19,
+    "hits_found": 14,
+    "hits_right_hitter": 14,
+    "predicted_hits_unmatched": 10,
+    "play_frames": 686,
+    "play_accuracy": 0.9038,
+    "error_causes": {
+     "delay": 10,
+     "false_hit": 30,
+     "missed_hit": 26
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 7.55987564499997,
+    "within_20px": 1.0,
+    "points": 524
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_009_Burst_001": {
+   "venue": "Toronto",
+   "frames": 446,
+   "fps_end_to_end": 6.895987846238852,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 13,
+    "hits_found": 12,
+    "hits_right_hitter": 11,
+    "predicted_hits_unmatched": 2,
+    "play_frames": 396,
+    "play_accuracy": 0.8687,
+    "error_causes": {
+     "wrong_hitter": 30,
+     "engine": 1,
+     "missed_hit": 6,
+     "delay": 2,
+     "false_hit": 13
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 10.56621276812771,
+    "within_20px": 0.9444444444444444,
+    "points": 360
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_010_Burst_008": {
+   "venue": "Paris",
+   "frames": 350,
+   "fps_end_to_end": 6.576287445571016,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 11,
+    "hits_found": 11,
+    "hits_right_hitter": 11,
+    "predicted_hits_unmatched": 0,
+    "play_frames": 333,
+    "play_accuracy": 0.961,
+    "error_causes": {
+     "engine": 8,
+     "delay": 5
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 2.237039628164328,
+    "within_20px": 1.0,
+    "points": 280
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_010_Burst_R203": {
+   "venue": "Paris",
+   "frames": 312,
+   "fps_end_to_end": 5.610829005002866,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 6,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.9634146341463414,
+   "pose_points": 82,
+   "striker": {
+    "labelled_hits": 6,
+    "hits_found": 5,
+    "hits_right_hitter": 5,
+    "predicted_hits_unmatched": 2,
+    "play_frames": 232,
+    "play_accuracy": 0.9957,
+    "error_causes": {
+     "engine": 1
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 2.153374058446536,
+    "within_20px": 1.0,
+    "points": 236
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_011_Burst_R336": {
+   "venue": "Paris",
+   "frames": 283,
+   "fps_end_to_end": 7.3066531264488646,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 2,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 0.0
+   },
+   "pose_agreement_pck": 0.10256410256410256,
+   "pose_points": 39,
+   "striker": {
+    "labelled_hits": 5,
+    "hits_found": 5,
+    "hits_right_hitter": 5,
+    "predicted_hits_unmatched": 5,
+    "play_frames": 148,
+    "play_accuracy": 0.9459,
+    "error_causes": {
+     "engine": 8
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 5.754767001211669,
+    "within_20px": 1.0,
+    "points": 228
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "12": {
+   "venue": "Australian Open",
+   "frames": 925,
+   "fps_end_to_end": 5.753481676518715,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 21,
+    "hits_found": 19,
+    "hits_right_hitter": 19,
+    "predicted_hits_unmatched": 2,
+    "play_frames": 826,
+    "play_accuracy": 0.9358,
+    "error_causes": {
+     "delay": 24,
+     "missed_hit": 5,
+     "rally_ended": 24
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.3748403384816035,
+    "within_20px": 1.0,
+    "points": 708
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "5": {
+   "venue": "Egypt Open",
+   "frames": 1010,
+   "fps_end_to_end": 6.17035301455889,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 25,
+    "hits_found": 23,
+    "hits_right_hitter": 23,
+    "predicted_hits_unmatched": 1,
+    "play_frames": 882,
+    "play_accuracy": 0.9422,
+    "error_causes": {
+     "delay": 43,
+     "missed_hit": 5,
+     "engine": 3
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 7.138826169401378,
+    "within_20px": 0.9938118811881188,
+    "points": 808
+   },
+   "hitnet_split_note": "HitNet validation clip (used to choose thresholds)"
+  },
+  "Match_004_Burst_010": {
+   "venue": "Cairo",
+   "frames": 550,
+   "fps_end_to_end": 6.536949990372631,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 4,
+    "found": 7,
+    "labelled": 8,
+    "extra": 1,
+    "frame_accuracy": 0.75
+   },
+   "pose_agreement_pck": 1.0,
+   "pose_points": 82,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 9.916164908987728,
+    "within_20px": 1.0,
+    "points": 440
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_004_Burst_037": {
+   "venue": "Cairo",
+   "frames": 1000,
+   "fps_end_to_end": 6.56149479806626,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 6,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.9855072463768116,
+   "pose_points": 69,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 9.924248711496443,
+    "within_20px": 0.9707602339181286,
+    "points": 684
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_004_Burst_056": {
+   "venue": "Cairo",
+   "frames": 850,
+   "fps_end_to_end": 5.592351319257577,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 25,
+    "hits_found": 24,
+    "hits_right_hitter": 22,
+    "predicted_hits_unmatched": 1,
+    "play_frames": 807,
+    "play_accuracy": 0.8897,
+    "error_causes": {
+     "missed_hit": 5,
+     "engine": 58,
+     "delay": 1,
+     "wrong_hitter": 25
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 10.08957644916008,
+    "within_20px": 1.0,
+    "points": 652
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_004_Burst_064": {
+   "venue": "Cairo",
+   "frames": 300,
+   "fps_end_to_end": 6.350305980285557,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 3,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 0.5
+   },
+   "pose_agreement_pck": 0.975609756097561,
+   "pose_points": 41,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 9.356994677465059,
+    "within_20px": 0.97,
+    "points": 200
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_004_Burst_100": {
+   "venue": "Cairo",
+   "frames": 550,
+   "fps_end_to_end": 7.185659550492514,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 6,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.9629629629629629,
+   "pose_points": 54,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 8.17775899212494,
+    "within_20px": 0.7270114942528736,
+    "points": 348
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_004_Burst_134": {
+   "venue": "Cairo",
+   "frames": 400,
+   "fps_end_to_end": 7.019297304745009,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 3,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 0.0
+   },
+   "pose_agreement_pck": 0.95,
+   "pose_points": 40,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 10.242679653179758,
+    "within_20px": 1.0,
+    "points": 320
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_005_Burst_002": {
+   "venue": "Singapore",
+   "frames": 2981,
+   "fps_end_to_end": 7.0039092614407235,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.516091122936153,
+    "within_20px": 1.0,
+    "points": 2372
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_005_Burst_009": {
+   "venue": "Singapore",
+   "frames": 912,
+   "fps_end_to_end": 6.822610424798754,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 3,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 0.0
+   },
+   "pose_agreement_pck": 0.9487179487179487,
+   "pose_points": 39,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.992440846159757,
+    "within_20px": 1.0,
+    "points": 704
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_005_Burst_042": {
+   "venue": "Singapore",
+   "frames": 1863,
+   "fps_end_to_end": 7.289891464292495,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 32,
+    "hits_found": 30,
+    "hits_right_hitter": 29,
+    "predicted_hits_unmatched": 11,
+    "play_frames": 1257,
+    "play_accuracy": 0.8679,
+    "error_causes": {
+     "wrong_hitter": 60,
+     "engine": 43,
+     "missed_hit": 7,
+     "delay": 3,
+     "false_hit": 53
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.615938979925709,
+    "within_20px": 1.0,
+    "points": 1408
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_005_Burst_048": {
+   "venue": "Singapore",
+   "frames": 600,
+   "fps_end_to_end": 7.480693844029134,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 6,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.9558823529411765,
+   "pose_points": 68,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.616063032799287,
+    "within_20px": 1.0,
+    "points": 440
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_005_Burst_079": {
+   "venue": "Singapore",
+   "frames": 391,
+   "fps_end_to_end": 7.3966493428187094,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 3,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 0.5
+   },
+   "pose_agreement_pck": 0.7837837837837838,
+   "pose_points": 37,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 10.328782149959789,
+    "within_20px": 1.0,
+    "points": 304
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_005_Burst_100": {
+   "venue": "Singapore",
+   "frames": 1020,
+   "fps_end_to_end": 8.38986741301698,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 6,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.9259259259259259,
+   "pose_points": 81,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 8.783973999411131,
+    "within_20px": 1.0,
+    "points": 620
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_005_Burst_109": {
+   "venue": "Singapore",
+   "frames": 1920,
+   "fps_end_to_end": 8.200029269235777,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 47,
+    "hits_found": 42,
+    "hits_right_hitter": 41,
+    "predicted_hits_unmatched": 8,
+    "play_frames": 1795,
+    "play_accuracy": 0.8819,
+    "error_causes": {
+     "delay": 3,
+     "missed_hit": 42,
+     "engine": 50,
+     "false_hit": 63,
+     "wrong_hitter": 54
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.873514601327841,
+    "within_20px": 0.9971428571428571,
+    "points": 1400
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_005_Burst_117": {
+   "venue": "Singapore",
+   "frames": 510,
+   "fps_end_to_end": 5.726896462212661,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 5,
+    "labelled": 6,
+    "extra": 1,
+    "frame_accuracy": 0.6666666666666666
+   },
+   "pose_agreement_pck": 0.676056338028169,
+   "pose_points": 71,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 11.745237939375373,
+    "within_20px": 1.0,
+    "points": 240
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_006_Burst_003": {
+   "venue": "Chicago",
+   "frames": 1500,
+   "fps_end_to_end": 5.971220168599613,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 41,
+    "hits_found": 36,
+    "hits_right_hitter": 36,
+    "predicted_hits_unmatched": 3,
+    "play_frames": 1439,
+    "play_accuracy": 0.9041,
+    "error_causes": {
+     "delay": 13,
+     "engine": 50,
+     "missed_hit": 75
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 5.586101502889789,
+    "within_20px": 1.0,
+    "points": 1196
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_006_Burst_008": {
+   "venue": "Chicago",
+   "frames": 1051,
+   "fps_end_to_end": 7.072231452680497,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 90,
+    "found": 166,
+    "labelled": 177,
+    "extra": 10,
+    "frame_accuracy": 0.8444444444444444
+   },
+   "pose_agreement_pck": 0.8548387096774194,
+   "pose_points": 1922,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 5.4006942711126715,
+    "within_20px": 1.0,
+    "points": 844
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_007_Burst_002": {
+   "venue": "Chicago",
+   "frames": 100,
+   "fps_end_to_end": 6.155592144942172,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 2,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 0.0
+   },
+   "pose_agreement_pck": 0.5,
+   "pose_points": 28,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 7.126938120711373,
+    "within_20px": 1.0,
+    "points": 80
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_007_Burst_005": {
+   "venue": "Chicago",
+   "frames": 273,
+   "fps_end_to_end": 7.174762874086781,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 6,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.8860759493670886,
+   "pose_points": 79,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 8.522972591846386,
+    "within_20px": 1.0,
+    "points": 220
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_007_Burst_R016": {
+   "venue": "Chicago",
+   "frames": 252,
+   "fps_end_to_end": 6.207576847104162,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 1,
+    "found": 1,
+    "labelled": 2,
+    "extra": 0,
+    "frame_accuracy": 0.0
+   },
+   "pose_agreement_pck": 0.35714285714285715,
+   "pose_points": 14,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 8.092897677489162,
+    "within_20px": 1.0,
+    "points": 200
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_007_Burst_R045": {
+   "venue": "Chicago",
+   "frames": 193,
+   "fps_end_to_end": 7.11522041019189,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 4,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.6274509803921569,
+   "pose_points": 51,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.971856798132963,
+    "within_20px": 1.0,
+    "points": 156
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_007_Burst_R091": {
+   "venue": "Chicago",
+   "frames": 257,
+   "fps_end_to_end": 7.996856370416947,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 5,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 0.6666666666666666
+   },
+   "pose_agreement_pck": 0.7169811320754716,
+   "pose_points": 53,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.693876081701431,
+    "within_20px": 1.0,
+    "points": 208
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_007_Burst_R097": {
+   "venue": "Chicago",
+   "frames": 77,
+   "fps_end_to_end": 5.847712726023674,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 1,
+    "found": 1,
+    "labelled": 2,
+    "extra": 0,
+    "frame_accuracy": 0.0
+   },
+   "pose_agreement_pck": 0.9285714285714286,
+   "pose_points": 14,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 7.334635797678297,
+    "within_20px": 1.0,
+    "points": 64
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_007_Burst_R099": {
+   "venue": "Chicago",
+   "frames": 271,
+   "fps_end_to_end": 7.221793766137281,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 3,
+    "found": 6,
+    "labelled": 6,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.8688524590163934,
+   "pose_points": 61,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 7.647892175801075,
+    "within_20px": 1.0,
+    "points": 220
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_008_Burst_001": {
+   "venue": "Chicago",
+   "frames": 449,
+   "fps_end_to_end": 4.9471772094930575,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 13,
+    "hits_found": 11,
+    "hits_right_hitter": 11,
+    "predicted_hits_unmatched": 2,
+    "play_frames": 400,
+    "play_accuracy": 0.94,
+    "error_causes": {
+     "delay": 3,
+     "engine": 15,
+     "missed_hit": 6
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 5.800472475019185,
+    "within_20px": 1.0,
+    "points": 360
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_008_Burst_003": {
+   "venue": "Chicago",
+   "frames": 451,
+   "fps_end_to_end": 4.325396186893602,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 14,
+    "hits_found": 13,
+    "hits_right_hitter": 11,
+    "predicted_hits_unmatched": 1,
+    "play_frames": 400,
+    "play_accuracy": 0.85,
+    "error_causes": {
+     "delay": 1,
+     "engine": 10,
+     "missed_hit": 5,
+     "wrong_hitter": 44
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 6.887118578593268,
+    "within_20px": 1.0,
+    "points": 364
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_009_Burst_002": {
+   "venue": "Toronto",
+   "frames": 345,
+   "fps_end_to_end": 5.37746044748097,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 8,
+    "hits_found": 8,
+    "hits_right_hitter": 8,
+    "predicted_hits_unmatched": 0,
+    "play_frames": 278,
+    "play_accuracy": 0.9892,
+    "error_causes": {
+     "engine": 2,
+     "delay": 1
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 11.515787200027592,
+    "within_20px": 1.0,
+    "points": 276
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_009_Burst_R026": {
+   "venue": "Toronto",
+   "frames": 303,
+   "fps_end_to_end": 4.897737060560138,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 9,
+    "hits_found": 9,
+    "hits_right_hitter": 9,
+    "predicted_hits_unmatched": 0,
+    "play_frames": 282,
+    "play_accuracy": 0.9787,
+    "error_causes": {
+     "delay": 2,
+     "engine": 4
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 11.452630910371035,
+    "within_20px": 0.9795081967213115,
+    "points": 244
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_010_Burst_R119": {
+   "venue": "Paris",
+   "frames": 191,
+   "fps_end_to_end": 5.116650674543644,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 3,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 0.5
+   },
+   "pose_agreement_pck": 0.4489795918367347,
+   "pose_points": 49,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 2.2730966859274235,
+    "within_20px": 1.0,
+    "points": 140
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_010_Burst_R178": {
+   "venue": "Paris",
+   "frames": 82,
+   "fps_end_to_end": 3.066327792572286,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 4,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.7547169811320755,
+   "pose_points": 53,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 2.0337812230161347,
+    "within_20px": 1.0,
+    "points": 64
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_011_Burst_007": {
+   "venue": "Paris",
+   "frames": 171,
+   "fps_end_to_end": 4.3451199047398905,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 4,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.92,
+   "pose_points": 50,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 5.1381140637346165,
+    "within_20px": 1.0,
+    "points": 140
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_011_Burst_R075": {
+   "venue": "Paris",
+   "frames": 300,
+   "fps_end_to_end": 5.467260752341443,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 0,
+    "found": 0,
+    "labelled": 0,
+    "extra": 0,
+    "frame_accuracy": null
+   },
+   "pose_agreement_pck": null,
+   "pose_points": 0,
+   "striker": {
+    "labelled_hits": 8,
+    "hits_found": 8,
+    "hits_right_hitter": 8,
+    "predicted_hits_unmatched": 3,
+    "play_frames": 250,
+    "play_accuracy": 0.968,
+    "error_causes": {
+     "false_hit": 7,
+     "engine": 1
+    }
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 4.450634111291588,
+    "within_20px": 1.0,
+    "points": 236
+   },
+   "hitnet_split_note": "never trained on"
+  },
+  "Match_011_Burst_R118": {
+   "venue": "Paris",
+   "frames": 137,
+   "fps_end_to_end": 5.599893655976213,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 2,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 0.0
+   },
+   "pose_agreement_pck": 0.875,
+   "pose_points": 24,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 3.88051457079351,
+    "within_20px": 1.0,
+    "points": 112
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  },
+  "Match_011_Burst_R235": {
+   "venue": "Paris",
+   "frames": 90,
+   "fps_end_to_end": 1.425202992968712,
+   "ball": {
+    "labelled_frames": 0,
+    "correct": 0,
+    "wrong": 0,
+    "missed": 0,
+    "false": 0,
+    "accuracy": null
+   },
+   "players": {
+    "labelled_frames": 2,
+    "found": 4,
+    "labelled": 4,
+    "extra": 0,
+    "frame_accuracy": 1.0
+   },
+   "pose_agreement_pck": 0.8823529411764706,
+   "pose_points": 51,
+   "striker": {
+    "labelled_hits": null,
+    "hits_found": null,
+    "hits_right_hitter": null,
+    "predicted_hits_unmatched": null,
+    "play_frames": null,
+    "play_accuracy": null,
+    "error_causes": null
+   },
+   "court_nas_vs_calibration_front_wall_px": {
+    "median": 5.028711173464919,
+    "within_20px": 1.0,
+    "points": 72
+   },
+   "hitnet_split_note": "no unseen hit labels: striker not scored"
+  }
+ }
+}

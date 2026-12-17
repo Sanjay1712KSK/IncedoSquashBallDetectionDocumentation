@@ -1,0 +1,1042 @@
+video,venue,set,frame,label,label_x,label_y,pred_state,pred_x,pred_y,error_px,verdict
+Match_005_Burst_025,Singapore,test,72,ball,1374.0,382.5,DETECTED,1371.6,378.7,4.5,correct
+Match_005_Burst_025,Singapore,test,73,ball,1377.0,387.0,DETECTED,1376.4,390.5,3.6,correct
+Match_005_Burst_025,Singapore,test,74,ball,1378.5,391.5,DETECTED,1376.3,390.2,2.6,correct
+Match_005_Burst_025,Singapore,test,75,ball,1383.0,400.5,DETECTED,1383.1,404.0,3.5,correct
+Match_005_Burst_025,Singapore,test,76,ball,1390.5,418.5,DETECTED,1388.3,420.2,2.8,correct
+Match_005_Burst_025,Singapore,test,77,ball,1398.0,439.5,DETECTED,1394.6,439.3,3.4,correct
+Match_005_Burst_025,Singapore,test,78,ball,1401.0,457.5,DETECTED,1401.9,461.3,3.9,correct
+Match_005_Burst_025,Singapore,test,79,ball,1408.5,486.0,DETECTED,1406.7,488.4,3.0,correct
+Match_005_Burst_025,Singapore,test,80,ball,1410.0,487.5,DETECTED,1406.6,488.1,3.5,correct
+Match_005_Burst_025,Singapore,test,81,ball,1416.0,516.0,DETECTED,1412.8,513.8,3.9,correct
+Match_005_Burst_025,Singapore,test,82,ball,1422.0,544.5,DETECTED,1417.4,540.9,5.8,correct
+Match_005_Burst_025,Singapore,test,83,ball,1426.5,579.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,84,ball,1434.0,619.5,DETECTED,1431.7,611.6,8.2,correct
+Match_005_Burst_025,Singapore,test,85,ball,1437.0,643.5,DETECTED,1434.4,648.8,5.9,correct
+Match_005_Burst_025,Singapore,test,86,ball,1438.5,646.5,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,87,ball,1428.0,619.5,DETECTED,1424.5,618.8,3.6,correct
+Match_005_Burst_025,Singapore,test,88,ball,1419.0,594.0,DETECTED,1414.4,592.7,4.8,correct
+Match_005_Burst_025,Singapore,test,89,ball,1408.5,574.5,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,90,ball,1395.0,546.0,DETECTED,1394.0,546.7,1.2,correct
+Match_005_Burst_025,Singapore,test,91,ball,1386.0,534.0,DETECTED,1382.0,536.6,4.8,correct
+Match_005_Burst_025,Singapore,test,92,ball,1386.0,534.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,93,ball,1386.0,534.0,DETECTED,1384.6,539.2,5.4,correct
+Match_005_Burst_025,Singapore,test,94,ball,1392.0,549.0,DETECTED,1392.2,554.9,5.9,correct
+Match_005_Burst_025,Singapore,test,95,ball,1401.0,574.5,DETECTED,1398.4,573.1,3.0,correct
+Match_005_Burst_025,Singapore,test,96,ball,1404.0,598.5,DETECTED,1405.0,595.6,3.1,correct
+Match_005_Burst_025,Singapore,test,97,ball,1410.0,622.5,DETECTED,1409.3,623.7,1.4,correct
+Match_005_Burst_025,Singapore,test,98,ball,1410.0,622.5,DETECTED,1409.3,623.3,1.1,correct
+Match_005_Burst_025,Singapore,test,99,ball,1417.5,646.5,DETECTED,1413.8,646.0,3.7,correct
+Match_005_Burst_025,Singapore,test,100,ball,1425.0,679.5,DETECTED,1421.1,672.1,8.4,correct
+Match_005_Burst_025,Singapore,test,101,ball,1425.0,684.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,388,ball,1357.5,478.5,DETECTED,1356.9,481.2,2.8,correct
+Match_005_Burst_025,Singapore,test,389,ball,1363.5,505.5,DETECTED,1360.7,507.2,3.3,correct
+Match_005_Burst_025,Singapore,test,390,ball,1366.5,528.0,DETECTED,1364.3,529.9,2.9,correct
+Match_005_Burst_025,Singapore,test,391,ball,1368.0,553.5,DETECTED,1365.8,552.1,2.6,correct
+Match_005_Burst_025,Singapore,test,392,ball,1369.5,553.5,DETECTED,1367.3,554.0,2.3,correct
+Match_005_Burst_025,Singapore,test,393,ball,1372.5,585.0,DETECTED,1371.5,584.9,1.0,correct
+Match_005_Burst_025,Singapore,test,394,ball,1375.5,625.5,DETECTED,1376.6,626.8,1.7,correct
+Match_005_Burst_025,Singapore,test,395,ball,1380.0,660.0,DETECTED,1378.8,659.5,1.3,correct
+Match_005_Burst_025,Singapore,test,396,ball,1384.5,706.5,DETECTED,1381.2,704.5,3.9,correct
+Match_005_Burst_025,Singapore,test,397,ball,1386.0,747.0,DETECTED,1386.4,749.6,2.6,correct
+Match_005_Burst_025,Singapore,test,398,ball,1389.0,756.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,399,ball,1390.5,790.5,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,400,ball,1395.0,819.0,DETECTED,1392.3,818.0,2.9,correct
+Match_005_Burst_025,Singapore,test,401,ball,1399.5,810.0,DETECTED,1395.3,810.2,4.2,correct
+Match_005_Burst_025,Singapore,test,402,ball,1398.0,802.5,DETECTED,1398.0,802.8,0.3,correct
+Match_005_Burst_025,Singapore,test,403,ball,1407.0,796.5,DETECTED,1401.7,797.9,5.5,correct
+Match_005_Burst_025,Singapore,test,404,ball,1404.0,798.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,405,ball,1407.0,796.5,DETECTED,1403.4,798.1,3.9,correct
+Match_005_Burst_025,Singapore,test,406,ball,1408.5,801.0,DETECTED,1405.7,799.5,3.2,correct
+Match_005_Burst_025,Singapore,test,407,ball,1408.5,804.0,DETECTED,1409.3,803.9,0.8,correct
+Match_005_Burst_025,Singapore,test,408,ball,1413.0,811.5,DETECTED,1411.2,807.4,4.5,correct
+Match_005_Burst_025,Singapore,test,409,ball,1416.0,816.0,DETECTED,1413.6,818.5,3.5,correct
+Match_005_Burst_025,Singapore,test,410,ball,1417.5,819.0,DETECTED,1413.2,818.6,4.3,correct
+Match_005_Burst_025,Singapore,test,411,ball,1417.5,831.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,412,ball,1420.5,849.0,DETECTED,1420.0,847.9,1.2,correct
+Match_005_Burst_025,Singapore,test,413,ball,1423.5,864.0,DETECTED,1422.1,867.0,3.3,correct
+Match_005_Burst_025,Singapore,test,414,ball,1426.5,888.0,DETECTED,1424.7,886.4,2.4,correct
+Match_005_Burst_025,Singapore,test,415,ball,1428.0,907.5,DETECTED,1426.0,911.0,4.0,correct
+Match_005_Burst_025,Singapore,test,416,ball,1431.0,910.5,DETECTED,1427.5,913.8,4.8,correct
+Match_005_Burst_025,Singapore,test,417,ball,1434.0,945.0,DETECTED,1431.9,941.3,4.3,correct
+Match_005_Burst_025,Singapore,test,705,ball,1144.5,774.0,DETECTED,1143.4,772.2,2.1,correct
+Match_005_Burst_025,Singapore,test,706,ball,1144.5,760.5,DETECTED,1142.6,758.8,2.5,correct
+Match_005_Burst_025,Singapore,test,707,ball,1143.0,748.5,DETECTED,1141.2,746.2,2.9,correct
+Match_005_Burst_025,Singapore,test,708,ball,1143.0,741.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,709,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_025,Singapore,test,710,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_025,Singapore,test,711,ball,1143.0,804.0,DETECTED,1142.9,796.7,7.3,correct
+Match_005_Burst_025,Singapore,test,712,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_025,Singapore,test,713,ball,1140.0,855.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,714,ball,1144.5,826.5,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,715,ball,1144.5,810.0,DETECTED,1143.0,809.3,1.7,correct
+Match_005_Burst_025,Singapore,test,716,ball,1143.0,811.5,DETECTED,1141.0,809.5,2.8,correct
+Match_005_Burst_025,Singapore,test,717,ball,1146.0,790.5,DETECTED,1143.1,792.0,3.3,correct
+Match_005_Burst_025,Singapore,test,718,ball,1146.0,772.5,DETECTED,1144.0,773.9,2.4,correct
+Match_005_Burst_025,Singapore,test,719,ball,1144.5,760.5,DETECTED,1144.2,758.5,2.0,correct
+Match_005_Burst_025,Singapore,test,720,ball,1144.5,744.0,DETECTED,1144.4,746.3,2.3,correct
+Match_005_Burst_025,Singapore,test,721,ball,1146.0,738.0,DETECTED,1143.9,737.9,2.1,correct
+Match_005_Burst_025,Singapore,test,722,ball,1147.5,741.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,723,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_025,Singapore,test,724,ball,1144.5,796.5,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,725,ball,1143.0,822.0,DETECTED,1141.2,818.3,4.1,correct
+Match_005_Burst_025,Singapore,test,726,ball,1143.0,868.5,DETECTED,1139.1,869.7,4.1,correct
+Match_005_Burst_025,Singapore,test,727,ball,1140.0,849.0,DETECTED,1135.9,848.1,4.2,correct
+Match_005_Burst_025,Singapore,test,728,ball,1141.5,847.5,DETECTED,1135.0,845.1,6.9,correct
+Match_005_Burst_025,Singapore,test,729,ball,1143.0,825.0,DETECTED,1139.5,821.7,4.8,correct
+Match_005_Burst_025,Singapore,test,730,ball,1140.0,807.0,DETECTED,1139.0,803.8,3.4,correct
+Match_005_Burst_025,Singapore,test,731,ball,1140.0,787.5,DETECTED,1137.1,787.5,2.9,correct
+Match_005_Burst_025,Singapore,test,732,ball,1138.5,769.5,DETECTED,1136.7,771.7,2.8,correct
+Match_005_Burst_025,Singapore,test,733,ball,1138.5,762.0,DETECTED,1136.8,758.5,3.9,correct
+Match_005_Burst_025,Singapore,test,734,ball,1140.0,757.5,DETECTED,1136.1,760.1,4.7,correct
+Match_005_Burst_025,Singapore,test,1022,ball,1395.0,280.5,DETECTED,1392.0,278.8,3.4,correct
+Match_005_Burst_025,Singapore,test,1023,ball,1396.5,288.0,DETECTED,1394.7,287.3,1.9,correct
+Match_005_Burst_025,Singapore,test,1024,ball,1398.0,294.0,DETECTED,1395.5,294.9,2.7,correct
+Match_005_Burst_025,Singapore,test,1025,ball,1399.5,306.0,DETECTED,1395.8,308.0,4.2,correct
+Match_005_Burst_025,Singapore,test,1026,ball,1399.5,321.0,DETECTED,1398.0,323.0,2.5,correct
+Match_005_Burst_025,Singapore,test,1027,ball,1401.0,336.0,DETECTED,1399.6,337.8,2.3,correct
+Match_005_Burst_025,Singapore,test,1028,ball,1401.0,336.0,DETECTED,1399.2,337.2,2.2,correct
+Match_005_Burst_025,Singapore,test,1029,ball,1402.5,355.5,DETECTED,1399.7,357.0,3.2,correct
+Match_005_Burst_025,Singapore,test,1030,ball,1402.5,379.5,DETECTED,1402.1,381.5,2.0,correct
+Match_005_Burst_025,Singapore,test,1031,ball,1404.0,402.0,DETECTED,1403.0,402.5,1.1,correct
+Match_005_Burst_025,Singapore,test,1032,ball,1404.0,429.0,DETECTED,1405.0,430.5,1.8,correct
+Match_005_Burst_025,Singapore,test,1033,ball,1407.0,462.0,DETECTED,1405.2,460.4,2.4,correct
+Match_005_Burst_025,Singapore,test,1034,ball,1407.0,462.0,DETECTED,1403.7,460.6,3.6,correct
+Match_005_Burst_025,Singapore,test,1035,ball,1407.0,489.0,DETECTED,1405.6,492.4,3.7,correct
+Match_005_Burst_025,Singapore,test,1036,ball,1407.0,528.0,DETECTED,1406.2,531.8,3.9,correct
+Match_005_Burst_025,Singapore,test,1037,ball,1407.0,555.0,DETECTED,1405.7,561.3,6.4,correct
+Match_005_Burst_025,Singapore,test,1038,ball,1410.0,601.5,DETECTED,1407.1,603.4,3.5,correct
+Match_005_Burst_025,Singapore,test,1039,ball,1410.0,648.0,DETECTED,1406.4,649.1,3.8,correct
+Match_005_Burst_025,Singapore,test,1040,ball,1410.0,648.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,1041,ball,1410.0,696.0,DETECTED,1407.4,697.3,2.9,correct
+Match_005_Burst_025,Singapore,test,1042,ball,1410.0,750.0,DETECTED,1409.6,750.0,0.4,correct
+Match_005_Burst_025,Singapore,test,1043,ball,1410.0,780.0,DETECTED,1410.0,779.2,0.8,correct
+Match_005_Burst_025,Singapore,test,1044,ball,1413.0,762.0,DETECTED,1410.2,762.0,2.8,correct
+Match_005_Burst_025,Singapore,test,1045,ball,1414.5,745.5,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,1046,ball,1414.5,747.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,1047,ball,1414.5,736.5,DETECTED,1413.4,735.0,1.9,correct
+Match_005_Burst_025,Singapore,test,1048,ball,1416.0,721.5,DETECTED,1413.8,722.9,2.6,correct
+Match_005_Burst_025,Singapore,test,1049,ball,1417.5,715.5,DETECTED,1414.1,715.6,3.4,correct
+Match_005_Burst_025,Singapore,test,1050,ball,1419.0,711.0,DETECTED,1416.7,709.8,2.6,correct
+Match_005_Burst_025,Singapore,test,1051,ball,1420.5,705.0,DETECTED,1418.0,705.3,2.5,correct
+Match_005_Burst_025,Singapore,test,1338,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_025,Singapore,test,1339,ball,427.5,993.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,1341,ball,430.5,964.5,DETECTED,428.0,964.6,2.5,correct
+Match_005_Burst_025,Singapore,test,1342,ball,429.0,943.5,DETECTED,430.2,941.9,2.0,correct
+Match_005_Burst_025,Singapore,test,1343,ball,430.5,927.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,1344,ball,435.0,910.5,DETECTED,432.3,907.0,4.4,correct
+Match_005_Burst_025,Singapore,test,1345,ball,436.5,894.0,DETECTED,434.7,895.5,2.3,correct
+Match_005_Burst_025,Singapore,test,1346,ball,438.0,895.5,DETECTED,434.3,895.5,3.7,correct
+Match_005_Burst_025,Singapore,test,1347,ball,438.0,886.5,DETECTED,437.7,885.5,1.0,correct
+Match_005_Burst_025,Singapore,test,1348,ball,441.0,882.0,DETECTED,438.2,878.7,4.3,correct
+Match_005_Burst_025,Singapore,test,1349,ball,444.0,874.5,DETECTED,441.4,876.7,3.4,correct
+Match_005_Burst_025,Singapore,test,1350,ball,445.5,874.5,DETECTED,441.8,876.8,4.4,correct
+Match_005_Burst_025,Singapore,test,1351,ball,447.0,879.0,DETECTED,445.2,877.9,2.1,correct
+Match_005_Burst_025,Singapore,test,1352,ball,447.0,879.0,DETECTED,443.4,878.7,3.6,correct
+Match_005_Burst_025,Singapore,test,1353,ball,450.0,883.5,DETECTED,446.5,881.1,4.2,correct
+Match_005_Burst_025,Singapore,test,1354,ball,451.5,888.0,DETECTED,448.8,888.6,2.8,correct
+Match_005_Burst_025,Singapore,test,1355,ball,453.0,897.0,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,1357,ball,487.5,607.5,NO DETECTION,,,,missed
+Match_005_Burst_025,Singapore,test,1359,ball,499.5,519.0,DETECTED,499.0,510.6,8.4,correct
+Match_005_Burst_025,Singapore,test,1360,ball,508.5,450.0,DETECTED,506.9,442.1,8.1,correct
+Match_005_Burst_025,Singapore,test,1361,ball,522.0,342.0,DETECTED,520.5,341.2,1.7,correct
+Match_005_Burst_025,Singapore,test,1362,ball,531.0,268.5,DETECTED,528.6,277.7,9.5,correct
+Match_005_Burst_025,Singapore,test,1363,ball,523.5,265.5,DETECTED,523.8,265.3,0.4,correct
+Match_005_Burst_025,Singapore,test,1364,ball,525.0,264.0,DETECTED,524.0,263.7,1.0,correct
+Match_005_Burst_025,Singapore,test,1365,ball,514.5,259.5,DETECTED,514.4,260.1,0.6,correct
+Match_005_Burst_025,Singapore,test,1366,ball,507.0,262.5,DETECTED,505.8,260.3,2.5,correct
+Match_005_Burst_025,Singapore,test,1367,ball,498.0,262.5,DETECTED,495.7,262.1,2.3,correct
+Match_005_Burst_057,Singapore,test,64,ball,1519.5,933.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,65,ball,1518.0,931.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,66,ball,1515.0,930.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,67,ball,1516.5,928.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,68,ball,1515.0,922.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,69,ball,1515.0,924.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,70,ball,1512.0,924.0,DETECTED,1510.2,929.3,5.6,correct
+Match_005_Burst_057,Singapore,test,71,ball,1512.0,919.5,DETECTED,1507.7,926.4,8.1,correct
+Match_005_Burst_057,Singapore,test,72,ball,1512.0,918.0,DETECTED,1509.9,923.6,6.0,correct
+Match_005_Burst_057,Singapore,test,73,ball,1512.0,918.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,74,ball,1509.0,918.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,75,ball,1509.0,916.5,DETECTED,1507.7,914.4,2.5,correct
+Match_005_Burst_057,Singapore,test,76,ball,1509.0,915.0,DETECTED,1507.3,914.5,1.8,correct
+Match_005_Burst_057,Singapore,test,77,ball,1509.0,912.0,DETECTED,1504.4,910.9,4.7,correct
+Match_005_Burst_057,Singapore,test,78,ball,1507.5,910.5,DETECTED,1503.0,910.5,4.5,correct
+Match_005_Burst_057,Singapore,test,79,ball,1507.5,910.5,DETECTED,1503.9,910.5,3.6,correct
+Match_005_Burst_057,Singapore,test,80,ball,1506.0,907.5,DETECTED,1501.2,908.1,4.8,correct
+Match_005_Burst_057,Singapore,test,81,ball,1504.5,906.0,DETECTED,1500.6,906.5,3.9,correct
+Match_005_Burst_057,Singapore,test,82,ball,1504.5,906.0,DETECTED,1500.6,906.4,3.9,correct
+Match_005_Burst_057,Singapore,test,83,ball,1503.0,904.5,DETECTED,1500.0,903.6,3.1,correct
+Match_005_Burst_057,Singapore,test,84,ball,1503.0,901.5,DETECTED,1499.5,906.0,5.7,correct
+Match_005_Burst_057,Singapore,test,85,ball,1503.0,901.5,DETECTED,1499.2,903.8,4.4,correct
+Match_005_Burst_057,Singapore,test,86,ball,1501.5,900.0,DETECTED,1499.0,900.1,2.5,correct
+Match_005_Burst_057,Singapore,test,87,ball,1501.5,900.0,DETECTED,1496.7,900.5,4.8,correct
+Match_005_Burst_057,Singapore,test,88,ball,1498.5,900.0,DETECTED,1496.3,898.9,2.5,correct
+Match_005_Burst_057,Singapore,test,89,ball,1498.5,895.5,DETECTED,1495.8,896.3,2.8,correct
+Match_005_Burst_057,Singapore,test,90,ball,1498.5,895.5,DETECTED,1495.6,899.5,4.9,correct
+Match_005_Burst_057,Singapore,test,91,ball,1494.0,894.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,92,ball,1495.5,894.0,DETECTED,1493.4,895.9,2.8,correct
+Match_005_Burst_057,Singapore,test,93,ball,1495.5,891.0,DETECTED,1492.7,893.2,3.6,correct
+Match_005_Burst_057,Singapore,test,348,no ball,,,DETECTED,629.7,742.3,,false
+Match_005_Burst_057,Singapore,test,349,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,350,no ball,,,DETECTED,630.9,741.5,,false
+Match_005_Burst_057,Singapore,test,351,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,352,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,353,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,354,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,355,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,356,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,357,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,358,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,359,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,360,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,361,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,362,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,363,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,364,no ball,,,DETECTED,528.5,874.3,,false
+Match_005_Burst_057,Singapore,test,365,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,366,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,367,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,368,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,369,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,370,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,371,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,372,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,373,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,374,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,375,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,376,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,377,no ball,,,NO DETECTION,,,,correct
+Match_005_Burst_057,Singapore,test,632,ball,469.5,595.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,633,ball,493.5,502.5,DETECTED,490.3,505.5,4.4,correct
+Match_005_Burst_057,Singapore,test,634,ball,508.5,435.0,DETECTED,506.5,437.7,3.4,correct
+Match_005_Burst_057,Singapore,test,635,ball,525.0,379.5,DETECTED,517.4,391.4,14.1,correct
+Match_005_Burst_057,Singapore,test,636,ball,520.5,381.0,DETECTED,516.8,381.1,3.7,correct
+Match_005_Burst_057,Singapore,test,637,ball,520.5,381.0,DETECTED,517.3,381.9,3.3,correct
+Match_005_Burst_057,Singapore,test,638,ball,510.0,390.0,DETECTED,509.3,389.0,1.2,correct
+Match_005_Burst_057,Singapore,test,639,ball,504.0,397.5,DETECTED,502.4,397.6,1.6,correct
+Match_005_Burst_057,Singapore,test,640,ball,495.0,411.0,DETECTED,492.0,411.4,3.0,correct
+Match_005_Burst_057,Singapore,test,641,ball,487.5,426.0,DETECTED,484.5,426.8,3.1,correct
+Match_005_Burst_057,Singapore,test,642,ball,480.0,444.0,DETECTED,476.1,443.0,4.0,correct
+Match_005_Burst_057,Singapore,test,643,ball,478.5,444.0,DETECTED,476.1,443.0,2.6,correct
+Match_005_Burst_057,Singapore,test,644,ball,469.5,465.0,DETECTED,468.5,462.3,2.9,correct
+Match_005_Burst_057,Singapore,test,645,ball,462.0,486.0,DETECTED,458.9,486.9,3.2,correct
+Match_005_Burst_057,Singapore,test,646,ball,454.5,516.0,DETECTED,454.0,510.2,5.8,correct
+Match_005_Burst_057,Singapore,test,647,ball,450.0,544.5,DETECTED,448.9,536.7,7.9,correct
+Match_005_Burst_057,Singapore,test,648,ball,444.0,574.5,DETECTED,443.6,572.9,1.6,correct
+Match_005_Burst_057,Singapore,test,649,ball,444.0,576.0,DETECTED,443.3,573.4,2.7,correct
+Match_005_Burst_057,Singapore,test,650,ball,439.5,603.0,DETECTED,438.3,600.6,2.7,correct
+Match_005_Burst_057,Singapore,test,651,ball,433.5,642.0,DETECTED,431.4,638.5,4.1,correct
+Match_005_Burst_057,Singapore,test,652,ball,429.0,679.5,DETECTED,426.8,677.7,2.8,correct
+Match_005_Burst_057,Singapore,test,653,ball,421.5,727.5,DETECTED,419.6,726.8,2.0,correct
+Match_005_Burst_057,Singapore,test,654,ball,417.0,765.0,DETECTED,414.9,772.2,7.5,correct
+Match_005_Burst_057,Singapore,test,655,ball,417.0,766.5,DETECTED,413.1,773.1,7.7,correct
+Match_005_Burst_057,Singapore,test,656,ball,409.5,823.5,DETECTED,408.3,813.7,9.9,correct
+Match_005_Burst_057,Singapore,test,657,ball,403.5,876.0,DETECTED,402.8,869.5,6.5,correct
+Match_005_Burst_057,Singapore,test,658,ball,399.0,889.5,DETECTED,397.6,886.0,3.8,correct
+Match_005_Burst_057,Singapore,test,659,ball,394.5,874.5,DETECTED,394.5,873.9,0.6,correct
+Match_005_Burst_057,Singapore,test,660,ball,394.5,864.0,DETECTED,393.1,863.4,1.5,correct
+Match_005_Burst_057,Singapore,test,661,ball,393.0,864.0,DETECTED,391.3,863.4,1.8,correct
+Match_005_Burst_057,Singapore,test,917,ball,402.0,487.5,DETECTED,405.3,476.3,11.7,correct
+Match_005_Burst_057,Singapore,test,918,ball,376.5,534.0,DETECTED,377.7,521.3,12.8,correct
+Match_005_Burst_057,Singapore,test,919,ball,373.5,534.0,DETECTED,371.8,528.7,5.6,correct
+Match_005_Burst_057,Singapore,test,920,ball,337.5,588.0,DETECTED,345.1,585.9,7.9,correct
+Match_005_Burst_057,Singapore,test,921,ball,364.5,634.5,DETECTED,358.9,622.1,13.6,correct
+Match_005_Burst_057,Singapore,test,922,ball,381.0,678.0,DETECTED,374.9,661.1,18.0,correct
+Match_005_Burst_057,Singapore,test,923,ball,399.0,721.5,DETECTED,390.9,708.4,15.4,correct
+Match_005_Burst_057,Singapore,test,924,ball,406.5,753.0,DETECTED,408.6,761.6,8.9,correct
+Match_005_Burst_057,Singapore,test,925,ball,408.0,760.5,DETECTED,408.4,760.8,0.5,correct
+Match_005_Burst_057,Singapore,test,926,ball,423.0,804.0,DETECTED,416.5,803.3,6.5,correct
+Match_005_Burst_057,Singapore,test,927,no ball,,,DETECTED,462.0,877.8,,false
+Match_005_Burst_057,Singapore,test,928,ball,471.0,708.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,929,ball,490.5,613.5,DETECTED,486.7,614.8,4.0,correct
+Match_005_Burst_057,Singapore,test,930,ball,502.5,550.5,DETECTED,505.6,536.5,14.3,correct
+Match_005_Burst_057,Singapore,test,931,ball,507.0,532.5,DETECTED,505.2,532.6,1.8,correct
+Match_005_Burst_057,Singapore,test,932,ball,522.0,462.0,DETECTED,521.0,461.5,1.1,correct
+Match_005_Burst_057,Singapore,test,933,ball,538.5,391.5,DETECTED,532.5,405.2,15.0,correct
+Match_005_Burst_057,Singapore,test,934,ball,550.5,340.5,DETECTED,548.8,337.0,3.9,correct
+Match_005_Burst_057,Singapore,test,935,ball,567.0,280.5,DETECTED,563.2,284.7,5.7,correct
+Match_005_Burst_057,Singapore,test,936,ball,580.5,235.5,DETECTED,577.2,236.8,3.5,correct
+Match_005_Burst_057,Singapore,test,937,ball,580.5,235.5,DETECTED,576.4,239.4,5.7,correct
+Match_005_Burst_057,Singapore,test,938,ball,586.5,214.5,DETECTED,581.9,214.1,4.6,correct
+Match_005_Burst_057,Singapore,test,939,ball,577.5,211.5,DETECTED,577.0,212.7,1.3,correct
+Match_005_Burst_057,Singapore,test,940,ball,573.0,214.5,DETECTED,572.5,214.2,0.6,correct
+Match_005_Burst_057,Singapore,test,941,ball,568.5,217.5,DETECTED,566.7,218.4,2.0,correct
+Match_005_Burst_057,Singapore,test,942,ball,564.0,223.5,DETECTED,561.9,223.9,2.1,correct
+Match_005_Burst_057,Singapore,test,943,ball,562.5,223.5,DETECTED,562.3,223.7,0.3,correct
+Match_005_Burst_057,Singapore,test,944,ball,558.0,229.5,DETECTED,557.7,231.4,1.9,correct
+Match_005_Burst_057,Singapore,test,945,ball,552.0,241.5,DETECTED,551.7,241.0,0.6,correct
+Match_005_Burst_057,Singapore,test,946,ball,549.0,255.0,DETECTED,546.7,254.6,2.3,correct
+Match_005_Burst_057,Singapore,test,1201,ball,432.0,912.0,DETECTED,428.5,908.6,4.9,correct
+Match_005_Burst_057,Singapore,test,1202,ball,429.0,910.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1203,ball,429.0,910.5,DETECTED,589.6,940.2,163.3,wrong
+Match_005_Burst_057,Singapore,test,1204,ball,429.0,909.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1205,ball,433.5,909.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1206,ball,430.5,909.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1207,ball,430.5,907.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1208,ball,430.5,906.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1209,ball,430.5,906.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1210,ball,430.5,906.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1211,ball,433.5,904.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1212,ball,429.0,904.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1213,ball,432.0,904.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1214,ball,432.0,903.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1215,ball,432.0,903.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1216,ball,432.0,901.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1217,ball,432.0,901.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1218,ball,432.0,900.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1219,ball,432.0,900.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1220,ball,432.0,900.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1221,ball,432.0,900.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1222,ball,432.0,900.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1223,ball,432.0,898.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1224,ball,432.0,898.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1225,ball,432.0,898.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1226,ball,432.0,898.5,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1227,ball,432.0,897.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1228,ball,432.0,897.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1229,ball,432.0,897.0,NO DETECTION,,,,missed
+Match_005_Burst_057,Singapore,test,1230,ball,432.0,897.0,NO DETECTION,,,,missed
+8,Egypt Open,test,253,ball,507.4,546.4,DETECTED,504.3,544.9,3.4,correct
+8,Egypt Open,test,254,ball,502.9,558.3,DETECTED,500.6,558.2,2.3,correct
+8,Egypt Open,test,255,ball,500.0,573.3,DETECTED,497.6,574.4,2.6,correct
+8,Egypt Open,test,256,ball,495.5,588.3,DETECTED,493.0,586.0,3.4,correct
+8,Egypt Open,test,257,ball,492.5,604.7,DETECTED,490.9,607.3,3.1,correct
+8,Egypt Open,test,258,ball,488.0,630.2,NO DETECTION,,,,missed
+8,Egypt Open,test,259,ball,486.5,639.2,NO DETECTION,,,,missed
+8,Egypt Open,test,260,ball,482.0,667.6,DETECTED,477.0,667.9,5.0,correct
+8,Egypt Open,test,261,ball,479.0,670.6,NO DETECTION,,,,missed
+8,Egypt Open,test,262,ball,476.0,661.6,DETECTED,472.2,662.0,3.8,correct
+8,Egypt Open,test,263,ball,473.0,655.6,DETECTED,466.7,653.1,6.8,correct
+8,Egypt Open,test,264,ball,470.0,649.6,DETECTED,463.7,649.4,6.3,correct
+8,Egypt Open,test,265,ball,467.0,649.6,DETECTED,463.5,648.5,3.7,correct
+8,Egypt Open,test,266,ball,465.5,648.1,DETECTED,461.6,646.5,4.2,correct
+8,Egypt Open,test,267,ball,461.0,646.6,INTERPOLATED,458.4,647.7,2.8,correct
+8,Egypt Open,test,268,ball,458.0,651.1,INTERPOLATED,455.4,650.5,2.7,correct
+8,Egypt Open,test,269,ball,456.5,654.1,DETECTED,451.7,654.5,4.8,correct
+8,Egypt Open,test,270,ball,452.1,660.1,DETECTED,446.7,661.4,5.6,correct
+8,Egypt Open,test,271,ball,450.6,670.6,DETECTED,444.9,669.4,5.8,correct
+8,Egypt Open,test,272,ball,447.6,675.1,DETECTED,441.8,676.9,6.1,correct
+8,Egypt Open,test,273,ball,443.1,690.1,DETECTED,441.1,688.1,2.8,correct
+8,Egypt Open,test,274,ball,456.5,639.2,DETECTED,450.2,625.4,15.2,correct
+8,Egypt Open,test,275,ball,476.0,555.3,DETECTED,474.3,560.4,5.4,correct
+8,Egypt Open,test,276,ball,500.0,456.5,DETECTED,494.3,456.5,5.7,correct
+8,Egypt Open,test,277,ball,520.9,363.7,DETECTED,517.6,365.2,3.6,correct
+8,Egypt Open,test,278,ball,526.9,309.9,DETECTED,524.9,311.7,2.7,correct
+8,Egypt Open,test,279,ball,526.9,299.4,DETECTED,523.9,297.9,3.4,correct
+8,Egypt Open,test,280,ball,522.4,270.9,DETECTED,520.4,274.0,3.7,correct
+8,Egypt Open,test,281,ball,519.4,248.5,DETECTED,518.8,250.6,2.2,correct
+8,Egypt Open,test,282,ball,516.4,227.5,DETECTED,514.0,230.5,3.8,correct
+8,Egypt Open,test,283,ball,516.4,220.0,DETECTED,512.7,217.6,4.4,correct
+8,Egypt Open,test,284,ball,510.4,197.6,DETECTED,509.2,201.1,3.7,correct
+8,Egypt Open,test,285,ball,510.4,193.1,DETECTED,508.1,189.9,3.9,correct
+8,Egypt Open,test,286,ball,505.9,175.1,DETECTED,504.2,172.9,2.8,correct
+8,Egypt Open,test,287,ball,502.9,158.7,DETECTED,501.1,160.4,2.5,correct
+8,Egypt Open,test,288,ball,498.5,151.2,DETECTED,498.6,153.4,2.2,correct
+8,Egypt Open,test,289,ball,497.0,142.2,DETECTED,494.6,141.2,2.6,correct
+8,Egypt Open,test,290,ball,492.5,130.2,DETECTED,490.7,130.8,1.9,correct
+8,Egypt Open,test,601,ball,519.4,705.0,DETECTED,516.9,707.0,3.2,correct
+8,Egypt Open,test,602,ball,522.4,709.5,DETECTED,520.7,712.6,3.5,correct
+8,Egypt Open,test,603,ball,529.9,717.0,DETECTED,526.9,721.0,5.0,correct
+8,Egypt Open,test,604,ball,537.4,733.5,DETECTED,534.1,732.2,3.5,correct
+8,Egypt Open,test,605,ball,540.4,739.5,DETECTED,536.6,739.7,3.8,correct
+8,Egypt Open,test,606,ball,544.9,755.9,DETECTED,545.9,754.6,1.6,correct
+8,Egypt Open,test,608,ball,553.8,732.0,DETECTED,553.3,731.1,1.0,correct
+8,Egypt Open,test,609,ball,552.3,691.6,DETECTED,551.2,694.4,3.0,correct
+8,Egypt Open,test,610,ball,553.8,673.6,DETECTED,550.8,676.0,3.8,correct
+8,Egypt Open,test,611,ball,553.8,645.2,DETECTED,552.5,646.4,1.8,correct
+8,Egypt Open,test,612,ball,555.3,618.2,NO DETECTION,,,,missed
+8,Egypt Open,test,613,ball,555.3,607.7,NO DETECTION,,,,missed
+8,Egypt Open,test,614,ball,552.3,588.3,DETECTED,551.0,586.6,2.1,correct
+8,Egypt Open,test,615,ball,552.3,571.8,DETECTED,551.1,571.9,1.2,correct
+8,Egypt Open,test,616,ball,553.8,562.8,DETECTED,552.6,561.3,1.9,correct
+8,Egypt Open,test,617,ball,553.8,549.4,DETECTED,553.1,549.1,0.8,correct
+8,Egypt Open,test,618,ball,546.4,555.3,DETECTED,546.6,555.9,0.6,correct
+8,Egypt Open,test,619,ball,544.9,561.3,DETECTED,542.6,562.9,2.8,correct
+8,Egypt Open,test,620,ball,537.4,576.3,DETECTED,534.7,574.8,3.1,correct
+8,Egypt Open,test,621,ball,529.9,595.8,DETECTED,524.5,593.2,6.0,correct
+8,Egypt Open,test,622,ball,519.4,613.7,DETECTED,517.5,612.4,2.3,correct
+8,Egypt Open,test,623,ball,514.9,627.2,DETECTED,512.9,623.9,3.9,correct
+8,Egypt Open,test,624,ball,507.4,649.6,DETECTED,504.9,647.1,3.5,correct
+8,Egypt Open,test,625,ball,498.5,672.1,DETECTED,496.9,672.6,1.7,correct
+8,Egypt Open,test,626,ball,497.0,679.6,DETECTED,493.1,679.6,3.9,correct
+8,Egypt Open,test,627,ball,491.0,669.1,DETECTED,489.3,668.8,1.7,correct
+8,Egypt Open,test,628,ball,486.5,663.1,DETECTED,483.7,661.6,3.2,correct
+8,Egypt Open,test,629,ball,480.5,658.6,DETECTED,478.9,657.7,1.8,correct
+8,Egypt Open,test,630,ball,477.5,655.6,DETECTED,476.1,654.6,1.7,correct
+8,Egypt Open,test,631,ball,474.5,657.1,DETECTED,471.6,654.2,4.1,correct
+8,Egypt Open,test,632,ball,467.0,657.1,DETECTED,467.0,656.4,0.7,correct
+8,Egypt Open,test,633,ball,461.0,661.6,DETECTED,460.8,660.1,1.5,correct
+8,Egypt Open,test,634,ball,461.0,663.1,DETECTED,459.1,662.1,2.1,correct
+8,Egypt Open,test,635,ball,456.5,669.1,DETECTED,452.8,669.8,3.8,correct
+8,Egypt Open,test,636,ball,450.6,682.6,DETECTED,448.6,679.7,3.5,correct
+8,Egypt Open,test,637,ball,444.6,694.6,DETECTED,442.0,696.3,3.1,correct
+8,Egypt Open,test,638,ball,462.5,589.8,DETECTED,460.1,600.6,11.1,correct
+8,Egypt Open,test,950,ball,1272.3,1029.8,DETECTED,1275.0,1029.7,2.7,correct
+8,Egypt Open,test,951,ball,1269.3,1034.3,DETECTED,1269.0,1034.6,0.4,correct
+8,Egypt Open,test,952,ball,1266.4,1038.8,DETECTED,1262.3,1041.6,5.0,correct
+8,Egypt Open,test,953,ball,1257.4,1047.8,DETECTED,1257.5,1046.2,1.6,correct
+8,Egypt Open,test,954,ball,1248.4,1056.8,DETECTED,1251.3,1053.9,4.1,correct
+8,Egypt Open,test,955,ball,1248.4,1059.8,DETECTED,1246.0,1057.5,3.3,correct
+8,Egypt Open,test,956,ball,1240.9,1065.8,DETECTED,1240.6,1061.8,4.0,correct
+8,Egypt Open,test,957,ball,1233.4,1064.3,DETECTED,1229.1,1063.0,4.5,correct
+8,Egypt Open,test,958,ball,1224.4,1059.8,DETECTED,1223.8,1057.9,2.0,correct
+8,Egypt Open,test,959,ball,1214.0,1053.8,DETECTED,1213.1,1053.0,1.2,correct
+8,Egypt Open,test,960,ball,1212.5,1053.8,DETECTED,1205.0,1052.6,7.6,correct
+8,Egypt Open,test,961,ball,1196.0,1050.8,DETECTED,1192.8,1050.4,3.2,correct
+8,Egypt Open,test,962,ball,1182.5,1044.8,DETECTED,1183.4,1046.8,2.2,correct
+8,Egypt Open,test,963,ball,1176.5,1044.8,DETECTED,1175.8,1046.8,2.1,correct
+8,Egypt Open,test,964,ball,1173.5,1044.8,DETECTED,1168.4,1046.5,5.4,correct
+8,Egypt Open,test,965,ball,1167.6,1041.8,DETECTED,1163.8,1045.3,5.2,correct
+8,Egypt Open,test,966,ball,1160.1,1040.3,DETECTED,1157.3,1042.1,3.3,correct
+8,Egypt Open,test,967,ball,1157.1,1038.8,DETECTED,1153.2,1043.2,5.9,correct
+8,Egypt Open,test,968,ball,1148.1,1037.3,DETECTED,1148.5,1040.0,2.7,correct
+8,Egypt Open,test,969,ball,1140.6,1034.3,DETECTED,1141.3,1038.7,4.5,correct
+8,Egypt Open,test,970,ball,1133.1,1034.3,DETECTED,1134.4,1034.9,1.4,correct
+8,Egypt Open,test,971,ball,1133.1,1032.8,DETECTED,1126.8,1034.3,6.5,correct
+8,Egypt Open,test,972,ball,1122.7,1028.4,DETECTED,1123.4,1031.9,3.6,correct
+8,Egypt Open,test,973,ball,1118.2,1028.4,DETECTED,1118.7,1032.0,3.6,correct
+8,Egypt Open,test,974,ball,1113.7,1025.4,DETECTED,1111.3,1030.5,5.6,correct
+8,Egypt Open,test,975,ball,1104.7,1025.4,DETECTED,1107.3,1027.0,3.1,correct
+8,Egypt Open,test,976,ball,1100.2,1023.9,DETECTED,1104.8,1029.3,7.1,correct
+8,Egypt Open,test,977,ball,1094.2,1020.9,NO DETECTION,,,,missed
+8,Egypt Open,test,978,ball,1091.2,1019.4,DETECTED,1675.5,803.1,623.1,wrong
+8,Egypt Open,test,979,ball,1080.7,1023.9,NO DETECTION,,,,missed
+8,Egypt Open,test,980,ball,1077.8,1023.9,NO DETECTION,,,,missed
+8,Egypt Open,test,981,no ball,,,NO DETECTION,,,,correct
+8,Egypt Open,test,982,no ball,,,NO DETECTION,,,,correct
+8,Egypt Open,test,983,no ball,,,NO DETECTION,,,,correct
+8,Egypt Open,test,984,no ball,,,NO DETECTION,,,,correct
+8,Egypt Open,test,985,no ball,,,NO DETECTION,,,,correct
+8,Egypt Open,test,986,no ball,,,NO DETECTION,,,,correct
+8,Egypt Open,test,987,ball,1034.3,1008.9,NO DETECTION,,,,missed
+8,Egypt Open,test,1299,ball,470.0,709.5,DETECTED,459.4,590.5,119.5,wrong
+8,Egypt Open,test,1300,ball,464.0,558.3,DETECTED,460.1,560.3,4.4,correct
+8,Egypt Open,test,1301,ball,467.0,547.9,DETECTED,463.5,545.7,4.1,correct
+8,Egypt Open,test,1302,ball,479.0,523.9,DETECTED,471.5,526.2,7.8,correct
+8,Egypt Open,test,1303,ball,482.0,514.9,DETECTED,477.9,515.3,4.1,correct
+8,Egypt Open,test,1304,ball,491.0,500.0,DETECTED,487.0,498.2,4.4,correct
+8,Egypt Open,test,1305,ball,501.5,483.5,DETECTED,497.2,484.5,4.4,correct
+8,Egypt Open,test,1306,ball,508.9,473.0,DETECTED,506.3,471.2,3.2,correct
+8,Egypt Open,test,1307,ball,514.9,467.0,DETECTED,511.5,467.3,3.4,correct
+8,Egypt Open,test,1308,ball,522.4,459.5,DETECTED,519.7,459.6,2.7,correct
+8,Egypt Open,test,1309,ball,526.9,459.5,DETECTED,524.0,458.6,3.0,correct
+8,Egypt Open,test,1310,ball,526.9,465.5,DETECTED,523.8,466.3,3.2,correct
+8,Egypt Open,test,1311,ball,526.9,468.5,DETECTED,525.0,470.1,2.5,correct
+8,Egypt Open,test,1312,ball,526.9,477.5,DETECTED,524.6,478.6,2.5,correct
+8,Egypt Open,test,1313,ball,528.4,489.5,DETECTED,526.7,490.2,1.8,correct
+8,Egypt Open,test,1314,ball,528.4,497.0,DETECTED,526.9,499.6,3.0,correct
+8,Egypt Open,test,1315,ball,528.4,514.9,DETECTED,527.0,513.4,2.1,correct
+8,Egypt Open,test,1316,ball,529.9,532.9,DETECTED,527.7,531.3,2.7,correct
+8,Egypt Open,test,1317,ball,531.4,550.9,DETECTED,528.8,551.8,2.8,correct
+8,Egypt Open,test,1318,ball,529.9,564.3,DETECTED,528.4,563.3,1.8,correct
+8,Egypt Open,test,1319,ball,532.9,589.8,NO DETECTION,,,,missed
+8,Egypt Open,test,1321,ball,534.4,645.2,NO DETECTION,,,,missed
+8,Egypt Open,test,1322,ball,534.4,661.6,NO DETECTION,,,,missed
+8,Egypt Open,test,1323,ball,534.4,681.1,NO DETECTION,,,,missed
+8,Egypt Open,test,1324,ball,535.9,666.1,NO DETECTION,,,,missed
+8,Egypt Open,test,1325,ball,534.4,651.1,NO DETECTION,,,,missed
+8,Egypt Open,test,1326,ball,534.4,649.6,NO DETECTION,,,,missed
+8,Egypt Open,test,1327,ball,534.4,640.7,NO DETECTION,,,,missed
+8,Egypt Open,test,1328,ball,532.9,633.2,NO DETECTION,,,,missed
+8,Egypt Open,test,1329,ball,532.9,628.7,NO DETECTION,,,,missed
+8,Egypt Open,test,1330,ball,532.9,628.7,DETECTED,712.6,530.5,204.8,wrong
+8,Egypt Open,test,1331,ball,532.9,628.7,NO DETECTION,,,,missed
+8,Egypt Open,test,1332,ball,531.4,630.2,DETECTED,773.9,602.2,244.1,wrong
+8,Egypt Open,test,1333,ball,532.9,631.7,DETECTED,723.7,521.2,220.5,wrong
+8,Egypt Open,test,1334,ball,532.9,634.7,DETECTED,759.9,515.9,256.2,wrong
+8,Egypt Open,test,1335,ball,555.3,552.3,DETECTED,551.6,560.3,8.8,correct
+8,Egypt Open,test,1336,ball,556.8,525.4,DETECTED,557.2,526.2,0.9,correct
+20,Australian Open,test,157,ball,1468.5,738.7,DETECTED,1467.0,738.2,1.6,correct
+20,Australian Open,test,158,ball,1477.5,738.7,DETECTED,1475.7,737.4,2.2,correct
+20,Australian Open,test,159,ball,1489.4,738.7,DETECTED,1484.3,738.8,5.1,correct
+20,Australian Open,test,160,ball,1493.9,741.7,DETECTED,1491.1,741.9,2.8,correct
+20,Australian Open,test,161,ball,1504.4,749.2,DETECTED,1501.8,746.5,3.7,correct
+20,Australian Open,test,162,ball,1514.9,758.2,DETECTED,1511.0,756.0,4.5,correct
+20,Australian Open,test,163,ball,1519.4,764.2,DETECTED,1516.5,763.1,3.1,correct
+20,Australian Open,test,164,ball,1529.9,777.7,DETECTED,1527.2,775.9,3.2,correct
+20,Australian Open,test,165,ball,1540.4,797.2,DETECTED,1536.9,793.9,4.8,correct
+20,Australian Open,test,166,ball,1544.9,789.7,DETECTED,1537.4,786.1,8.3,correct
+20,Australian Open,test,167,ball,1540.4,782.2,NO DETECTION,,,,missed
+20,Australian Open,test,168,ball,1511.9,692.3,DETECTED,1510.6,697.3,5.2,correct
+20,Australian Open,test,169,ball,1489.4,623.4,DETECTED,1489.8,625.1,1.7,correct
+20,Australian Open,test,170,ball,1476.0,579.9,DETECTED,1474.8,580.6,1.4,correct
+20,Australian Open,test,171,ball,1455.0,518.5,DETECTED,1454.0,516.6,2.1,correct
+20,Australian Open,test,172,ball,1435.5,461.5,DETECTED,1435.0,461.3,0.5,correct
+20,Australian Open,test,173,ball,1426.5,427.1,DETECTED,1423.3,427.2,3.2,correct
+20,Australian Open,test,174,ball,1428.0,427.1,DETECTED,1427.3,427.5,0.8,correct
+20,Australian Open,test,175,ball,1438.5,430.1,DETECTED,1435.6,430.5,2.9,correct
+20,Australian Open,test,176,ball,1449.0,439.0,DETECTED,1449.6,437.8,1.3,correct
+20,Australian Open,test,177,ball,1455.0,446.5,DETECTED,1454.2,445.6,1.2,correct
+20,Australian Open,test,178,ball,1464.0,458.5,DETECTED,1464.5,459.0,0.7,correct
+20,Australian Open,test,179,ball,1471.5,470.5,DETECTED,1468.8,471.2,2.8,correct
+20,Australian Open,test,180,ball,1479.0,479.5,DETECTED,1476.6,479.8,2.4,correct
+20,Australian Open,test,181,ball,1483.5,496.0,DETECTED,1484.1,497.9,2.0,correct
+20,Australian Open,test,182,ball,1492.4,517.0,DETECTED,1493.8,519.7,3.0,correct
+20,Australian Open,test,183,ball,1504.4,543.9,DETECTED,1501.3,543.0,3.2,correct
+20,Australian Open,test,184,ball,1502.9,542.4,DETECTED,1499.8,542.7,3.1,correct
+20,Australian Open,test,185,ball,1507.4,555.9,DETECTED,1506.6,557.0,1.4,correct
+20,Australian Open,test,186,ball,1517.9,587.4,DETECTED,1514.2,585.1,4.4,correct
+20,Australian Open,test,187,ball,1525.4,620.4,DETECTED,1524.9,620.6,0.5,correct
+20,Australian Open,test,188,ball,1532.9,636.8,DETECTED,1529.1,637.3,3.8,correct
+20,Australian Open,test,189,ball,1541.9,674.3,DETECTED,1540.0,676.5,2.9,correct
+20,Australian Open,test,190,ball,1550.9,714.8,DETECTED,1547.7,718.1,4.6,correct
+20,Australian Open,test,191,ball,1556.9,743.2,DETECTED,1555.1,742.2,2.1,correct
+20,Australian Open,test,192,ball,1565.9,788.2,DETECTED,1564.8,789.3,1.6,correct
+20,Australian Open,test,193,ball,1576.4,845.1,DETECTED,1573.4,841.7,4.5,correct
+20,Australian Open,test,194,ball,1586.8,899.1,DETECTED,1585.1,898.8,1.7,correct
+20,Australian Open,test,373,ball,467.5,659.3,DETECTED,467.1,661.6,2.3,correct
+20,Australian Open,test,374,ball,475.0,635.3,DETECTED,472.3,639.2,4.7,correct
+20,Australian Open,test,375,ball,478.0,627.8,DETECTED,474.4,626.1,4.0,correct
+20,Australian Open,test,376,ball,484.0,602.4,INTERPOLATED,481.1,605.6,4.3,correct
+20,Australian Open,test,377,ball,488.5,590.4,DETECTED,483.2,590.2,5.3,correct
+20,Australian Open,test,378,ball,491.5,576.9,DETECTED,486.7,576.6,4.8,correct
+20,Australian Open,test,379,ball,493.0,572.4,DETECTED,476.6,572.0,16.4,correct
+20,Australian Open,test,380,ball,496.0,564.9,DETECTED,490.6,565.2,5.4,correct
+20,Australian Open,test,381,ball,493.0,573.9,DETECTED,486.8,573.9,6.2,correct
+20,Australian Open,test,382,ball,485.5,588.9,DETECTED,480.6,587.2,5.2,correct
+20,Australian Open,test,383,ball,481.0,600.9,DETECTED,475.8,602.4,5.4,correct
+20,Australian Open,test,384,ball,478.0,618.9,DETECTED,473.0,621.3,5.5,correct
+20,Australian Open,test,385,ball,475.0,630.8,DETECTED,471.8,632.4,3.6,correct
+20,Australian Open,test,386,ball,473.5,651.8,DETECTED,471.9,651.6,1.6,correct
+20,Australian Open,test,387,ball,472.0,674.3,DETECTED,471.2,676.6,2.4,correct
+20,Australian Open,test,388,ball,470.5,705.8,DETECTED,470.3,703.1,2.7,correct
+20,Australian Open,test,389,ball,470.5,711.8,DETECTED,468.2,712.0,2.3,correct
+20,Australian Open,test,390,ball,470.5,701.3,DETECTED,469.2,700.7,1.4,correct
+20,Australian Open,test,391,ball,472.0,693.8,DETECTED,471.3,692.5,1.5,correct
+20,Australian Open,test,392,ball,473.5,686.3,DETECTED,471.8,685.2,2.0,correct
+20,Australian Open,test,393,ball,473.5,681.8,DETECTED,472.3,683.9,2.4,correct
+20,Australian Open,test,394,ball,476.5,684.8,DETECTED,473.9,681.6,4.1,correct
+20,Australian Open,test,395,ball,476.5,683.3,DETECTED,472.1,684.7,4.6,correct
+20,Australian Open,test,396,ball,475.0,687.8,DETECTED,472.9,686.3,2.6,correct
+20,Australian Open,test,397,ball,478.0,692.3,DETECTED,474.7,688.6,5.0,correct
+20,Australian Open,test,398,ball,478.0,696.8,DETECTED,475.6,695.4,2.8,correct
+20,Australian Open,test,399,ball,479.5,705.8,DETECTED,476.8,705.1,2.8,correct
+20,Australian Open,test,400,ball,479.5,710.3,DETECTED,478.7,711.7,1.6,correct
+20,Australian Open,test,401,ball,479.5,725.2,DETECTED,479.2,724.5,0.8,correct
+20,Australian Open,test,402,ball,485.5,740.2,DETECTED,475.4,740.6,10.1,correct
+20,Australian Open,test,403,no ball,,,NO DETECTION,,,,correct
+20,Australian Open,test,404,ball,663.8,654.8,NO DETECTION,,,,missed
+20,Australian Open,test,405,ball,719.2,627.8,NO DETECTION,,,,missed
+20,Australian Open,test,406,no ball,,,NO DETECTION,,,,correct
+20,Australian Open,test,407,ball,855.6,600.9,DETECTED,929.6,662.9,96.5,wrong
+20,Australian Open,test,408,no ball,,,NO DETECTION,,,,correct
+20,Australian Open,test,409,ball,938.0,615.9,DETECTED,930.9,614.8,7.2,correct
+20,Australian Open,test,410,ball,977.0,624.8,DETECTED,971.8,620.5,6.7,correct
+20,Australian Open,test,589,ball,554.4,491.5,DETECTED,553.7,487.0,4.6,correct
+20,Australian Open,test,590,ball,564.9,440.5,DETECTED,562.2,440.6,2.7,correct
+20,Australian Open,test,591,ball,572.4,394.1,DETECTED,570.3,396.8,3.4,correct
+20,Australian Open,test,592,ball,575.4,374.6,DETECTED,573.3,373.2,2.5,correct
+20,Australian Open,test,593,ball,569.4,374.6,DETECTED,567.0,374.0,2.5,correct
+20,Australian Open,test,594,ball,558.9,376.1,DETECTED,557.4,377.2,1.9,correct
+20,Australian Open,test,595,ball,546.9,382.1,DETECTED,546.7,381.1,1.0,correct
+20,Australian Open,test,596,ball,539.4,388.1,DETECTED,536.8,388.5,2.6,correct
+20,Australian Open,test,597,ball,531.9,395.6,DETECTED,527.3,397.3,4.9,correct
+20,Australian Open,test,598,ball,521.5,407.6,DETECTED,520.2,407.2,1.4,correct
+20,Australian Open,test,599,ball,511.0,419.6,DETECTED,510.7,418.2,1.4,correct
+20,Australian Open,test,600,ball,505.0,425.6,DETECTED,505.9,428.1,2.7,correct
+20,Australian Open,test,601,ball,496.0,446.5,DETECTED,494.5,446.1,1.6,correct
+20,Australian Open,test,602,ball,485.5,467.5,DETECTED,483.7,467.8,1.8,correct
+20,Australian Open,test,603,ball,475.0,493.0,DETECTED,472.6,492.6,2.4,correct
+20,Australian Open,test,604,ball,469.0,505.0,DETECTED,465.4,506.0,3.7,correct
+20,Australian Open,test,605,ball,457.0,533.4,DETECTED,454.5,534.7,2.8,correct
+20,Australian Open,test,606,ball,445.0,567.9,DETECTED,442.5,568.1,2.5,correct
+20,Australian Open,test,607,ball,433.0,599.4,DETECTED,431.9,601.5,2.4,correct
+20,Australian Open,test,608,ball,424.1,627.8,DETECTED,424.0,626.4,1.4,correct
+20,Australian Open,test,609,ball,413.6,669.8,DETECTED,412.6,666.6,3.4,correct
+20,Australian Open,test,610,ball,407.6,689.3,DETECTED,404.0,689.8,3.6,correct
+20,Australian Open,test,611,ball,394.1,740.2,DETECTED,392.5,736.4,4.1,correct
+20,Australian Open,test,612,ball,380.6,789.7,DETECTED,378.5,790.1,2.1,correct
+20,Australian Open,test,613,ball,367.1,848.1,DETECTED,364.3,843.3,5.6,correct
+20,Australian Open,test,614,ball,362.6,872.1,DETECTED,359.2,873.0,3.5,correct
+20,Australian Open,test,615,ball,347.6,923.0,DETECTED,345.5,920.4,3.3,correct
+20,Australian Open,test,616,ball,337.1,899.1,DETECTED,336.5,899.1,0.6,correct
+20,Australian Open,test,617,ball,328.2,879.6,DETECTED,328.9,879.3,0.8,correct
+20,Australian Open,test,618,ball,325.2,870.6,DETECTED,322.8,869.9,2.5,correct
+20,Australian Open,test,619,ball,316.2,855.6,DETECTED,315.2,856.8,1.6,correct
+20,Australian Open,test,620,ball,310.2,848.1,DETECTED,310.3,848.7,0.6,correct
+20,Australian Open,test,621,ball,316.2,806.2,DETECTED,319.3,808.5,3.9,correct
+20,Australian Open,test,622,ball,331.2,722.2,DETECTED,328.9,723.4,2.6,correct
+20,Australian Open,test,623,ball,353.6,650.3,DETECTED,347.4,654.7,7.6,correct
+20,Australian Open,test,624,ball,370.1,590.4,DETECTED,363.9,591.7,6.3,correct
+20,Australian Open,test,625,ball,380.6,558.9,DETECTED,371.1,562.4,10.1,correct
+20,Australian Open,test,626,ball,395.6,509.5,DETECTED,389.2,509.9,6.4,correct
+20,Australian Open,test,806,ball,1607.8,828.6,DETECTED,1611.1,830.3,3.7,correct
+20,Australian Open,test,807,ball,1607.8,831.6,DETECTED,1606.5,830.6,1.6,correct
+20,Australian Open,test,808,ball,1612.3,833.1,DETECTED,1611.4,834.3,1.5,correct
+20,Australian Open,test,809,ball,1616.8,840.6,DETECTED,1618.7,841.6,2.1,correct
+20,Australian Open,test,810,ball,1624.3,848.1,DETECTED,1621.3,849.9,3.5,correct
+20,Australian Open,test,811,ball,1624.3,860.1,DETECTED,1622.2,857.6,3.3,correct
+20,Australian Open,test,812,ball,1630.3,869.1,DETECTED,1626.5,871.5,4.5,correct
+20,Australian Open,test,813,ball,1633.3,887.1,DETECTED,1630.7,890.1,4.0,correct
+20,Australian Open,test,814,ball,1636.3,909.6,DETECTED,1625.6,914.9,11.9,correct
+20,Australian Open,test,815,ball,1625.8,888.6,DETECTED,1614.3,886.7,11.7,correct
+20,Australian Open,test,816,ball,1577.9,815.2,DETECTED,1577.0,815.5,0.9,correct
+20,Australian Open,test,817,ball,1543.4,756.7,DETECTED,1540.2,754.9,3.7,correct
+20,Australian Open,test,818,ball,1507.4,698.3,DETECTED,1506.4,703.7,5.5,correct
+20,Australian Open,test,819,ball,1493.9,678.8,DETECTED,1491.7,680.9,3.0,correct
+20,Australian Open,test,820,ball,1467.0,638.3,DETECTED,1464.4,640.5,3.4,correct
+20,Australian Open,test,821,ball,1434.0,596.4,DETECTED,1434.2,599.5,3.1,correct
+20,Australian Open,test,822,ball,1426.5,587.4,DETECTED,1422.8,586.8,3.7,correct
+20,Australian Open,test,823,ball,1401.0,558.9,DETECTED,1398.5,557.9,2.7,correct
+20,Australian Open,test,824,ball,1378.6,533.4,DETECTED,1376.1,532.6,2.6,correct
+20,Australian Open,test,825,ball,1368.1,520.0,DETECTED,1365.9,520.9,2.4,correct
+20,Australian Open,test,826,ball,1359.1,528.9,DETECTED,1358.8,531.1,2.2,correct
+20,Australian Open,test,827,ball,1359.1,539.4,DETECTED,1358.9,540.2,0.8,correct
+20,Australian Open,test,828,ball,1362.1,557.4,DETECTED,1360.2,557.6,1.9,correct
+20,Australian Open,test,829,ball,1365.1,578.4,DETECTED,1362.2,578.9,2.9,correct
+20,Australian Open,test,830,ball,1363.6,599.4,DETECTED,1363.2,599.5,0.4,correct
+20,Australian Open,test,831,ball,1366.6,617.4,DETECTED,1364.4,614.1,4.0,correct
+20,Australian Open,test,832,ball,1368.1,644.3,DETECTED,1366.7,643.3,1.7,correct
+20,Australian Open,test,833,ball,1368.1,659.3,DETECTED,1367.1,659.8,1.1,correct
+20,Australian Open,test,834,ball,1369.6,689.3,DETECTED,1367.2,691.4,3.2,correct
+20,Australian Open,test,835,ball,1371.1,726.7,DETECTED,1370.1,729.5,3.0,correct
+20,Australian Open,test,836,ball,1371.1,767.2,DETECTED,1368.5,766.7,2.6,correct
+20,Australian Open,test,837,ball,1374.1,761.2,DETECTED,1371.3,760.8,2.8,correct
+20,Australian Open,test,838,ball,1374.1,750.7,DETECTED,1374.2,751.2,0.5,correct
+20,Australian Open,test,839,ball,1378.6,741.7,DETECTED,1375.7,741.8,2.9,correct
+20,Australian Open,test,840,ball,1378.6,740.2,DETECTED,1377.4,738.0,2.5,correct
+20,Australian Open,test,841,ball,1381.6,734.2,DETECTED,1379.3,733.8,2.3,correct
+20,Australian Open,test,842,ball,1380.1,734.2,DETECTED,1378.7,736.3,2.5,correct
+20,Australian Open,test,843,ball,1383.1,732.7,DETECTED,1379.4,731.4,3.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),52,ball,661.5,778.5,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),53,ball,637.5,786.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),54,ball,615.0,784.5,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),55,ball,594.0,784.5,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),56,ball,568.5,786.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),58,ball,496.5,615.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),59,ball,462.0,526.5,DETECTED,461.7,525.7,0.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),60,ball,492.0,484.5,DETECTED,490.7,481.3,3.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),61,ball,540.0,444.0,DETECTED,535.5,447.0,5.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),62,ball,579.0,415.5,DETECTED,576.1,416.3,3.0,correct
+Match_006_Burst_008,Chicago,selection (pool V),63,ball,621.0,387.0,DETECTED,615.2,389.6,6.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),64,ball,657.0,366.0,DETECTED,655.4,363.8,2.7,correct
+Match_006_Burst_008,Chicago,selection (pool V),65,ball,697.5,340.5,DETECTED,690.5,344.3,8.0,correct
+Match_006_Burst_008,Chicago,selection (pool V),66,ball,733.5,324.0,DETECTED,726.5,326.3,7.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),67,ball,763.5,309.0,DETECTED,758.5,310.6,5.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),68,ball,798.0,297.0,DETECTED,790.6,298.9,7.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),69,ball,822.0,289.5,DETECTED,821.9,288.2,1.3,correct
+Match_006_Burst_008,Chicago,selection (pool V),70,ball,853.5,280.5,DETECTED,850.7,280.3,2.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),71,ball,879.0,274.5,DETECTED,877.5,273.9,1.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),72,ball,907.5,271.5,DETECTED,906.4,270.7,1.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),73,ball,936.0,267.0,DETECTED,930.2,267.5,5.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),74,ball,955.5,274.5,DETECTED,954.8,273.9,0.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),75,ball,978.0,285.0,DETECTED,974.5,284.4,3.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),76,ball,997.5,297.0,DETECTED,994.5,297.0,3.0,correct
+Match_006_Burst_008,Chicago,selection (pool V),77,ball,1020.0,312.0,DETECTED,1017.1,312.4,2.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),78,ball,1042.5,330.0,DETECTED,1039.2,329.8,3.3,correct
+Match_006_Burst_008,Chicago,selection (pool V),79,ball,1063.5,348.0,DETECTED,1061.1,347.5,2.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),80,ball,1086.0,370.5,DETECTED,1083.6,369.9,2.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),81,ball,1111.5,396.0,DETECTED,1106.4,393.3,5.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),281,ball,619.5,489.0,DETECTED,615.1,490.0,4.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),282,ball,594.0,508.5,DETECTED,593.2,507.2,1.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),283,ball,573.0,528.0,DETECTED,570.5,528.7,2.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),284,ball,549.0,552.0,DETECTED,547.6,551.8,1.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),285,ball,523.5,580.5,DETECTED,523.9,578.4,2.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),286,ball,501.0,607.5,DETECTED,495.6,610.5,6.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),287,ball,469.5,648.0,DETECTED,469.3,644.7,3.3,correct
+Match_006_Burst_008,Chicago,selection (pool V),288,ball,462.0,678.0,DETECTED,460.2,675.6,3.0,correct
+Match_006_Burst_008,Chicago,selection (pool V),289,ball,462.0,709.5,DETECTED,458.1,708.3,4.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),290,ball,460.5,741.0,DETECTED,457.6,741.6,3.0,correct
+Match_006_Burst_008,Chicago,selection (pool V),291,ball,459.0,783.0,DETECTED,458.7,780.4,2.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),292,ball,459.0,825.0,DETECTED,458.5,822.4,2.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),293,ball,463.5,828.0,DETECTED,461.3,828.0,2.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),294,ball,469.5,820.5,DETECTED,466.2,821.6,3.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),295,ball,474.0,819.0,DETECTED,472.8,820.7,2.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),296,ball,478.5,822.0,DETECTED,476.8,821.2,1.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),297,ball,483.0,822.0,DETECTED,482.7,822.2,0.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),298,ball,489.0,829.5,DETECTED,488.5,828.5,1.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),299,ball,495.0,837.0,DETECTED,494.5,836.3,0.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),300,ball,504.0,847.5,DETECTED,501.6,848.5,2.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),301,ball,510.0,865.5,DETECTED,507.5,862.5,3.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),302,ball,517.5,883.5,DETECTED,513.8,883.5,3.7,correct
+Match_006_Burst_008,Chicago,selection (pool V),305,ball,591.0,580.5,DETECTED,599.4,884.6,304.2,wrong
+Match_006_Burst_008,Chicago,selection (pool V),306,ball,615.0,492.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),307,ball,628.5,429.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),308,ball,645.0,364.5,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),309,ball,649.5,336.0,DETECTED,648.8,336.7,1.0,correct
+Match_006_Burst_008,Chicago,selection (pool V),310,ball,640.5,336.0,DETECTED,637.7,336.8,2.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),510,ball,1357.5,406.5,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),511,ball,1341.0,376.5,DETECTED,1339.5,375.8,1.7,correct
+Match_006_Burst_008,Chicago,selection (pool V),512,ball,1348.5,382.5,DETECTED,1346.3,383.2,2.3,correct
+Match_006_Burst_008,Chicago,selection (pool V),513,ball,1356.0,391.5,DETECTED,1356.0,390.8,0.7,correct
+Match_006_Burst_008,Chicago,selection (pool V),514,ball,1362.0,405.0,DETECTED,1361.8,401.8,3.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),515,ball,1369.5,417.0,DETECTED,1368.6,415.4,1.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),516,ball,1375.5,430.5,DETECTED,1376.0,431.4,1.0,correct
+Match_006_Burst_008,Chicago,selection (pool V),517,ball,1383.0,448.5,DETECTED,1383.1,450.0,1.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),518,ball,1392.0,469.5,DETECTED,1391.1,472.0,2.7,correct
+Match_006_Burst_008,Chicago,selection (pool V),519,ball,1401.0,493.5,DETECTED,1397.6,495.2,3.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),520,ball,1408.5,522.0,DETECTED,1406.8,524.4,2.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),521,ball,1417.5,553.5,DETECTED,1414.5,554.9,3.3,correct
+Match_006_Burst_008,Chicago,selection (pool V),522,ball,1426.5,586.5,DETECTED,1424.2,589.7,3.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),523,ball,1437.0,630.0,DETECTED,1433.2,630.0,3.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),524,ball,1446.0,670.5,DETECTED,1442.8,672.3,3.7,correct
+Match_006_Burst_008,Chicago,selection (pool V),525,ball,1453.5,718.5,DETECTED,1452.4,720.8,2.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),528,ball,1437.0,669.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),529,ball,1407.0,538.5,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),530,ball,1384.5,447.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),531,ball,1365.0,370.5,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),532,ball,1351.5,310.5,DETECTED,1349.4,311.6,2.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),533,ball,1347.0,289.5,DETECTED,1346.0,289.6,1.0,correct
+Match_006_Burst_008,Chicago,selection (pool V),534,ball,1351.5,285.0,DETECTED,1353.6,284.5,2.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),535,ball,1357.5,280.5,DETECTED,1358.1,281.0,0.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),536,ball,1363.5,279.0,DETECTED,1361.4,279.8,2.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),537,ball,1366.5,279.0,DETECTED,1365.9,278.3,0.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),538,ball,1372.5,282.0,DETECTED,1371.8,281.1,1.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),539,ball,1378.5,285.0,DETECTED,1376.0,284.7,2.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),739,ball,571.5,520.5,DETECTED,569.2,520.2,2.3,correct
+Match_006_Burst_008,Chicago,selection (pool V),740,ball,564.0,535.5,DETECTED,560.9,536.4,3.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),741,ball,568.5,553.5,DETECTED,566.5,552.1,2.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),742,ball,576.0,570.0,DETECTED,573.1,567.5,3.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),743,ball,580.5,588.0,DETECTED,577.9,587.7,2.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),744,ball,588.0,612.0,DETECTED,583.7,608.4,5.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),745,ball,592.5,615.0,DETECTED,589.8,615.0,2.7,correct
+Match_006_Burst_008,Chicago,selection (pool V),746,ball,601.5,610.5,DETECTED,597.4,610.3,4.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),747,ball,607.5,604.5,DETECTED,606.7,606.4,2.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),748,ball,613.5,604.5,DETECTED,613.9,604.4,0.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),749,ball,624.0,603.0,DETECTED,618.6,604.1,5.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),750,ball,628.5,606.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),751,ball,637.5,610.5,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),752,no ball,,,NO DETECTION,,,,correct
+Match_006_Burst_008,Chicago,selection (pool V),753,no ball,,,NO DETECTION,,,,correct
+Match_006_Burst_008,Chicago,selection (pool V),754,no ball,,,NO DETECTION,,,,correct
+Match_006_Burst_008,Chicago,selection (pool V),755,no ball,,,NO DETECTION,,,,correct
+Match_006_Burst_008,Chicago,selection (pool V),756,ball,718.5,538.5,DETECTED,715.0,543.1,5.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),757,ball,753.0,466.5,DETECTED,752.4,463.8,2.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),758,ball,787.5,400.5,DETECTED,784.3,397.9,4.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),759,ball,819.0,342.0,DETECTED,816.5,338.8,4.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),760,ball,852.0,279.0,DETECTED,847.6,283.8,6.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),761,ball,879.0,229.5,DETECTED,876.4,233.2,4.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),762,ball,907.5,187.5,DETECTED,900.3,191.2,8.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),763,ball,918.0,171.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),764,ball,928.5,162.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),765,ball,942.0,150.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),766,ball,957.0,138.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),767,ball,970.5,129.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),768,ball,985.5,123.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),968,ball,1351.5,442.5,DETECTED,1354.9,446.7,5.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),969,ball,1384.5,502.5,DETECTED,1383.5,499.2,3.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),970,ball,1369.5,523.5,DETECTED,1402.1,550.3,42.2,wrong
+Match_006_Burst_008,Chicago,selection (pool V),971,ball,1254.0,453.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),972,ball,1152.0,393.0,DETECTED,1155.4,393.6,3.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),973,ball,1078.5,354.0,DETECTED,1075.6,351.9,3.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),974,ball,1009.5,315.0,DETECTED,1013.0,318.8,5.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),975,ball,957.0,291.0,DETECTED,953.1,288.9,4.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),976,ball,930.0,295.5,DETECTED,929.7,295.7,0.4,correct
+Match_006_Burst_008,Chicago,selection (pool V),977,ball,912.0,303.0,DETECTED,906.3,304.6,5.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),978,ball,885.0,318.0,DETECTED,882.0,319.0,3.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),979,ball,861.0,333.0,DETECTED,858.0,334.4,3.3,correct
+Match_006_Burst_008,Chicago,selection (pool V),980,ball,835.5,351.0,DETECTED,829.5,352.3,6.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),981,ball,808.5,370.5,DETECTED,802.8,373.9,6.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),982,ball,777.0,397.5,DETECTED,775.2,397.3,1.8,correct
+Match_006_Burst_008,Chicago,selection (pool V),983,ball,745.5,426.0,DETECTED,744.9,424.2,1.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),984,ball,715.5,453.0,DETECTED,715.0,454.1,1.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),985,ball,687.0,484.5,DETECTED,681.5,490.5,8.1,correct
+Match_006_Burst_008,Chicago,selection (pool V),986,ball,648.0,529.5,DETECTED,645.1,527.6,3.5,correct
+Match_006_Burst_008,Chicago,selection (pool V),987,ball,618.0,565.5,DETECTED,611.6,568.9,7.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),988,ball,582.0,610.5,DETECTED,574.1,614.1,8.7,correct
+Match_006_Burst_008,Chicago,selection (pool V),989,no ball,,,NO DETECTION,,,,correct
+Match_006_Burst_008,Chicago,selection (pool V),991,no ball,,,NO DETECTION,,,,correct
+Match_006_Burst_008,Chicago,selection (pool V),992,ball,415.5,837.0,NO DETECTION,,,,missed
+Match_006_Burst_008,Chicago,selection (pool V),993,ball,396.0,822.0,DETECTED,390.8,824.0,5.6,correct
+Match_006_Burst_008,Chicago,selection (pool V),994,ball,403.5,808.5,DETECTED,398.6,810.3,5.2,correct
+Match_006_Burst_008,Chicago,selection (pool V),995,ball,408.0,799.5,DETECTED,407.9,798.6,0.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),996,ball,415.5,790.5,DETECTED,416.0,791.2,0.9,correct
+Match_006_Burst_008,Chicago,selection (pool V),997,ball,426.0,783.0,DETECTED,424.0,783.4,2.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),22,no ball,,,NO DETECTION,,,,correct
+Match_009_Burst_001,Toronto,selection (pool V),23,ball,784.5,651.0,NO DETECTION,,,,missed
+Match_009_Burst_001,Toronto,selection (pool V),24,ball,760.5,556.5,NO DETECTION,,,,missed
+Match_009_Burst_001,Toronto,selection (pool V),25,ball,739.5,486.0,DETECTED,737.7,483.6,3.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),26,ball,723.0,447.0,DETECTED,719.7,447.2,3.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),27,ball,706.5,460.5,DETECTED,704.1,461.0,2.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),28,ball,690.0,474.0,DETECTED,686.6,475.6,3.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),29,ball,672.0,493.5,DETECTED,668.2,494.2,3.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),30,ball,654.0,511.5,DETECTED,652.7,513.0,2.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),31,ball,637.5,534.0,DETECTED,633.1,535.3,4.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),32,ball,612.0,561.0,DETECTED,611.8,563.5,2.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),33,ball,598.5,588.0,DETECTED,592.8,590.3,6.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),34,ball,570.0,624.0,DETECTED,571.0,622.8,1.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),35,ball,549.0,664.5,DETECTED,548.1,659.6,5.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),36,ball,531.0,694.5,DETECTED,527.3,694.7,3.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),37,ball,507.0,738.0,DETECTED,505.2,738.1,1.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),38,ball,483.0,783.0,DETECTED,480.7,781.0,3.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),39,ball,472.5,780.0,DETECTED,469.4,779.7,3.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),40,ball,457.5,777.0,DETECTED,456.7,777.2,0.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),41,ball,447.0,775.5,DETECTED,447.1,776.3,0.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),42,ball,451.5,775.5,DETECTED,443.6,773.7,8.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),43,ball,448.5,774.0,DETECTED,446.8,775.5,2.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),44,ball,453.0,778.5,DETECTED,449.6,776.5,3.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),45,ball,451.5,783.0,DETECTED,449.8,783.8,1.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),46,ball,453.0,792.0,DETECTED,450.2,791.1,2.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),47,ball,453.0,804.0,DETECTED,452.7,802.1,1.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),48,ball,456.0,817.5,DETECTED,453.8,814.5,3.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),49,ball,456.0,832.5,DETECTED,454.2,831.4,2.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),50,ball,456.0,846.0,DETECTED,454.9,849.9,4.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),51,ball,459.0,874.5,DETECTED,456.8,870.3,4.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),115,ball,1474.5,858.0,DETECTED,1473.4,855.6,2.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),116,ball,1482.0,855.0,DETECTED,1478.6,854.7,3.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),117,ball,1488.0,856.5,DETECTED,1482.1,858.6,6.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),119,ball,1260.0,610.5,NO DETECTION,,,,missed
+Match_009_Burst_001,Toronto,selection (pool V),120,ball,1153.5,495.0,NO DETECTION,,,,missed
+Match_009_Burst_001,Toronto,selection (pool V),121,ball,1078.5,418.5,NO DETECTION,,,,missed
+Match_009_Burst_001,Toronto,selection (pool V),122,ball,1002.0,345.0,DETECTED,1005.2,348.1,4.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),123,ball,984.0,348.0,DETECTED,982.2,348.7,1.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),124,ball,963.0,355.5,DETECTED,959.6,355.5,3.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),125,ball,940.5,361.5,DETECTED,937.7,361.5,2.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),126,ball,916.5,370.5,DETECTED,914.0,370.8,2.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),127,ball,894.0,384.0,DETECTED,889.2,383.5,4.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),128,ball,865.5,402.0,DETECTED,863.5,399.9,2.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),129,ball,840.0,417.0,DETECTED,838.5,415.8,1.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),130,ball,810.0,439.5,DETECTED,810.9,435.9,3.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),131,ball,787.5,456.0,DETECTED,783.2,459.9,5.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),132,ball,754.5,484.5,DETECTED,754.2,484.8,0.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),133,ball,729.0,510.0,DETECTED,726.7,510.9,2.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),134,ball,697.5,550.5,DETECTED,692.8,547.2,5.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),135,ball,663.0,579.0,DETECTED,659.9,581.5,4.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),136,ball,631.5,618.0,DETECTED,629.0,618.8,2.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),137,ball,597.0,658.5,DETECTED,595.8,657.4,1.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),138,ball,565.5,699.0,DETECTED,555.3,714.4,18.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),139,ball,523.5,760.5,DETECTED,521.3,758.4,3.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),140,ball,484.5,814.5,DETECTED,483.5,809.5,5.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),141,ball,451.5,862.5,DETECTED,449.5,866.4,4.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),142,ball,408.0,933.0,DETECTED,405.0,933.6,3.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),143,ball,387.0,942.0,DETECTED,385.5,943.9,2.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),144,ball,393.0,933.0,DETECTED,391.3,930.9,2.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),208,ball,526.5,531.0,DETECTED,525.0,531.7,1.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),209,ball,522.0,567.0,DETECTED,521.7,565.8,1.2,correct
+Match_009_Burst_001,Toronto,selection (pool V),210,ball,520.5,601.5,DETECTED,518.5,601.2,2.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),211,ball,514.5,643.5,DETECTED,516.1,641.9,2.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),212,ball,510.0,693.0,DETECTED,510.5,688.9,4.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),213,ball,510.0,736.5,DETECTED,506.5,737.9,3.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),214,ball,505.5,787.5,DETECTED,503.4,783.6,4.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),215,ball,501.0,846.0,DETECTED,498.5,843.7,3.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),216,ball,499.5,889.5,DETECTED,497.4,886.1,4.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),217,ball,493.5,876.0,DETECTED,491.2,875.1,2.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),218,ball,490.5,867.0,DETECTED,488.3,866.6,2.2,correct
+Match_009_Burst_001,Toronto,selection (pool V),219,ball,487.5,861.0,DETECTED,484.7,859.3,3.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),220,ball,484.5,855.0,DETECTED,482.5,855.6,2.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),221,ball,484.5,855.0,DETECTED,479.8,854.3,4.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),223,ball,505.5,628.5,DETECTED,505.2,622.1,6.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),224,ball,514.5,535.5,DETECTED,514.1,531.6,3.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),225,ball,519.0,462.0,DETECTED,521.2,457.6,4.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),226,ball,555.0,399.0,DETECTED,548.2,401.7,7.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),227,ball,580.5,361.5,DETECTED,578.8,360.9,1.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),228,ball,588.0,363.0,DETECTED,585.6,365.0,3.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),229,ball,592.5,370.5,DETECTED,591.9,373.8,3.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),230,ball,597.0,384.0,DETECTED,596.5,385.0,1.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),231,ball,606.0,397.5,DETECTED,602.8,397.3,3.2,correct
+Match_009_Burst_001,Toronto,selection (pool V),232,ball,610.5,411.0,DETECTED,608.6,411.8,2.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),233,ball,615.0,427.5,DETECTED,615.0,428.6,1.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),234,ball,624.0,450.0,DETECTED,621.7,450.0,2.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),235,ball,628.5,472.5,DETECTED,628.9,472.4,0.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),236,ball,636.0,495.0,DETECTED,636.3,496.2,1.2,correct
+Match_009_Burst_001,Toronto,selection (pool V),237,ball,645.0,525.0,DETECTED,642.7,524.8,2.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),300,ball,658.5,637.5,DETECTED,656.7,634.7,3.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),301,ball,646.5,636.0,DETECTED,644.2,634.6,2.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),302,ball,636.0,639.0,DETECTED,630.7,638.5,5.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),303,ball,619.5,643.5,DETECTED,618.6,642.2,1.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),304,ball,607.5,651.0,DETECTED,606.3,648.5,2.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),305,ball,594.0,657.0,DETECTED,592.1,657.1,1.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),306,ball,580.5,670.5,DETECTED,580.3,668.1,2.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),307,ball,567.0,678.0,DETECTED,567.1,682.4,4.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),308,ball,556.5,697.5,DETECTED,552.5,698.4,4.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),309,ball,558.0,645.0,DETECTED,562.2,632.8,12.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),310,ball,582.0,531.0,DETECTED,578.5,539.3,9.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),311,ball,592.5,469.5,DETECTED,591.8,469.5,0.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),312,ball,588.0,475.5,DETECTED,583.7,476.6,4.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),313,ball,577.5,483.0,DETECTED,574.7,483.4,2.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),314,ball,570.0,493.5,DETECTED,567.1,494.0,2.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),315,ball,561.0,505.5,DETECTED,559.2,505.7,1.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),316,ball,553.5,520.5,DETECTED,550.8,520.5,2.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),317,ball,543.0,537.0,DETECTED,540.7,536.2,2.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),318,ball,537.0,553.5,DETECTED,532.4,556.4,5.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),319,ball,522.0,580.5,DETECTED,524.0,578.6,2.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),320,ball,517.5,601.5,DETECTED,514.4,603.9,3.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),321,ball,505.5,634.5,DETECTED,505.6,632.5,2.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),322,ball,495.0,667.5,DETECTED,494.1,664.0,3.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),323,ball,484.5,705.0,DETECTED,484.3,701.2,3.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),324,ball,472.5,738.0,DETECTED,473.3,739.2,1.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),325,ball,465.0,775.5,DETECTED,464.2,779.1,3.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),326,ball,451.5,826.5,DETECTED,451.1,828.4,1.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),327,ball,444.0,873.0,DETECTED,438.9,876.2,6.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),328,ball,432.0,876.0,DETECTED,432.0,878.1,2.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),329,ball,430.5,876.0,DETECTED,426.6,874.1,4.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),393,ball,456.0,727.5,DETECTED,460.5,720.5,8.3,correct
+Match_009_Burst_001,Toronto,selection (pool V),394,ball,495.0,625.5,DETECTED,496.0,622.9,2.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),395,ball,526.5,544.5,DETECTED,525.4,540.5,4.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),396,ball,558.0,474.0,DETECTED,548.0,475.9,10.2,correct
+Match_009_Burst_001,Toronto,selection (pool V),397,ball,576.0,426.0,DETECTED,573.0,425.2,3.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),398,ball,570.0,433.5,DETECTED,569.4,432.8,0.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),399,ball,565.5,445.5,DETECTED,563.8,443.0,3.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),400,ball,561.0,457.5,DETECTED,558.1,457.0,2.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),401,ball,555.0,471.0,DETECTED,552.4,471.5,2.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),402,ball,550.5,489.0,DETECTED,547.5,487.9,3.2,correct
+Match_009_Burst_001,Toronto,selection (pool V),403,ball,546.0,507.0,DETECTED,543.4,506.6,2.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),404,ball,540.0,528.0,DETECTED,536.1,530.2,4.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),405,ball,532.5,555.0,DETECTED,531.7,555.5,0.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),406,ball,529.5,580.5,DETECTED,525.0,584.4,6.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),407,ball,522.0,613.5,DETECTED,521.2,614.6,1.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),408,ball,516.0,648.0,DETECTED,514.7,647.4,1.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),409,ball,510.0,685.5,DETECTED,509.4,689.1,3.6,correct
+Match_009_Burst_001,Toronto,selection (pool V),410,ball,504.0,732.0,DETECTED,502.9,728.0,4.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),411,ball,496.5,774.0,DETECTED,494.7,773.3,1.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),412,ball,490.5,819.0,DETECTED,490.3,820.7,1.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),413,ball,487.5,832.5,DETECTED,483.8,831.9,3.7,correct
+Match_009_Burst_001,Toronto,selection (pool V),414,ball,480.0,825.0,DETECTED,479.5,826.0,1.1,correct
+Match_009_Burst_001,Toronto,selection (pool V),415,ball,478.5,822.0,DETECTED,475.6,820.7,3.2,correct
+Match_009_Burst_001,Toronto,selection (pool V),416,ball,471.0,820.5,DETECTED,469.9,820.1,1.2,correct
+Match_009_Burst_001,Toronto,selection (pool V),417,ball,471.0,820.5,DETECTED,466.1,821.4,5.0,correct
+Match_009_Burst_001,Toronto,selection (pool V),418,ball,465.0,825.0,DETECTED,462.5,825.5,2.5,correct
+Match_009_Burst_001,Toronto,selection (pool V),419,ball,429.0,744.0,DETECTED,428.5,743.2,0.9,correct
+Match_009_Burst_001,Toronto,selection (pool V),420,ball,487.5,700.5,DETECTED,484.0,702.0,3.8,correct
+Match_009_Burst_001,Toronto,selection (pool V),421,ball,540.0,664.5,DETECTED,539.8,661.1,3.4,correct
+Match_009_Burst_001,Toronto,selection (pool V),422,ball,595.5,628.5,DETECTED,592.2,630.5,3.9,correct
+Match_010_Burst_008,Paris,selection (pool V),17,ball,1258.5,408.0,DETECTED,1257.3,409.4,1.8,correct
+Match_010_Burst_008,Paris,selection (pool V),18,ball,1257.0,423.0,DETECTED,1255.7,424.4,1.9,correct
+Match_010_Burst_008,Paris,selection (pool V),19,ball,1254.0,439.5,DETECTED,1252.6,439.6,1.4,correct
+Match_010_Burst_008,Paris,selection (pool V),20,ball,1251.0,457.5,DETECTED,1249.3,458.2,1.8,correct
+Match_010_Burst_008,Paris,selection (pool V),21,ball,1248.0,477.0,DETECTED,1245.8,479.4,3.3,correct
+Match_010_Burst_008,Paris,selection (pool V),22,ball,1245.0,502.5,DETECTED,1242.7,503.2,2.4,correct
+Match_010_Burst_008,Paris,selection (pool V),23,ball,1243.5,526.5,DETECTED,1240.3,529.1,4.1,correct
+Match_010_Burst_008,Paris,selection (pool V),24,ball,1237.5,562.5,DETECTED,1233.5,559.2,5.2,correct
+Match_010_Burst_008,Paris,selection (pool V),25,ball,1234.5,586.5,NO DETECTION,,,,missed
+Match_010_Burst_008,Paris,selection (pool V),26,no ball,,,DETECTED,1328.2,684.6,,false
+Match_010_Burst_008,Paris,selection (pool V),27,no ball,,,DETECTED,1330.5,742.6,,false
+Match_010_Burst_008,Paris,selection (pool V),28,no ball,,,DETECTED,1325.1,743.7,,false
+Match_010_Burst_008,Paris,selection (pool V),29,no ball,,,DETECTED,1321.3,748.6,,false
+Match_010_Burst_008,Paris,selection (pool V),30,no ball,,,DETECTED,1313.6,752.5,,false
+Match_010_Burst_008,Paris,selection (pool V),31,no ball,,,DETECTED,1305.6,758.0,,false
+Match_010_Burst_008,Paris,selection (pool V),32,no ball,,,DETECTED,1295.2,761.7,,false
+Match_010_Burst_008,Paris,selection (pool V),33,no ball,,,DETECTED,1286.1,764.7,,false
+Match_010_Burst_008,Paris,selection (pool V),34,no ball,,,DETECTED,1275.3,766.1,,false
+Match_010_Burst_008,Paris,selection (pool V),35,no ball,,,DETECTED,1265.4,768.3,,false
+Match_010_Burst_008,Paris,selection (pool V),36,no ball,,,NO DETECTION,,,,correct
+Match_010_Burst_008,Paris,selection (pool V),37,no ball,,,NO DETECTION,,,,correct
+Match_010_Burst_008,Paris,selection (pool V),38,no ball,,,NO DETECTION,,,,correct
+Match_010_Burst_008,Paris,selection (pool V),39,no ball,,,DETECTED,1166.2,570.4,,false
+Match_010_Burst_008,Paris,selection (pool V),40,ball,1092.0,523.5,NO DETECTION,,,,missed
+Match_010_Burst_008,Paris,selection (pool V),41,ball,1045.5,477.0,DETECTED,1041.9,476.4,3.6,correct
+Match_010_Burst_008,Paris,selection (pool V),42,ball,1020.0,490.5,DETECTED,1020.1,488.7,1.8,correct
+Match_010_Burst_008,Paris,selection (pool V),43,ball,999.0,501.0,DETECTED,997.5,503.3,2.7,correct
+Match_010_Burst_008,Paris,selection (pool V),44,ball,975.0,519.0,DETECTED,974.2,520.5,1.7,correct
+Match_010_Burst_008,Paris,selection (pool V),45,ball,951.0,541.5,DETECTED,948.9,539.8,2.7,correct
+Match_010_Burst_008,Paris,selection (pool V),46,ball,927.0,562.5,DETECTED,923.6,562.4,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),88,ball,988.5,364.5,DETECTED,986.7,363.9,1.9,correct
+Match_010_Burst_008,Paris,selection (pool V),89,ball,1000.5,373.5,DETECTED,1000.9,375.6,2.1,correct
+Match_010_Burst_008,Paris,selection (pool V),90,ball,1015.5,388.5,DETECTED,1015.0,386.6,2.0,correct
+Match_010_Burst_008,Paris,selection (pool V),91,ball,1029.0,402.0,DETECTED,1027.0,402.5,2.1,correct
+Match_010_Burst_008,Paris,selection (pool V),92,ball,1039.5,417.0,DETECTED,1039.4,419.5,2.5,correct
+Match_010_Burst_008,Paris,selection (pool V),93,ball,1054.5,436.5,DETECTED,1052.4,437.5,2.3,correct
+Match_010_Burst_008,Paris,selection (pool V),94,ball,1066.5,456.0,DETECTED,1064.2,456.8,2.4,correct
+Match_010_Burst_008,Paris,selection (pool V),95,ball,1077.0,477.0,DETECTED,1075.4,477.2,1.6,correct
+Match_010_Burst_008,Paris,selection (pool V),96,ball,1089.0,499.5,DETECTED,1086.4,499.6,2.6,correct
+Match_010_Burst_008,Paris,selection (pool V),97,ball,1095.0,528.0,DETECTED,1091.7,530.1,3.9,correct
+Match_010_Burst_008,Paris,selection (pool V),98,ball,1099.5,567.0,DETECTED,1099.1,565.8,1.3,correct
+Match_010_Burst_008,Paris,selection (pool V),99,ball,1107.0,598.5,DETECTED,1105.7,600.6,2.5,correct
+Match_010_Burst_008,Paris,selection (pool V),100,ball,1110.0,627.0,DETECTED,1110.2,626.3,0.7,correct
+Match_010_Burst_008,Paris,selection (pool V),101,ball,1116.0,610.5,DETECTED,1113.7,612.5,3.0,correct
+Match_010_Burst_008,Paris,selection (pool V),102,ball,1122.0,601.5,DETECTED,1117.8,601.3,4.2,correct
+Match_010_Burst_008,Paris,selection (pool V),103,ball,1122.0,591.0,DETECTED,1121.1,589.5,1.7,correct
+Match_010_Burst_008,Paris,selection (pool V),104,ball,1126.5,579.0,DETECTED,1126.3,580.8,1.8,correct
+Match_010_Burst_008,Paris,selection (pool V),105,ball,1131.0,577.5,DETECTED,1128.8,576.3,2.5,correct
+Match_010_Burst_008,Paris,selection (pool V),106,ball,1134.0,571.5,DETECTED,1132.9,571.4,1.1,correct
+Match_010_Burst_008,Paris,selection (pool V),107,ball,1138.5,568.5,DETECTED,1135.7,568.8,2.8,correct
+Match_010_Burst_008,Paris,selection (pool V),108,ball,1141.5,568.5,DETECTED,1140.6,566.9,1.8,correct
+Match_010_Burst_008,Paris,selection (pool V),109,ball,1144.5,571.5,DETECTED,1143.2,570.5,1.6,correct
+Match_010_Burst_008,Paris,selection (pool V),110,ball,1147.5,576.0,DETECTED,1147.4,574.3,1.7,correct
+Match_010_Burst_008,Paris,selection (pool V),111,ball,1152.0,583.5,DETECTED,1151.6,581.8,1.7,correct
+Match_010_Burst_008,Paris,selection (pool V),112,ball,1156.5,591.0,DETECTED,1155.3,592.2,1.7,correct
+Match_010_Burst_008,Paris,selection (pool V),113,ball,1159.5,603.0,DETECTED,1158.4,603.8,1.4,correct
+Match_010_Burst_008,Paris,selection (pool V),114,ball,1162.5,616.5,DETECTED,1162.2,617.6,1.1,correct
+Match_010_Burst_008,Paris,selection (pool V),115,ball,1180.5,570.0,DETECTED,1179.8,569.0,1.2,correct
+Match_010_Burst_008,Paris,selection (pool V),116,ball,1203.0,499.5,DETECTED,1199.8,499.9,3.2,correct
+Match_010_Burst_008,Paris,selection (pool V),117,ball,1218.0,513.0,DETECTED,1214.6,513.4,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),159,ball,1066.5,250.5,DETECTED,1063.9,251.1,2.7,correct
+Match_010_Burst_008,Paris,selection (pool V),160,ball,1045.5,235.5,DETECTED,1042.9,236.6,2.8,correct
+Match_010_Burst_008,Paris,selection (pool V),161,ball,1027.5,226.5,DETECTED,1024.7,225.8,2.9,correct
+Match_010_Burst_008,Paris,selection (pool V),162,ball,1008.0,228.0,DETECTED,1004.9,227.9,3.1,correct
+Match_010_Burst_008,Paris,selection (pool V),163,ball,990.0,243.0,DETECTED,985.6,244.7,4.7,correct
+Match_010_Burst_008,Paris,selection (pool V),164,ball,967.5,262.5,DETECTED,964.2,263.4,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),165,ball,943.5,288.0,DETECTED,942.1,285.4,3.0,correct
+Match_010_Burst_008,Paris,selection (pool V),166,ball,924.0,309.0,DETECTED,923.3,309.9,1.1,correct
+Match_010_Burst_008,Paris,selection (pool V),167,ball,901.5,337.5,DETECTED,903.6,335.1,3.2,correct
+Match_010_Burst_008,Paris,selection (pool V),168,ball,886.5,360.0,DETECTED,882.5,362.9,4.9,correct
+Match_010_Burst_008,Paris,selection (pool V),169,ball,862.5,394.5,DETECTED,858.9,394.7,3.6,correct
+Match_010_Burst_008,Paris,selection (pool V),170,ball,843.0,427.5,DETECTED,839.8,428.7,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),171,ball,819.0,465.0,DETECTED,818.2,464.7,0.9,correct
+Match_010_Burst_008,Paris,selection (pool V),172,ball,798.0,504.0,DETECTED,796.1,502.8,2.2,correct
+Match_010_Burst_008,Paris,selection (pool V),173,ball,777.0,541.5,DETECTED,777.2,540.5,1.0,correct
+Match_010_Burst_008,Paris,selection (pool V),174,ball,750.0,595.5,NO DETECTION,,,,missed
+Match_010_Burst_008,Paris,selection (pool V),175,ball,730.5,636.0,NO DETECTION,,,,missed
+Match_010_Burst_008,Paris,selection (pool V),176,ball,709.5,688.5,DETECTED,706.0,682.2,7.2,correct
+Match_010_Burst_008,Paris,selection (pool V),177,ball,691.5,720.0,DETECTED,689.4,718.9,2.4,correct
+Match_010_Burst_008,Paris,selection (pool V),178,ball,676.5,696.0,DETECTED,674.6,697.0,2.1,correct
+Match_010_Burst_008,Paris,selection (pool V),179,ball,663.0,678.0,DETECTED,662.8,678.1,0.2,correct
+Match_010_Burst_008,Paris,selection (pool V),180,ball,652.5,661.5,DETECTED,647.9,659.7,4.9,correct
+Match_010_Burst_008,Paris,selection (pool V),181,ball,633.0,645.0,DETECTED,633.8,644.6,0.9,correct
+Match_010_Burst_008,Paris,selection (pool V),182,ball,622.5,631.5,DETECTED,618.8,632.7,3.9,correct
+Match_010_Burst_008,Paris,selection (pool V),183,ball,607.5,621.0,DETECTED,607.1,621.4,0.6,correct
+Match_010_Burst_008,Paris,selection (pool V),184,ball,595.5,612.0,DETECTED,593.2,611.9,2.3,correct
+Match_010_Burst_008,Paris,selection (pool V),185,ball,582.0,606.0,DETECTED,578.4,606.5,3.6,correct
+Match_010_Burst_008,Paris,selection (pool V),186,ball,565.5,603.0,DETECTED,565.1,603.0,0.4,correct
+Match_010_Burst_008,Paris,selection (pool V),187,ball,556.5,600.0,DETECTED,551.2,604.2,6.8,correct
+Match_010_Burst_008,Paris,selection (pool V),188,ball,670.5,525.0,NO DETECTION,,,,missed
+Match_010_Burst_008,Paris,selection (pool V),231,ball,1326.0,673.5,DETECTED,1323.0,675.0,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),232,ball,1318.5,679.5,DETECTED,1315.3,678.6,3.3,correct
+Match_010_Burst_008,Paris,selection (pool V),233,ball,1309.5,682.5,DETECTED,1305.7,683.9,4.0,correct
+Match_010_Burst_008,Paris,selection (pool V),234,ball,1299.0,693.0,DETECTED,1297.1,692.7,1.9,correct
+Match_010_Burst_008,Paris,selection (pool V),235,ball,1291.5,700.5,DETECTED,1289.0,702.4,3.1,correct
+Match_010_Burst_008,Paris,selection (pool V),236,ball,1281.0,715.5,DETECTED,1279.2,715.2,1.8,correct
+Match_010_Burst_008,Paris,selection (pool V),237,ball,1272.0,730.5,DETECTED,1270.3,730.7,1.7,correct
+Match_010_Burst_008,Paris,selection (pool V),238,ball,1263.0,750.0,DETECTED,1260.4,747.5,3.6,correct
+Match_010_Burst_008,Paris,selection (pool V),239,ball,1251.0,771.0,DETECTED,1251.5,768.5,2.5,correct
+Match_010_Burst_008,Paris,selection (pool V),240,ball,1243.5,790.5,DETECTED,1241.6,791.0,2.0,correct
+Match_010_Burst_008,Paris,selection (pool V),241,ball,1183.5,693.0,DETECTED,1185.4,700.6,7.8,correct
+Match_010_Burst_008,Paris,selection (pool V),242,ball,1126.5,594.0,DETECTED,1135.2,610.6,18.7,correct
+Match_010_Burst_008,Paris,selection (pool V),243,ball,1074.0,510.0,DETECTED,1075.0,513.7,3.8,correct
+Match_010_Burst_008,Paris,selection (pool V),244,ball,1027.5,433.5,DETECTED,1027.1,434.0,0.6,correct
+Match_010_Burst_008,Paris,selection (pool V),245,ball,993.0,384.0,DETECTED,991.2,385.2,2.2,correct
+Match_010_Burst_008,Paris,selection (pool V),246,ball,975.0,381.0,DETECTED,972.2,381.2,2.8,correct
+Match_010_Burst_008,Paris,selection (pool V),247,ball,960.0,379.5,DETECTED,953.3,378.8,6.7,correct
+Match_010_Burst_008,Paris,selection (pool V),248,ball,936.0,378.0,DETECTED,934.7,378.4,1.4,correct
+Match_010_Burst_008,Paris,selection (pool V),249,ball,916.5,378.0,DETECTED,914.9,379.1,1.9,correct
+Match_010_Burst_008,Paris,selection (pool V),250,ball,897.0,382.5,DETECTED,893.6,382.6,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),251,ball,874.5,388.5,DETECTED,873.3,386.7,2.2,correct
+Match_010_Burst_008,Paris,selection (pool V),252,ball,853.5,397.5,DETECTED,851.4,395.0,3.3,correct
+Match_010_Burst_008,Paris,selection (pool V),253,ball,832.5,405.0,DETECTED,829.2,405.7,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),254,ball,810.0,418.5,DETECTED,806.3,418.9,3.7,correct
+Match_010_Burst_008,Paris,selection (pool V),255,ball,783.0,435.0,DETECTED,782.8,434.3,0.7,correct
+Match_010_Burst_008,Paris,selection (pool V),256,ball,759.0,454.5,DETECTED,758.5,452.8,1.8,correct
+Match_010_Burst_008,Paris,selection (pool V),257,ball,732.0,477.0,DETECTED,734.7,472.5,5.2,correct
+Match_010_Burst_008,Paris,selection (pool V),258,ball,708.0,499.5,DETECTED,708.7,496.0,3.6,correct
+Match_010_Burst_008,Paris,selection (pool V),259,ball,684.0,522.0,DETECTED,682.2,524.4,3.0,correct
+Match_010_Burst_008,Paris,selection (pool V),260,ball,661.5,549.0,DETECTED,658.9,550.8,3.2,correct
+Match_010_Burst_008,Paris,selection (pool V),302,ball,960.0,501.0,DETECTED,957.4,503.6,3.7,correct
+Match_010_Burst_008,Paris,selection (pool V),303,ball,990.0,522.0,DETECTED,989.6,522.0,0.4,correct
+Match_010_Burst_008,Paris,selection (pool V),304,ball,1027.5,543.0,DETECTED,1022.8,541.5,4.9,correct
+Match_010_Burst_008,Paris,selection (pool V),305,ball,1060.5,565.5,DETECTED,1054.0,567.0,6.7,correct
+Match_010_Burst_008,Paris,selection (pool V),306,ball,1096.5,595.5,DETECTED,1094.3,592.9,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),307,ball,1126.5,621.0,DETECTED,1125.7,619.9,1.4,correct
+Match_010_Burst_008,Paris,selection (pool V),308,ball,1161.0,649.5,DETECTED,1162.1,651.9,2.6,correct
+Match_010_Burst_008,Paris,selection (pool V),309,ball,1203.0,687.0,DETECTED,1199.6,686.9,3.4,correct
+Match_010_Burst_008,Paris,selection (pool V),310,ball,1239.0,724.5,DETECTED,1236.8,724.7,2.2,correct
+Match_010_Burst_008,Paris,selection (pool V),311,ball,1278.0,768.0,DETECTED,1276.0,765.4,3.3,correct
+Match_010_Burst_008,Paris,selection (pool V),312,ball,1320.0,813.0,DETECTED,1316.2,811.1,4.2,correct
+Match_010_Burst_008,Paris,selection (pool V),313,ball,1362.0,859.5,DETECTED,1356.4,856.0,6.6,correct
+Match_010_Burst_008,Paris,selection (pool V),314,ball,1402.5,910.5,DETECTED,1399.2,910.9,3.3,correct
+Match_010_Burst_008,Paris,selection (pool V),315,ball,1426.5,903.0,DETECTED,1421.9,902.9,4.6,correct
+Match_010_Burst_008,Paris,selection (pool V),316,ball,1444.5,894.0,DETECTED,1443.9,891.5,2.6,correct
+Match_010_Burst_008,Paris,selection (pool V),317,ball,1473.0,882.0,DETECTED,1466.3,884.1,7.0,correct
+Match_010_Burst_008,Paris,selection (pool V),318,ball,1488.0,879.0,DETECTED,1488.9,878.6,1.0,correct
+Match_010_Burst_008,Paris,selection (pool V),319,ball,1512.0,876.0,DETECTED,1510.5,874.5,2.1,correct
+Match_010_Burst_008,Paris,selection (pool V),320,ball,1531.5,876.0,DETECTED,1530.9,874.7,1.4,correct
+Match_010_Burst_008,Paris,selection (pool V),321,ball,1518.0,868.5,DETECTED,1518.2,867.0,1.5,correct
+Match_010_Burst_008,Paris,selection (pool V),322,ball,1507.5,862.5,DETECTED,1506.6,861.9,1.1,correct
+Match_010_Burst_008,Paris,selection (pool V),323,ball,1497.0,859.5,DETECTED,1493.1,859.9,3.9,correct
+Match_010_Burst_008,Paris,selection (pool V),324,ball,1482.0,861.0,DETECTED,1481.3,861.1,0.7,correct
+Match_010_Burst_008,Paris,selection (pool V),325,ball,1470.0,864.0,DETECTED,1468.8,865.3,1.8,correct
+Match_010_Burst_008,Paris,selection (pool V),326,ball,1459.5,870.0,DETECTED,1455.7,870.4,3.8,correct
+Match_010_Burst_008,Paris,selection (pool V),327,ball,1444.5,880.5,DETECTED,1443.3,880.0,1.3,correct
+Match_010_Burst_008,Paris,selection (pool V),328,ball,1431.0,891.0,DETECTED,1429.4,890.0,1.9,correct
+Match_010_Burst_008,Paris,selection (pool V),329,ball,1417.5,906.0,DETECTED,1416.5,904.6,1.7,correct
+Match_010_Burst_008,Paris,selection (pool V),330,ball,1405.5,922.5,DETECTED,1402.3,922.5,3.2,correct
+Match_010_Burst_008,Paris,selection (pool V),331,ball,1389.0,946.5,DETECTED,1388.4,944.9,1.7,correct

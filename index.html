@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Squash Ball Tracking</title>
-<meta name="description" content="Documentation of a computer-vision system that finds and follows the ball in squash match video. Prepared for Incedo by Sanjay Kumar, with 3D work by Amudhan Manimaran.">
+<meta name="description" content="Documentation of a computer-vision system that finds and follows the ball in squash match video. Prepared for Incedo by Sanjay Kumar S and Amudhan Manimaran, 4th year CSE (AIML), SRM University, Kattankulathur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/motion.css">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/explain.css">
 <link rel="stylesheet" href="assets/about.css">
+<link rel="stylesheet" href="assets/pipeline.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130b'/%3E%3Cpath d='M4 22h24M16 22v8' stroke='%23f59e0b' stroke-width='2'/%3E%3Ccircle cx='20' cy='11' r='4' fill='%23facc15'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -42,10 +43,13 @@
   <nav class="tabs wrap" aria-label="Sections">
     <div class="tabs-track" role="tablist">
       <a role="tab" href="#/overview" data-tab="overview">Overview</a>
+      <a role="tab" href="#/pipeline" data-tab="pipeline">Pipeline</a>
+      <a role="tab" href="#/models" data-tab="models">Models</a>
+      <a role="tab" href="#/evidence" data-tab="evidence">Evidence</a>
       <a role="tab" href="#/explained" data-tab="explained">Explained</a>
       <a role="tab" href="#/problem" data-tab="problem">The problem</a>
       <a role="tab" href="#/how" data-tab="how">How it works</a>
-      <a role="tab" href="#/results" data-tab="results">Results</a>
+      <a role="tab" href="#/results" data-tab="results">Ball history</a>
       <a role="tab" href="#/videos" data-tab="videos">Videos</a>
       <a role="tab" href="#/3d" data-tab="3d">3D view</a>
       <a role="tab" href="#/technical" data-tab="technical">Technical</a>
@@ -77,6 +81,20 @@
 
   <div class="wrap">
     <div class="stats" id="heroStats"></div>
+    <div class="dec-banner">
+      <div>
+        <p class="kicker">New · December 2026 evaluation</p>
+        <h2>The full pipeline: ball, court, players, pose, racket, 3D, hits and striker</h2>
+        <p>Every model tested on its own and all of them together on <span data-e="in_videos"></span> unseen videos (<span data-e="in_frames"></span> frames), scored frame by frame, with the reports and files as proof.</p>
+        <div class="hero-cta"><a class="btn primary" href="#/pipeline">See the integrated pipeline</a><a class="btn" href="#/models">Each model</a><a class="btn" href="#/evidence">Evidence</a></div>
+      </div>
+      <div class="ev-stats" style="margin:0;grid-template-columns:1fr 1fr">
+        <div class="ev-stat"><div class="v" data-e="in_ball"></div><div class="l">ball frames correct</div></div>
+        <div class="ev-stat"><div class="v" data-e="in_st"></div><div class="l">striker right (live play)</div></div>
+        <div class="ev-stat"><div class="v" data-e="in_pl"></div><div class="l">player frames OK</div></div>
+        <div class="ev-stat"><div class="v" data-e="cu_test_u"></div><div class="l">court frames OK, unseen courts</div></div>
+      </div>
+    </div>
   </div>
 
   <div class="wrap two-col sep">
@@ -102,8 +120,240 @@
       <div><dt>Data</dt><dd>Match video frames and photos where people marked the ball, plus court-line photos</dd></div>
       <div><dt>Main score</dt><dd>F1: how often it finds the ball in the right place without false alarms</dd></div>
       <div><dt>Speed</dt><dd>About 16 ms per frame on a laptop graphics card</dd></div>
-      <div><dt>Built by</dt><dd>Sanjay Kumar (ball detection, 3D port to v5) · Amudhan Manimaran (original 3D pipeline)</dd></div>
+      <div><dt>Built by</dt><dd>Sanjay Kumar S (ball detection, integrated pipeline, hits and striker, evaluation) · Amudhan Manimaran (original 3D pipeline, court keypoint models)</dd></div>
+      <div><dt>Guides</dt><dd>A. Maheshwari and Prince Chelladurai (SRM) · Harshvardhan Matta (Incedo)</dd></div>
     </dl>
+  </div>
+</section>
+
+<!-- ================================================================ PIPELINE (integrated, Dec 2026) -->
+<section class="page" data-page="pipeline">
+  <div class="wrap page-head">
+    <p class="kicker">December 2026 · integrated pipeline · evaluated 9 Dec 2026</p>
+    <h1>One pass over the video, every model connected</h1>
+    <p class="lede">The full system: the ball, court, players, pose, racket, 3D, hit and striker models all running together on one video, and scored frame by frame on footage none of them trained on.</p>
+  </div>
+  <div class="wrap">
+    <div class="ev-stats">
+      <div class="ev-stat"><div class="v" data-e="in_videos"></div><div class="l">unseen videos run end to end</div><div class="s"><span data-e="in_frames"></span> frames</div></div>
+      <div class="ev-stat"><div class="v" data-e="in_ball"></div><div class="l">ball frames correct (within 20 px, or empty when no ball)</div><div class="s"><span data-e="ball_frames"></span> labelled frames</div></div>
+      <div class="ev-stat"><div class="v" data-e="in_pl"></div><div class="l">frames with both players boxed and nothing extra</div><div class="s"><span data-e="pl_frames"></span> labelled frames</div></div>
+      <div class="ev-stat"><div class="v" data-e="in_po"></div><div class="l">pose agreement with a larger teacher model (PCK)</div><div class="s">no human keypoint labels exist</div></div>
+      <div class="ev-stat"><div class="v" data-e="in_found"></div><div class="l">labelled hits found (<span data-e="in_false"></span> extra hits)</div><div class="s">±10 / +4 frame window</div></div>
+      <div class="ev-stat"><div class="v" data-e="in_st"></div><div class="l">live-play frames with the right striker</div><div class="s"><span data-e="in_play"></span> play frames</div></div>
+    </div>
+    <div class="proof" data-proof="integrated"></div>
+
+    <h2 class="h-sec sep">Blueprint: how the models are connected</h2>
+    <p>The system reads the video twice. The <b>analysis pass</b> runs every per-frame model on each frame, in order. Some decisions need the future (a ball flight is only known once it lands; a hit is only clear a few frames later), so the second group of steps runs <b>after the whole video is read</b>. Hits and the striker come last, because they use everything before them. A <b>render pass</b> then draws every layer on the video.</p>
+    <figure class="diagram"><svg class="bp" viewBox="0 0 1320 700" role="img" aria-labelledby="bpT bpD"><title id="bpT">Blueprint of the integrated pipeline</title><desc id="bpD">One analysis pass over the video runs the ball, court, player and racket models on every frame. After the whole video is read, the ball path is refined, the 3D engine rebuilds flights, players are tracked and posed, HitNet scores hits, hit recovery fills gaps and the squash rule engine decides the striker. A second pass renders the video.</desc><defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="lane" x="200" y="14" width="330" height="672" rx="14"/><text class="t3" x="214" y="36">1 · Analysis pass: every frame, in order</text><rect class="lane" x="560" y="14" width="300" height="672" rx="14"/><text class="t3" x="574" y="36">2 · After the whole video (uses future frames)</text><rect class="lane" x="890" y="14" width="220" height="672" rx="14"/><text class="t3" x="904" y="36">3 · Hits and turns</text><rect class="lane" x="1140" y="14" width="170" height="672" rx="14"/><text class="t3" x="1154" y="36">4 · Outputs</text><rect class="box o" x="14" y="300" width="168" height="76" rx="10"/><text class="t1" x="26" y="322">Match video</text><text class="t2" x="26" y="340">broadcast, any court</text><text class="t2" x="26" y="356">1080p, 25–60 fps</text><rect class="box m" x="214" y="56" width="300" height="62" rx="10"/><text class="t1" x="226" y="78">Ball · TrackNetV1 v6h</text><text class="t2" x="226" y="96">3 frames in → ball heat map 512×288</text><rect class="box m" x="214" y="132" width="300" height="62" rx="10"/><text class="t1" x="226" y="154">Ball post-filter</text><text class="t2" x="226" y="172">interpolation ≤ 2 frames · GateNet P(ball) ≥ 0.7</text><rect class="box m" x="214" y="226" width="300" height="62" rx="10"/><text class="t1" x="226" y="248">Court · U-Net courtkp_v2</text><text class="t2" x="226" y="266">22 heat maps, sampled every fps/2 frames</text><rect class="box m" x="214" y="302" width="300" height="62" rx="10"/><text class="t1" x="226" y="324">22-point camera fit</text><text class="t2" x="226" y="342">per camera shot → 3D court ↔ image</text><rect class="box m" x="214" y="396" width="300" height="62" rx="10"/><text class="t1" x="226" y="418">Players · YOLO26-s v2</text><text class="t2" x="226" y="436">person boxes, conf 0.25 · torso colour · cuts</text><rect class="box m" x="214" y="490" width="300" height="62" rx="10"/><text class="t1" x="226" y="512">Racket · YOLO26-s v2</text><text class="t2" x="226" y="530">racket heads at 1280 px</text><rect class="box" x="214" y="584" width="300" height="62" rx="10"/><text class="t1" x="226" y="606">Frame-change detector</text><text class="t2" x="226" y="624">finds repeated frames (true frame rate)</text><rect class="box m" x="574" y="56" width="272" height="62" rx="10"/><text class="t1" x="586" y="78">Ball path refinement</text><text class="t2" x="586" y="96">fixed-lag look-ahead: drop / refill points</text><rect class="box m" x="574" y="190" width="272" height="78" rx="10"/><text class="t1" x="586" y="212">3D engine v3</text><text class="t2" x="586" y="230">flights fitted with RK4: gravity + drag</text><text class="t2" x="586" y="246">wall / floor contacts · speed km/h</text><rect class="box m" x="574" y="396" width="272" height="62" rx="10"/><text class="t1" x="586" y="418">P1 / P2 tracking</text><text class="t2" x="586" y="436">choose the two players, keep their IDs</text><rect class="box m" x="574" y="490" width="272" height="62" rx="10"/><text class="t1" x="586" y="512">Pose · yolo26m-pose</text><text class="t2" x="586" y="530">17 keypoints per player</text><rect class="box m" x="904" y="226" width="192" height="78" rx="10"/><text class="t1" x="916" y="248">HitNet v3</text><text class="t2" x="916" y="266">84 features per player</text><text class="t2" x="916" y="282">per frame → P(hit)</text><rect class="box m" x="904" y="340" width="192" height="62" rx="10"/><text class="t1" x="916" y="362">Hit recovery</text><text class="t2" x="916" y="380">fills gaps: opponent, ≥ 0.3×</text><rect class="box m" x="904" y="440" width="192" height="78" rx="10"/><text class="t1" x="916" y="462">Striker rule engine</text><text class="t2" x="916" y="480">squash rules, state</text><text class="t2" x="916" y="496">striker = whose turn</text><rect class="box" x="1152" y="190" width="146" height="62" rx="10"/><text class="t1" x="1164" y="212">Render pass</text><text class="t2" x="1164" y="230">second decode</text><rect class="box o" x="1152" y="290" width="146" height="62" rx="10"/><text class="t1" x="1164" y="312">Integrated video</text><text class="t2" x="1164" y="330">every layer drawn</text><rect class="box o" x="1152" y="370" width="146" height="62" rx="10"/><text class="t1" x="1164" y="392">Per-frame CSVs</text><text class="t2" x="1164" y="410">ball · 3D · players</text><rect class="box o" x="1152" y="450" width="146" height="62" rx="10"/><text class="t1" x="1164" y="472">Events + striker</text><text class="t2" x="1164" y="490">hits, turns, rallies</text><rect class="box o" x="1152" y="530" width="146" height="62" rx="10"/><text class="t1" x="1164" y="552">3D court view</text><text class="t2" x="1164" y="570">ball flights in metres</text><path class="ar" d="M182,338 L198,338 L198,87 L212,87"/><path class="ar" d="M182,338 L198,338 L198,257 L212,257"/><path class="ar" d="M182,338 L198,338 L198,427 L212,427"/><path class="ar" d="M182,338 L198,338 L198,521 L212,521"/><path class="ar" d="M182,338 L198,338 L198,615 L212,615"/><path class="ar" d="M364,118 L364,130"/><path class="ar" d="M364,288 L364,300"/><path class="ar k" d="M514,163 L540,163 L540,87 L572,87"/><path class="ar" d="M546,87 L546,87"/><path class="ar k" d="M710,118 L710,188"/><path class="ar k" d="M514,333 L548,333 L548,229 L572,229"/><path class="ar d" d="M514,615 L556,615 L556,250 L572,250"/><path class="ar k" d="M514,427 L572,427"/><path class="ar k" d="M710,458 L710,488"/><path class="ar k" d="M846,87 L870,87 L870,250 L902,250"/><path class="ar k" d="M846,427 L870,427 L870,272 L902,272"/><path class="ar k" d="M846,521 L878,521 L878,290 L902,290"/><path class="ar d" d="M514,521 L532,521 L532,668 L884,668 L884,298 L902,298"/><path class="ar k" d="M1000,304 L1000,338"/><path class="ar k" d="M1000,402 L1000,438"/><path class="ar k" d="M846,229 L862,229 L862,480 L902,480"/><path class="ar" d="M1096,479 L1120,479 L1120,221 L1150,221"/><path class="ar" d="M1225,252 L1225,288"/><path class="ar" d="M1120,401 L1150,401"/><path class="ar" d="M1120,481 L1150,481"/><path class="ar" d="M1120,561 L1150,561"/><g transform="translate(574,620)"><path class="ar k" d="M0,8 L34,8"/><text class="t2" x="42" y="12">main data flow</text><path class="ar d" d="M150,8 L184,8"/><text class="t2" x="192" y="12">supporting input</text></g></svg>
+      <figcaption>Every box is a model or a step that runs in the default pipeline. Gold borders are trained models; dashed boxes are outputs.</figcaption></figure>
+
+    <h2 class="h-sec sep">What each step hands to the next</h2>
+    <ol class="steps-v">
+      <li><b>Ball → 3D.</b> TrackNetV1 v6h gives a ball point per frame. The post-filter removes long guessed (interpolated) runs and any point GateNet scores below 0.7. The refined 2D path goes to the 3D engine.</li>
+      <li><b>Court → camera → 3D.</b> The U-Net finds 22 court points every half second. A camera fit per shot maps the real court (metres) to the image. That is what lets the 3D engine turn 2D ball points into flights, contacts and speed.</li>
+      <li><b>Players → tracks → pose.</b> YOLO26-s boxes people; the tracker keeps the two players as P1 / P2 using position and torso colour, and resets on camera cuts. Pose adds 17 keypoints per player.</li>
+      <li><b>Players, pose, ball, racket → HitNet.</b> For each player and frame, HitNet reads 84 features: the player's box, 17 keypoints and their confidences, the ball's position, motion and distance to each wrist, the strongest raw ball candidate, the nearest racket, the other player's position, and the older rule-based hit detector's own evidence. All lengths are in player heights, so the court's zoom does not matter. It outputs the chance that this player hit the ball in this frame.</li>
+      <li><b>3D → rules.</b> The 3D engine's front-wall and floor contacts tell the rule engine when a shot became legal (front wall reached) and when a rally may have ended.</li>
+      <li><b>Hits → recovery → rules.</b> Peaks above the threshold become hits. Hit recovery adds a missed hit when two hits are far apart and the opponent has a peak of at least 0.3 × the threshold. The squash rule engine keeps the striker state: after a hit by X it is X's opponent, pending until the ball reaches the front wall.</li>
+    </ol>
+
+    <h2 class="h-sec sep">Scenario: one rally, frame by frame</h2>
+    <figure class="diagram"><svg class="bp" viewBox="0 0 1200 360" role="img" aria-labelledby="scT scD"><title id="scT">How a rally becomes a striker decision</title><desc id="scD">Top: HitNet hit probability for P1 and P2 over 200 frames with the decision threshold. P1 hits at frame 30, the ball reaches the front wall at frame 55, P2 hits at frame 95, and a weak P1 peak at frame 150 is below the threshold but recovered because it is the opponent and above 0.3 times the threshold. Bottom: the striker state that results.</desc><defs><marker id="arw2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="t2" x="14" y="69.0">P1 · P(hit)</text><line class="axis" x1="120" y1="100" x2="1170" y2="100"/><line x1="120" y1="61.5" x2="1170" y2="61.5" stroke="var(--ink-3)" stroke-dasharray="3 4" stroke-width="1"/><line x1="120" y1="88.45" x2="1170" y2="88.45" stroke="var(--ink-3)" stroke-dasharray="1 4" stroke-width="1"/><path d="M120.0,97.2 L130.5,97.2 L141.0,97.2 L151.5,97.2 L162.0,97.2 L172.5,97.2 L183.0,97.2 L193.5,97.2 L204.0,97.2 L214.5,97.2 L225.0,97.1 L235.5,96.0 L246.0,90.4 L256.5,73.5 L267.0,47.0 L277.5,32.8 L288.0,47.0 L298.5,73.5 L309.0,90.4 L319.5,96.0 L330.0,97.1 L340.5,97.2 L351.0,97.2 L361.5,97.2 L372.0,97.2 L382.5,97.2 L393.0,97.2 L403.5,97.2 L414.0,97.2 L424.5,97.2 L435.0,97.2 L445.5,97.2 L456.0,97.2 L466.5,97.2 L477.0,97.2 L487.5,97.2 L498.0,97.2 L508.5,97.2 L519.0,97.2 L529.5,97.2 L540.0,97.2 L550.5,97.2 L561.0,97.2 L571.5,97.2 L582.0,97.2 L592.5,97.2 L603.0,97.2 L613.5,97.2 L624.0,97.2 L634.5,97.2 L645.0,97.2 L655.5,97.2 L666.0,97.2 L676.5,97.2 L687.0,97.2 L697.5,97.2 L708.0,97.2 L718.5,97.2 L729.0,97.2 L739.5,97.2 L750.0,97.2 L760.5,97.2 L771.0,97.2 L781.5,97.2 L792.0,97.2 L802.5,97.2 L813.0,97.2 L823.5,97.2 L834.0,97.2 L844.5,97.2 L855.0,97.2 L865.5,96.9 L876.0,95.2 L886.5,90.2 L897.0,82.5 L907.5,78.3 L918.0,82.5 L928.5,90.2 L939.0,95.2 L949.5,96.9 L960.0,97.2 L970.5,97.2 L981.0,97.1 L991.5,96.8 L1002.0,96.3 L1012.5,95.5 L1023.0,94.5 L1033.5,93.8 L1044.0,93.8 L1054.5,94.5 L1065.0,95.5 L1075.5,96.3 L1086.0,96.8 L1096.5,97.1 L1107.0,97.2 L1117.5,97.2 L1128.0,97.2 L1138.5,97.2 L1149.0,97.2 L1159.5,97.2 L1170.0,97.2" fill="none" stroke="var(--accent)" stroke-width="2"/><text class="t2" x="14" y="159.0">P2 · P(hit)</text><line class="axis" x1="120" y1="190" x2="1170" y2="190"/><line x1="120" y1="151.5" x2="1170" y2="151.5" stroke="var(--ink-3)" stroke-dasharray="3 4" stroke-width="1"/><line x1="120" y1="178.45" x2="1170" y2="178.45" stroke="var(--ink-3)" stroke-dasharray="1 4" stroke-width="1"/><path d="M120.0,187.2 L130.5,187.2 L141.0,187.2 L151.5,187.2 L162.0,187.2 L172.5,187.2 L183.0,187.2 L193.5,187.2 L204.0,187.2 L214.5,187.2 L225.0,187.2 L235.5,187.2 L246.0,187.2 L256.5,187.2 L267.0,187.2 L277.5,187.2 L288.0,187.2 L298.5,187.2 L309.0,187.2 L319.5,187.2 L330.0,187.2 L340.5,187.2 L351.0,187.2 L361.5,187.2 L372.0,187.2 L382.5,187.0 L393.0,186.6 L403.5,185.2 L414.0,182.8 L424.5,180.0 L435.0,178.8 L445.5,180.0 L456.0,182.8 L466.5,185.2 L477.0,186.6 L487.5,187.0 L498.0,187.2 L508.5,187.2 L519.0,187.2 L529.5,187.2 L540.0,187.2 L550.5,187.2 L561.0,187.2 L571.5,186.8 L582.0,184.3 L592.5,174.3 L603.0,152.1 L613.5,129.3 L624.0,129.3 L634.5,152.1 L645.0,174.3 L655.5,184.3 L666.0,186.8 L676.5,187.2 L687.0,187.2 L697.5,187.2 L708.0,187.2 L718.5,187.2 L729.0,187.2 L739.5,187.1 L750.0,186.9 L760.5,186.3 L771.0,185.1 L781.5,183.6 L792.0,182.2 L802.5,181.6 L813.0,182.2 L823.5,183.6 L834.0,185.1 L844.5,186.3 L855.0,186.9 L865.5,187.1 L876.0,187.2 L886.5,187.2 L897.0,187.2 L907.5,187.2 L918.0,187.2 L928.5,187.2 L939.0,187.2 L949.5,187.2 L960.0,187.2 L970.5,187.2 L981.0,187.2 L991.5,187.2 L1002.0,187.2 L1012.5,187.2 L1023.0,187.2 L1033.5,187.2 L1044.0,187.2 L1054.5,187.2 L1065.0,187.2 L1075.5,187.2 L1086.0,187.2 L1096.5,187.2 L1107.0,187.2 L1117.5,187.2 L1128.0,187.2 L1138.5,187.2 L1149.0,187.2 L1159.5,187.2 L1170.0,187.2" fill="none" stroke="var(--accent)" stroke-width="2"/><text class="t3" x="1000" y="57.5">threshold</text><text class="t3" x="1000" y="84.45">0.3 × threshold</text><line x1="277.5" y1="24" x2="277.5" y2="262" stroke="var(--ink-3)" stroke-width="1" opacity=".5"/><circle class="mk" cx="277.5" cy="24" r="4"/><text class="t1" style="font-size:12.5px" x="284.5" y="28">P1 hit</text><text class="t2" style="font-size:10.5px" x="284.5" y="42">HitNet peak above threshold</text><line x1="408.75" y1="24" x2="408.75" y2="262" stroke="var(--ink-3)" stroke-width="1" opacity=".5"/><circle class="mk" cx="408.75" cy="24" r="4"/><text class="t1" style="font-size:12.5px" x="415.75" y="28">front wall</text><text class="t2" style="font-size:10.5px" x="415.75" y="42">3D engine contact</text><line x1="618.75" y1="116" x2="618.75" y2="262" stroke="var(--ink-3)" stroke-width="1" opacity=".5"/><circle class="mk" cx="618.75" cy="116" r="4"/><text class="t1" style="font-size:12.5px" x="625.75" y="120">P2 hit</text><line x1="750.0" y1="116" x2="750.0" y2="262" stroke="var(--ink-3)" stroke-width="1" opacity=".5"/><circle class="mk" cx="750.0" cy="116" r="4"/><text class="t1" style="font-size:12.5px" x="757.0" y="120">front wall</text><line x1="907.5" y1="24" x2="907.5" y2="262" stroke="var(--ink-3)" stroke-width="1" opacity=".5"/><circle class="mk" cx="907.5" cy="24" r="4"/><text class="t1" style="font-size:12.5px" x="914.5" y="28">P1 hit · recovered</text><text class="t2" style="font-size:10.5px" x="914.5" y="42">below threshold, but opponent and ≥ 0.3×</text><text class="t2" x="14" y="250">Striker</text><text class="t2" x="14" y="264">(rule engine)</text><rect x="121.0" y="236" width="155.5" height="34" rx="5" fill="var(--paper-2)" stroke="var(--rule)"/><text class="t2" x="128.0" y="257" style="fill:var(--ink)">P1 to play</text><rect x="278.5" y="236" width="129.25" height="34" rx="5" fill="color-mix(in srgb,var(--accent) 30%,var(--paper))" stroke="var(--rule)"/><text class="t2" x="285.5" y="257" style="fill:var(--ink)">P2 · pending front wall</text><rect x="409.75" y="236" width="208.0" height="34" rx="5" fill="color-mix(in srgb,var(--accent) 55%,var(--paper))" stroke="var(--rule)"/><text class="t2" x="416.75" y="257" style="fill:var(--ink)">P2 · confirmed</text><rect x="619.75" y="236" width="129.25" height="34" rx="5" fill="color-mix(in srgb,var(--ink-3) 25%,var(--paper))" stroke="var(--rule)"/><text class="t2" x="626.75" y="257" style="fill:var(--ink)">P1 · pending</text><rect x="751.0" y="236" width="155.5" height="34" rx="5" fill="color-mix(in srgb,var(--ink-3) 45%,var(--paper))" stroke="var(--rule)"/><text class="t2" x="758.0" y="257" style="fill:var(--ink)">P1 · confirmed</text><rect x="908.5" y="236" width="260.5" height="34" rx="5" fill="color-mix(in srgb,var(--accent) 55%,var(--paper))" stroke="var(--rule)"/><text class="t2" x="915.5" y="257" style="fill:var(--ink)">P2 to play</text><text class="t3" x="114.0" y="294">0</text><text class="t3" x="245.25" y="294">25</text><text class="t3" x="376.5" y="294">50</text><text class="t3" x="507.75" y="294">75</text><text class="t3" x="639.0" y="294">100</text><text class="t3" x="770.25" y="294">125</text><text class="t3" x="901.5" y="294">150</text><text class="t3" x="1032.75" y="294">175</text><text class="t3" x="1164.0" y="294">200</text><text class="t3" x="120" y="314">frame →</text><text class="t2" x="120" y="344">Striker = the player whose turn it is: after a hit by X it becomes X's opponent. A false peak would flip it wrongly. That is the main error source (“false hit” in the tables).</text></svg>
+      <figcaption>An illustration of the logic, not measured data: two HitNet curves, the threshold, the 3D front-wall contacts and the striker state that results. A missed hit leaves the turn unchanged; a false hit flips it. Both show up as wrong striker frames in the tables below.</figcaption></figure>
+
+    <h2 class="h-sec sep">Results: U-Net court run vs YOLO-NAS court run</h2>
+    <p>We built the integrated pipeline twice, once with each 3D court-keypoint model (both shared by Amudhan Manimaran). <b>Run 1</b> uses the U-Net court model for everything. <b>Run 2</b> uses the YOLO-NAS court model for the camera fit and the ball court filter. All other models are the same.</p>
+    <div class="table-wrap"><table id="evInCmp"></table></div>
+    <p class="note-mini">The ball, players and pose do not use the court model, so they are identical. The court changes the 3D flights, and those feed HitNet. U-Net stays the default.</p>
+
+    <h2 class="h-sec sep">Proof, frame by frame: all <span data-e="in_videos"></span> videos</h2>
+    <p>Each video has three rows: <b>ball</b>, <b>players</b> and <b>striker</b>. Each thin column is one frame. A frame is coloured only where a person's label exists for that stage; grey means not labelled, so not scored. The CSV link above lists every one of these frames with its verdict.</p>
+    <div class="strip-tools"><div data-legend="ball"></div><div data-legend="playersI"></div><div data-legend="striker" data-only="ohmwdgr"></div></div>
+    <div class="strips" data-strips="integrated"></div>
+
+    <h2 class="h-sec sep">Per video</h2>
+    <div class="table-wrap"><table id="evInVid"></table></div>
+
+    <h2 class="h-sec sep">Evidence frames</h2>
+    <p>Real frames from the integrated output, with every layer drawn by the system. Click to enlarge.</p>
+    <div class="ev-gallery" data-stills="integrated"></div>
+    <h2 class="h-sec sep">Rendered clips</h2>
+    <div class="clips" data-clips="integrated_8,integrated_20"></div>
+  </div>
+</section>
+
+<!-- ================================================================ MODELS (each model, Dec 2026) -->
+<section class="page" data-page="models">
+  <div class="wrap page-head">
+    <p class="kicker">December 2026 · model by model</p>
+    <h1>Each model on its own, and how we know</h1>
+    <p class="lede">Every model in the pipeline, tested separately on unseen footage before it was tested as part of the whole. Each page shows how the model was built, the rule it was scored by, the result, and the frame-by-frame proof.</p>
+  </div>
+  <div class="wrap">
+    <div class="seg" role="tablist" data-seg="models">
+      <button role="tab" data-sub="ball">Ball</button>
+      <button role="tab" data-sub="court">Court keypoints</button>
+      <button role="tab" data-sub="players">Players, pose, racket</button>
+      <button role="tab" data-sub="striker">Hits + striker</button>
+    </div>
+
+    <!-- ------------------------------------------------ BALL -->
+    <div class="sub" data-subpage="ball">
+      <p class="kicker">Model 1 · ball detection</p><h2 class="h-sec">TrackNetV1 v6h + ball post-filter</h2><p class="lede" style="font-size:18px">Finds the ball in every frame. The network looks at three frames at once, so a blurred ball still shows up as motion.</p>
+      <dl class="spec">
+        <div><dt>Network</dt><dd>TrackNetV1 encoder–decoder, 9.9 M parameters; 3 stacked frames (9 channels) at 512×288 in, one ball heat map out</dd></div>
+        <div><dt>Training (v6h)</dt><dd>Multi-venue frames we rebuilt and labelled, plus extra "false ball" labels (logos, lights, shoes) so it learns what is not the ball</dd></div>
+        <div><dt>After the network</dt><dd>Top-5 peaks → static-spot suppressor → α-β tracker → fixed-lag refinement</dd></div>
+        <div><dt>Post-filter (adopted 7 Dec)</dt><dd>Interpolated runs longer than 2 frames removed; GateNet, a small crop classifier, removes points with P(ball) &lt; 0.7</dd></div>
+      </dl>
+      <h3>How we tested it</h3>
+      <p>The test set was fixed before any score was seen: <span data-e="ball_videos"></span> unseen videos (two Singapore bursts and Egypt Open / Australian Open clips 8 and 20), <span data-e="ball_frames"></span> frames with a person's click: <span data-e="ball_bf"></span> with the ball and <span data-e="ball_nb"></span> with no ball. <b>Correct</b> means a point within 20 px of the click, or no point when there is no ball. A point more than 20 px away is <b>wrong</b>, no point on a ball frame is <b>missed</b>, and a point on a no-ball frame is <b>false</b>.</p>
+      <div class="ev-stats">
+        <div class="ev-stat"><div class="v" data-e="ball_acc"></div><div class="l">frames correct</div><div class="s"><span data-e="ball_correct"></span> of <span data-e="ball_frames"></span></div></div>
+        <div class="ev-stat"><div class="v" data-e="ball_prec"></div><div class="l">of the points it shows are on the ball</div><div class="s">wrong <span data-e="ball_wrong"></span> · false <span data-e="ball_false"></span></div></div>
+        <div class="ev-stat"><div class="v" data-e="ball_found"></div><div class="l">of ball frames found within 20 px</div><div class="s">missed <span data-e="ball_missed"></span></div></div>
+        <div class="ev-stat"><div class="v" data-e="ball_med"></div><div class="l">median distance to the click on correct frames</div><div class="s">no-ball kept empty: <span data-e="ball_empty"></span></div></div>
+      </div>
+      <div class="proof" data-proof="ball"></div>
+      <h3 class="sep">Frame by frame</h3>
+      <div class="strip-tools"><div data-legend="ball"></div></div>
+      <p class="note-mini">One row per test video; one column per labelled frame. Hover any frame for its number and verdict.</p>
+      <div class="strips" data-strips="ball"></div>
+      <div class="table-wrap"><table id="evBallVid"></table></div>
+      <h3 class="sep">Evidence frames</h3>
+      <div class="ev-gallery" data-stills="ball"></div>
+      <div class="clips" data-clips="ball_8,ball_singapore"></div>
+    </div>
+
+    <!-- ------------------------------------------------ COURT -->
+    <div class="sub" data-subpage="court">
+      <p class="kicker">Model 2 · 3D court keypoints</p><h2 class="h-sec">U-Net court keypoints (default) and YOLO-NAS-Pose M</h2><p class="lede" style="font-size:18px">Finds known points on the court so a camera can be fitted, which is what makes 3D possible. Both court models were shared by Amudhan Manimaran; we tested each one on its own and inside the whole pipeline.</p>
+      <dl class="spec">
+        <div><dt>U-Net · courtkp_v2</dt><dd>22 heat maps (one per court point) at 512×288, ≈1.1 M parameters, trained on 1,318 images from 10 sources</dd></div>
+        <div><dt>Camera fit</dt><dd>The 22 points are fitted with the real court size (metres) to a camera per shot; every line is then drawn by that camera</dd></div>
+        <div><dt>YOLO-NAS-Pose M</dt><dd>8 court corners as pose keypoints (confidence 0.5); its own train / valid / test split of Roboflow court photos</dd></div>
+        <div><dt>Scoring rule</dt><dd>Frame OK = every labelled visible corner within 20 px (640×640 test images). Images from courts a model trained on are left out of that model's score</dd></div>
+      </dl>
+      <div class="ev-stats">
+        <div class="ev-stat"><div class="v" data-e="cu_test_u"></div><div class="l">U-Net frames OK on courts neither model saw</div><div class="s"><span data-e="cu_test_n"></span> images, <span data-e="cu_test_v"></span> courts · median <span data-e="cu_test_um"></span></div></div>
+        <div class="ev-stat"><div class="v" data-e="cu_test_y"></div><div class="l">YOLO-NAS on the same images (its own test split)</div><div class="s">median <span data-e="cu_test_ym"></span></div></div>
+        <div class="ev-stat"><div class="v" data-e="cu_all_u"></div><div class="l">U-Net on every image from courts it never saw</div><div class="s"><span data-e="cu_all_n"></span> images, <span data-e="cu_all_v"></span> courts</div></div>
+        <div class="ev-stat"><div class="v" data-e="cu_uv_y"></div><div class="l">YOLO-NAS on the U-Net validation courts</div><div class="s">U-Net there: <span data-e="cu_uv_u"></span> · <span data-e="cu_uv_n"></span> images</div></div>
+      </div>
+      <div class="proof" data-proof="court"></div>
+      <h3 class="sep">Two-way test: each model on the other's images</h3>
+      <div class="table-wrap"><table id="evCourtTW"></table></div>
+      <h3>U-Net on every YOLO-NAS split (U-Net never saw these courts)</h3>
+      <div class="table-wrap"><table id="evCourtSplits"></table></div>
+      <h3>Per court, on the test split (frames OK / images)</h3>
+      <div class="table-wrap"><table id="evCourtVenue"></table></div>
+      <div class="callout compact"><p><b>Our match videos have no court labels</b>, so on the <span data-e="cu_vid"></span> unseen videos we can only show what each model draws (below) and compare the two models with each other, not score them.</p></div>
+      <h3 class="sep">Evidence frames: labelled courts</h3>
+      <div class="ev-gallery" data-stills="court"></div>
+      <h3>All 22 U-Net points and the lines the camera draws</h3>
+      <div class="ev-gallery" data-stills="court22"></div>
+      <div class="clips" data-clips="court_unet22_8,court_unet22_singapore,court_yolonas_8"></div>
+    </div>
+
+    <!-- ------------------------------------------------ PLAYERS -->
+    <div class="sub" data-subpage="players">
+      <p class="kicker">Models 3–5 · people</p><h2 class="h-sec">Players (YOLO26-s v2), pose (yolo26m-pose), racket (YOLO26-s v2)</h2><p class="lede" style="font-size:18px">Boxes the two players, keeps them as P1 and P2, and adds a skeleton and the racket head. HitNet uses all of these as input.</p>
+      <dl class="spec">
+        <div><dt>Players v2</dt><dd>YOLO26-s fine-tuned on squash players at 640 px, confidence 0.25, the two best boxes kept</dd></div>
+        <div><dt>Pose</dt><dd>yolo26m-pose at 640 px, 17 keypoints. Scored against the larger yolo26x-pose at 960 px (the "teacher")</dd></div>
+        <div><dt>Racket v2</dt><dd>YOLO26-s racket-head detector at 1280 px</dd></div>
+        <div><dt>Scoring rule</dt><dd>A labelled box is found at IoU ≥ 0.5 (one to one). Frame OK = every player found and no extra box. Pose: PCK at 0.05 × player height</dd></div>
+      </dl>
+      <div class="ev-stats">
+        <div class="ev-stat"><div class="v" data-e="pl_acc"></div><div class="l">frames OK: both players, nothing extra</div><div class="s"><span data-e="pl_frames"></span> frames · 28 unseen bursts</div></div>
+        <div class="ev-stat"><div class="v" data-e="pl_prec"></div><div class="l">precision of player boxes</div><div class="s"><span data-e="pl_tp"></span> found · <span data-e="pl_fp"></span> extra</div></div>
+        <div class="ev-stat"><div class="v" data-e="pl_rec"></div><div class="l">recall: labelled players found</div><div class="s"><span data-e="pl_fn"></span> missed of <span data-e="pl_lab"></span> · IoU <span data-e="pl_iou"></span></div></div>
+        <div class="ev-stat"><div class="v" data-e="po_pck"></div><div class="l">pose keypoints agreeing with the teacher</div><div class="s"><span data-e="po_players"></span> players · arms <span data-e="po_arms"></span></div></div>
+      </div>
+      <div class="proof" data-proof="players"></div>
+      <h3 class="sep">Frame by frame: players</h3>
+      <div class="strip-tools"><div data-legend="players"></div></div>
+      <p class="note-mini">One row per unseen burst; one column per labelled frame. Hover any frame for its number and verdict.</p>
+      <div class="strips" data-strips="players"></div>
+      <div class="table-wrap"><table id="evPlVid"></table></div>
+      <h3 class="sep">Racket: validation result only</h3>
+      <p>The racket model has no labels on our unseen test videos, so this is its <b>validation</b> score (<span data-e="rk_img"></span> images, <span data-e="rk_box"></span> rackets), not a test result. It is reported so its input to HitNet is documented.</p>
+      <div class="ev-stats">
+        <div class="ev-stat"><div class="v" data-e="rk_ap"></div><div class="l">AP at IoU 0.5</div><div class="s">validation set</div></div>
+        <div class="ev-stat"><div class="v" data-e="rk_f1"></div><div class="l">best F1 (confidence <span data-e="rk_conf"></span>)</div><div class="s">precision <span data-e="rk_p"></span> · recall <span data-e="rk_r"></span></div></div>
+        <div class="ev-stat"><div class="v" data-e="rk_ms"></div><div class="l">median time per image</div><div class="s">1280 px</div></div>
+      </div>
+      <h3 class="sep">Evidence frames</h3>
+      <div class="ev-gallery" data-stills="players"></div>
+      <div class="clips" data-clips="players_pose_singapore"></div>
+    </div>
+
+    <!-- ------------------------------------------------ STRIKER -->
+    <div class="sub" data-subpage="striker">
+      <p class="kicker">Models 6–7 · hits and turns</p><h2 class="h-sec">HitNet v3 + hit recovery + squash rule engine</h2><p class="lede" style="font-size:18px">HitNet decides who hit the ball and when. The rule engine turns hits into the striker: the player whose turn it is.</p>
+      <dl class="spec">
+        <div><dt>HitNet v3</dt><dd>84 features per player per frame (box, pose, ball, wrists, racket, opponent) → 1×1 conv to 96 channels → 4 residual dilated 1-D conv blocks (≈ ±15 frames) → P(hit) per frame. 5 seeds averaged</dd></div>
+        <div><dt>Training targets</dt><dd>1 at a labelled hit, 0.5 at ±1 frame, 0 elsewhere; unsure contacts ignored. Flip and crop augmentation</dd></div>
+        <div><dt>Hit recovery</dt><dd>Between hits more than 2 s apart, the opponent's highest peak ≥ 0.3 × threshold becomes a hit (squash hits alternate)</dd></div>
+        <div><dt>Rule engine</dt><dd>States: rally not started → ball to front wall → return due → rally ending. Striker = opponent of the last hitter</dd></div>
+      </dl>
+      <h3>How we tested it</h3>
+      <p>On <span data-e="st_videos"></span> unseen bursts, a person marked every hit and who made it. A labelled hit counts as found if a predicted hit by the same player falls 10 frames before to 4 frames after it. <b>Striker accuracy</b> is over live-play frames: after a hit by X, the right answer is X's opponent.</p>
+      <div class="ev-stats">
+        <div class="ev-stat"><div class="v" data-e="st_acc"></div><div class="l">live-play frames with the right striker</div><div class="s"><span data-e="st_frames"></span> frames · no striker <span data-e="st_none"></span></div></div>
+        <div class="ev-stat"><div class="v"><span data-e="st_found"></span><small> / <span data-e="st_hits"></span></small></div><div class="l">labelled hits found</div><div class="s"><span data-e="st_right"></span> with the right hitter</div></div>
+        <div class="ev-stat"><div class="v" data-e="st_false"></div><div class="l">predicted hits with no labelled hit</div><div class="s">mostly bounces near a player</div></div>
+        <div class="ev-stat"><div class="v" data-e="st_acc_ex"></div><div class="l">striker accuracy without clips 5 and 8</div><div class="s">those two chose the threshold</div></div>
+      </div>
+      <div class="proof" data-proof="striker"></div>
+      <h3 class="sep">Frame by frame</h3>
+      <div class="strip-tools"><div data-legend="striker"></div></div>
+      <p class="note-mini">One row per burst; live-play frames only, on the video's own frame axis. Hover any frame for its number and verdict.</p>
+      <div class="strips" data-strips="striker"></div>
+      <h3>Why frames were wrong</h3>
+      <div class="table-wrap"><table id="evStCause"></table></div>
+      <h3>Per burst</h3>
+      <div class="table-wrap"><table id="evStVid"></table></div>
+      <h3 class="sep">Evidence frames</h3>
+      <div class="ev-gallery" data-stills="striker"></div>
+      <div class="clips" data-clips="striker_12"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ EVIDENCE -->
+<section class="page" data-page="evidence">
+  <div class="wrap page-head">
+    <p class="kicker">December 2026 · method and files</p>
+    <h1>Evidence: how everything was scored</h1>
+    <p class="lede">Every number on the Pipeline and Models pages comes from the files listed here. They were produced by the evaluation run of 9 December 2026 and copied to this site unchanged.</p>
+  </div>
+  <div class="wrap prose">
+    <h2>Rules we followed</h2>
+    <ul>
+      <li><b>Unseen footage only.</b> Every test video comes from a match no model in the pipeline was trained on. Clips 5 and 8 chose the striker threshold, so the striker is also reported without them.</li>
+      <li><b>Test sets fixed before scoring.</b> The sets and the rules were written down before any score of this run was seen. Each model's one-time test was not repeated after tuning.</li>
+      <li><b>Existing labels only.</b> No new labels were made for this evaluation. A frame with no label for a stage is not scored for that stage (grey in the timelines).</li>
+      <li><b>Frame by frame.</b> Every scored frame is a row in a CSV with its verdict, so any number can be recounted from the files.</li>
+      <li><b>Pose is agreement, not accuracy.</b> There are no human keypoint labels, so pose is compared with a larger teacher model.</li>
+      <li><b>Court on our videos is not scored.</b> Our match videos have no court labels; the court models are scored on labelled court photos instead.</li>
+    </ul>
+    <h2>Verdicts, per stage</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Stage</th><th>Correct</th><th>Errors</th></tr></thead>
+      <tbody>
+        <tr><td>Ball</td><td>point within 20 px of the click; or no point when there is no ball</td><td>wrong (&gt; 20 px) · missed (no point) · false (point on a no-ball frame)</td></tr>
+        <tr><td>Players</td><td>every labelled player found at IoU ≥ 0.5 and no extra box</td><td>missed player · extra or misplaced box</td></tr>
+        <tr><td>Pose</td><td>keypoint within 0.05 × player height of the teacher's</td><td>player not OK when fewer keypoints agree</td></tr>
+        <tr><td>Hits</td><td>predicted hit by the same player, 10 frames before to 4 after</td><td>missed hit · unmatched (false) hit · wrong hitter</td></tr>
+        <tr><td>Striker</td><td>on a live-play frame, the system names the labelled striker</td><td>cause: false hit · missed hit · wrong hitter · delay · rule engine · rally ended</td></tr>
+        <tr><td>Court</td><td>every labelled visible corner within 20 px</td><td>any corner farther away, or missing</td></tr>
+      </tbody></table></div>
+    <h2>Reports and data</h2>
+    <p>PDF reports (one per model, the integrated run, and both court comparisons) and the raw frame-by-frame files.</p>
+    <div data-library></div>
   </div>
 </section>
 
@@ -433,7 +683,7 @@
 
     <div class="credit-box sep">
       <div><span class="kicker">Original pipeline</span><h3>Amudhan Manimaran</h3><p>Built the 3D trajectory pipeline on a TrackNetV2 detector: camera calibration from court landmarks, gravity-and-drag physics, the free / floor / front-wall flight models, the 3D court view and the overlay video.</p></div>
-      <div><span class="kicker">Port and extension</span><h3>Sanjay Kumar</h3><p>Ported the pipeline from TrackNetV2 to our TrackNetV1 (v5) detector, added automatic calibration from a new court-keypoint model, reworked the 3D engine, and evaluated it on 20 new broadcast videos and on clips with human ball marks.</p></div>
+      <div><span class="kicker">Port and extension</span><h3>Sanjay Kumar S</h3><p>Ported the pipeline from TrackNetV2 to our TrackNetV1 (v5) detector, added automatic calibration from a new court-keypoint model, reworked the 3D engine, and evaluated it on 20 new broadcast videos and on clips with human ball marks.</p></div>
     </div>
 
     <h2 class="h-sec sep">Why 3D matters</h2>
@@ -611,7 +861,7 @@
 
     <div class="sub prose" data-subpage="threed">
       <h2>3D pipeline</h2>
-      <p>The original pipeline was built by <b>Amudhan Manimaran</b> on a TrackNetV2 detector (<code>3D_Pipeline/AN_Track.ipynb</code>, kept unchanged as the reference). <b>Sanjay Kumar</b> ported it to TrackNetV1 v5 and extended it (<code>3D_Pipeline/squash3d/</code>). The v5 ball model is only read: its weights and detections are hashed before and after every run, and the 3D stage never writes to them.</p>
+      <p>The original pipeline was built by <b>Amudhan Manimaran</b> on a TrackNetV2 detector (<code>3D_Pipeline/AN_Track.ipynb</code>, kept unchanged as the reference). <b>Sanjay Kumar S</b> ported it to TrackNetV1 v5 and extended it (<code>3D_Pipeline/squash3d/</code>). The v5 ball model is only read: its weights and detections are hashed before and after every run, and the 3D stage never writes to them.</p>
       <div class="flow"><span>v5 direct detections (u, v)</span><span>court keypoints → camera</span><span>repeated-frame check</span><span>flight growing</span><span>physics fit, 5 hypotheses</span><span>wall-sliding check</span><span>3D table, court, overlay</span></div>
 
       <h3>1 · Camera model and automatic calibration</h3>
@@ -719,12 +969,12 @@
     <h2 class="h-sec sep">The team</h2>
     <div class="team pro-team">
       <article class="person pro">
-        <div class="pro-photo"><img src="media/team/sanjay.jpg" alt="Sanjay Kumar" loading="lazy" width="460" height="460"></div>
+        <div class="pro-photo"><img src="media/team/sanjay.jpg" alt="Sanjay Kumar S" loading="lazy" width="460" height="460"></div>
         <div class="pro-body">
-          <p class="kicker">Ball detection · 3D port · documentation</p>
-          <h3>Sanjay Kumar</h3>
-          <dl class="kv"><div><dt>Roll no.</dt><dd>RA2311026010321</dd></div></dl>
-          <p class="role">Ball detection model (TrackNetV1 v3 → v5), data, training and evaluation; ported the 3D pipeline from TrackNetV2 to TrackNetV1 and extended it (automatic calibration, v2 engine); this documentation</p>
+          <p class="kicker">Ball detection · integrated pipeline · evaluation</p>
+          <h3>Sanjay Kumar S</h3>
+          <dl class="kv"><div><dt>Reg. no.</dt><dd>RA2311026010321</dd></div><div><dt>Course</dt><dd>4th year, B.Tech CSE (AIML)</dd></div><div><dt>College</dt><dd>SRM University, Kattankulathur</dd></div></dl>
+          <p class="role">Ball detection model (TrackNetV1 v3 → v6h + post-filter), data, training and evaluation; ported the 3D pipeline to TrackNetV1 and extended it; players, pose and racket integration; HitNet, hit recovery and the striker rule engine; the integrated pipeline, its frame-by-frame evaluation and this documentation</p>
           <div class="links">
           <a href="https://github.com/Sanjay1712KSK" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
           <a href="https://sanjay1712ksk.github.io/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg>Portfolio</a>
@@ -736,9 +986,10 @@
       <article class="person pro">
         <div class="pro-photo"><img src="media/team/amudhan.png" alt="Amudhan Manimaran" loading="lazy" width="460" height="460"></div>
         <div class="pro-body">
-          <p class="kicker">3D trajectory pipeline · TrackNetV2</p>
+          <p class="kicker">3D trajectory pipeline · court keypoints</p>
           <h3>Amudhan Manimaran</h3>
-          <p class="role">Original 3D trajectory pipeline (camera calibration, physics solver, 3D court and overlay) and the TrackNetV2 work</p>
+          <dl class="kv"><div><dt>Reg. no.</dt><dd>RA2311026010580</dd></div><div><dt>Course</dt><dd>4th year, B.Tech CSE (AIML)</dd></div><div><dt>College</dt><dd>SRM University, Kattankulathur</dd></div></dl>
+          <p class="role">Original 3D trajectory pipeline (camera calibration, physics solver, 3D court and overlay), the TrackNetV2 work, and the two 3D court keypoint models (U-Net and YOLO-NAS) used in the two integrated pipeline runs</p>
           <div class="links">
           <a href="https://github.com/AmudhanManimaran" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
           <a href="https://amudhanmanimaran.github.io/Portfolio/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg>Portfolio</a>
@@ -748,13 +999,20 @@
       </article>
     </div>
 
+    <h2 class="h-sec sep">Project guides</h2>
+    <div class="credits">
+      <div class="c"><div class="r">Project guide · SRM University</div><h3>A. Maheshwari</h3><p>SRM University, Kattankulathur</p></div>
+      <div class="c"><div class="r">Project guide · SRM University</div><h3>Prince Chelladurai</h3><p>SRM University, Kattankulathur</p></div>
+      <div class="c"><div class="r">Project guide · Incedo</div><h3>Harshvardhan Matta</h3><p>Incedo</p></div>
+    </div>
+
     <div class="grid2 sep">
       <div class="card-plain feature"><span class="f-ic" aria-hidden="true">◎</span><h3>Prepared for Incedo</h3><p>This squash-ball detection project, a computer-vision problem, was carried out for Incedo. It covers the detection model, its evaluation, and the groundwork for 3D tracking, player detection and stroke detection.</p></div>
       <div class="card-plain feature"><span class="f-ic" aria-hidden="true">✦</span><h3>Repository access</h3><p>This repository is public only for a short period, so that our mentor can review this documentation. It will then be made private again. Whether it becomes public again will be decided only after formal communication from Incedo.</p></div>
     </div>
     <div class="callout">
       <h3>Ownership and use</h3>
-      <p>The code, trained model weights, the training sequences and labels we rebuilt and marked, the evaluation results and this documentation are the original work of Sanjay Kumar and Amudhan Manimaran, prepared for Incedo. <b>All rights reserved.</b> They may not be copied, reused or redistributed without permission.</p>
+      <p>The code, trained model weights, the training sequences and labels we rebuilt and marked, the evaluation results and this documentation are the original work of Sanjay Kumar S and Amudhan Manimaran, prepared for Incedo. <b>All rights reserved.</b> They may not be copied, reused or redistributed without permission.</p>
       <p><b>What this site contains.</b> Documentation, results and rendered demonstration videos only. The source code, the trained model weights and the training data are <b>not</b> part of this documentation repository and stay private.</p>
       <p>Third-party material remains the property of its owners and is used here only for research and demonstration under its licence. No ownership of it is claimed. This includes the open-source datasets (Roboflow Universe projects and CVBASE'06, University of Ljubljana), the broadcast match footage, and the original TrackNet method.</p>
     </div>
@@ -772,7 +1030,8 @@
 
 <footer class="foot">
   <div class="wrap foot-row">
-    <span>© 2026 Sanjay Kumar &amp; Amudhan Manimaran · Prepared for Incedo · All rights reserved for original work</span>
+    <span>© 2026 Sanjay Kumar S (RA2311026010321) &amp; Amudhan Manimaran (RA2311026010580) · 4th year CSE (AIML), SRM University, Kattankulathur · Prepared for Incedo · All rights reserved for original work</span>
+    <span class="muted">Guides: A. Maheshwari and Prince Chelladurai (SRM) · Harshvardhan Matta (Incedo)</span>
     <span class="muted">Every number on this site was measured and is generated from the project's result files.</span>
     <a class="foot-gh" href="https://github.com/Sanjay1712KSK/IncedoSquashBallDetectionDocumentation" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Check out this documentation on GitHub</a>
   </div>
@@ -790,5 +1049,7 @@
 <script src="assets/app.js"></script>
 <script src="assets/explain.js"></script>
 <script src="assets/motion.js"></script>
+<script src="assets/evaldata.js"></script>
+<script src="assets/pipeline.js"></script>
 </body>
 </html>

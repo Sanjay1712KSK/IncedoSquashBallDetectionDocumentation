@@ -1,0 +1,223 @@
+{
+ "model": "players v2 (YOLO26-s fine-tuned), imgsz 640, conf 0.25",
+ "L5_all": {
+  "frames": 158,
+  "players_labelled": 312,
+  "raw": {
+   "tp": 281,
+   "fp": 13,
+   "fn": 31,
+   "precision": 0.95578231292517,
+   "recall": 0.9006410256410257,
+   "frame_accuracy": 0.7784810126582279
+  },
+  "top2": {
+   "tp": 281,
+   "fp": 13,
+   "fn": 31,
+   "precision": 0.95578231292517,
+   "recall": 0.9006410256410257,
+   "frame_accuracy": 0.7784810126582279
+  },
+  "top2_mean_iou": 0.7264556962025317
+ },
+ "L5_overlap_frames": {
+  "frames": 140,
+  "players_labelled": 280,
+  "raw": {
+   "tp": 252,
+   "fp": 8,
+   "fn": 28,
+   "precision": 0.9692307692307692,
+   "recall": 0.9,
+   "frame_accuracy": 0.8
+  },
+  "top2": {
+   "tp": 252,
+   "fp": 8,
+   "fn": 28,
+   "precision": 0.9692307692307692,
+   "recall": 0.9,
+   "frame_accuracy": 0.8
+  },
+  "top2_mean_iou": 0.7271714285714286
+ },
+ "L5_clear_frames": {
+  "frames": 18,
+  "players_labelled": 32,
+  "raw": {
+   "tp": 29,
+   "fp": 5,
+   "fn": 3,
+   "precision": 0.8529411764705882,
+   "recall": 0.90625,
+   "frame_accuracy": 0.6111111111111112
+  },
+  "top2": {
+   "tp": 29,
+   "fp": 5,
+   "fn": 3,
+   "precision": 0.8529411764705882,
+   "recall": 0.90625,
+   "frame_accuracy": 0.6111111111111112
+  },
+  "top2_mean_iou": 0.7208888888888889
+ },
+ "per_venue": {
+  "Cairo": {
+   "frames": 15,
+   "players_labelled": 30,
+   "raw": {
+    "tp": 25,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.9615384615384616,
+    "recall": 0.8333333333333334,
+    "frame_accuracy": 0.6666666666666666
+   },
+   "top2": {
+    "tp": 25,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.9615384615384616,
+    "recall": 0.8333333333333334,
+    "frame_accuracy": 0.6666666666666666
+   },
+   "top2_mean_iou": 0.7305333333333333
+  },
+  "Chicago": {
+   "frames": 105,
+   "players_labelled": 207,
+   "raw": {
+    "tp": 191,
+    "fp": 10,
+    "fn": 16,
+    "precision": 0.9502487562189055,
+    "recall": 0.9227053140096618,
+    "frame_accuracy": 0.819047619047619
+   },
+   "top2": {
+    "tp": 191,
+    "fp": 10,
+    "fn": 16,
+    "precision": 0.9502487562189055,
+    "recall": 0.9227053140096618,
+    "frame_accuracy": 0.819047619047619
+   },
+   "top2_mean_iou": 0.7254095238095237
+  },
+  "Paris": {
+   "frames": 15,
+   "players_labelled": 30,
+   "raw": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.8333333333333334,
+    "frame_accuracy": 0.6666666666666666
+   },
+   "top2": {
+    "tp": 25,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "recall": 0.8333333333333334,
+    "frame_accuracy": 0.6666666666666666
+   },
+   "top2_mean_iou": 0.7026000000000001
+  },
+  "Singapore": {
+   "frames": 23,
+   "players_labelled": 45,
+   "raw": {
+    "tp": 40,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.9523809523809523,
+    "recall": 0.8888888888888888,
+    "frame_accuracy": 0.7391304347826086
+   },
+   "top2": {
+    "tp": 40,
+    "fp": 2,
+    "fn": 5,
+    "precision": 0.9523809523809523,
+    "recall": 0.8888888888888888,
+    "frame_accuracy": 0.7391304347826086
+   },
+   "top2_mean_iou": 0.7441304347826088
+  }
+ },
+ "squashai_benchmark_latest": [
+  {
+   "date": "2026-11-26T09:34:21",
+   "set": "squashai",
+   "images": 1107,
+   "players": 2188,
+   "floor_homography": 823,
+   "rows": [
+    {
+     "weights": "outputs\\runs\\yolo26_players\\players_s_v1\\weights\\best.pt",
+     "variant": "raw",
+     "precision": 0.9562010142923006,
+     "recall": 0.9478976234003657,
+     "mAP50": 0.9680536265551075,
+     "mAP50_95": 0.6282116952772424,
+     "false_positives": 95,
+     "missed": 114
+    },
+    {
+     "weights": "outputs\\runs\\yolo26_players\\players_s_v1\\weights\\best.pt",
+     "variant": "top2_conf",
+     "precision": 0.9862101759391345,
+     "recall": 0.9478976234003657,
+     "mAP50": 0.9725539117265773,
+     "mAP50_95": 0.6719660685801934,
+     "false_positives": 29,
+     "missed": 114
+    },
+    {
+     "weights": "outputs\\runs\\yolo26_players\\players_s_v1\\weights\\best.pt",
+     "variant": "court_reject",
+     "precision": 0.9861376673040153,
+     "recall": 0.9428702010968921,
+     "mAP50": 0.9699666043966086,
+     "mAP50_95": 0.6704873735711305,
+     "false_positives": 29,
+     "missed": 125
+    },
+    {
+     "weights": "outputs\\runs\\yolo26_players\\players_s_v2\\weights\\best.pt",
+     "variant": "raw",
+     "precision": 0.9565217391304348,
+     "recall": 0.9552102376599635,
+     "mAP50": 0.9780983163227217,
+     "mAP50_95": 0.6389445318216453,
+     "false_positives": 95,
+     "missed": 98
+    },
+    {
+     "weights": "outputs\\runs\\yolo26_players\\players_s_v2\\weights\\best.pt",
+     "variant": "top2_conf",
+     "precision": 0.9933428435568236,
+     "recall": 0.9547531992687386,
+     "mAP50": 0.9767875140115625,
+     "mAP50_95": 0.6738495073688673,
+     "false_positives": 14,
+     "missed": 99
+    },
+    {
+     "weights": "outputs\\runs\\yolo26_players\\players_s_v2\\weights\\best.pt",
+     "variant": "court_reject",
+     "precision": 0.9937769267592149,
+     "recall": 0.9488117001828154,
+     "mAP50": 0.973973300923011,
+     "mAP50_95": 0.6721195775358275,
+     "false_positives": 13,
+     "missed": 112
+    }
+   ]
+  }
+ ]
+}

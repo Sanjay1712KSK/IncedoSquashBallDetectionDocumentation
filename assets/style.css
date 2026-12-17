@@ -1,4 +1,4 @@
-/* Squash Ball Tracking documentation site. Gold on black / cream; Space Grotesk + Inter + JetBrains Mono. */
+/* Squash Ball Tracking documentation site. Gold on black / cream; Fraunces + Manrope + IBM Plex Mono. */
 :root{
   --paper:#fbf8ef; --paper-2:#f3eddc; --card:#fffdf6; --ink:#16130b; --ink-2:#4f4938; --ink-3:#7c745d;
   --rule:#e6ddc4; --rule-2:#efe8d4; --accent:#b45309; --accent-ink:#92400e; --accent-2:#d97706; --v5:#d97706; --orig:#c4bba3;
@@ -7,8 +7,8 @@
   --grad-text:linear-gradient(120deg,#92400e 0%,#c2410c 40%,#d97706 100%);
   --on-grad:#1a1405;
   --glow-a:rgba(245,158,11,.16); --glow-b:rgba(250,204,21,.12); --glow-c:rgba(180,83,9,.08);
-  --serif:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; --r:12px; --ease:cubic-bezier(.2,.7,.2,1);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; --r:12px; --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){

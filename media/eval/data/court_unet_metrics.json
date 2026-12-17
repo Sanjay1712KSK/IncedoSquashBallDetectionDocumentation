@@ -1,0 +1,263 @@
+{
+ "model": "U-Net court keypoints (CourtNet, courtkp_v2, 22 points): current default",
+ "test_images": 112,
+ "same_test_set_as": "outputs/court_nas/eval (YOLO-NAS-Pose M)",
+ "conf": 0.35,
+ "point_ok_px": [
+  10,
+  20
+ ],
+ "calibrated_images": 112,
+ "raw_points_0to3": {
+  "points_labelled": 448,
+  "points_given": 341,
+  "within_10px": 0.7611607142857143,
+  "within_20px": 0.7611607142857143,
+  "median_err_px": 1.5739560900909675,
+  "mean_err_px": 1.7338519514471153,
+  "per_point": {
+   "front wall left top": {
+    "labelled": 112,
+    "given": 68,
+    "within_20px": 0.6071428571428571,
+    "median_err_px": 1.5178164178628428
+   },
+   "front wall right top": {
+    "labelled": 112,
+    "given": 86,
+    "within_20px": 0.7678571428571429,
+    "median_err_px": 1.5691194206994754
+   },
+   "front wall right bottom": {
+    "labelled": 112,
+    "given": 92,
+    "within_20px": 0.8214285714285714,
+    "median_err_px": 1.6392064868384524
+   },
+   "front wall left bottom": {
+    "labelled": 112,
+    "given": 95,
+    "within_20px": 0.8482142857142857,
+    "median_err_px": 1.601257053253591
+   }
+  }
+ },
+ "raw_all_8": {
+  "points_labelled": 896,
+  "points_given": 571,
+  "within_10px": 0.5970982142857143,
+  "within_20px": 0.625,
+  "median_err_px": 2.055490991964941,
+  "mean_err_px": 3.5739611742346815,
+  "per_point": {
+   "front wall left top": {
+    "labelled": 112,
+    "given": 68,
+    "within_20px": 0.6071428571428571,
+    "median_err_px": 1.5178164178628428
+   },
+   "front wall right top": {
+    "labelled": 112,
+    "given": 86,
+    "within_20px": 0.7678571428571429,
+    "median_err_px": 1.5691194206994754
+   },
+   "front wall right bottom": {
+    "labelled": 112,
+    "given": 92,
+    "within_20px": 0.8214285714285714,
+    "median_err_px": 1.6392064868384524
+   },
+   "front wall left bottom": {
+    "labelled": 112,
+    "given": 95,
+    "within_20px": 0.8482142857142857,
+    "median_err_px": 1.601257053253591
+   },
+   "left side wall top": {
+    "labelled": 112,
+    "given": 66,
+    "within_20px": 0.5892857142857143,
+    "median_err_px": 3.9782261039455307
+   },
+   "right side wall top": {
+    "labelled": 112,
+    "given": 49,
+    "within_20px": 0.42857142857142855,
+    "median_err_px": 5.445863775652853
+   },
+   "left side wall bottom": {
+    "labelled": 112,
+    "given": 63,
+    "within_20px": 0.48214285714285715,
+    "median_err_px": 3.9637516708439713
+   },
+   "right side wall bottom": {
+    "labelled": 112,
+    "given": 52,
+    "within_20px": 0.45535714285714285,
+    "median_err_px": 4.09370785753362
+   }
+  }
+ },
+ "calibrated_all_8": {
+  "points_labelled": 896,
+  "points_given": 896,
+  "within_10px": 0.8850446428571429,
+  "within_20px": 0.9810267857142857,
+  "median_err_px": 3.3449125486131335,
+  "mean_err_px": 4.7450291858769065,
+  "per_point": {
+   "front wall left top": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 1.5833683188909213
+   },
+   "front wall right top": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 1.8996556553466533
+   },
+   "front wall right bottom": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 2.184986953343789
+   },
+   "front wall left bottom": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 2.291669594588762
+   },
+   "left side wall top": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 0.9107142857142857,
+    "median_err_px": 8.424531425044002
+   },
+   "right side wall top": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 0.9375,
+    "median_err_px": 8.443308058234662
+   },
+   "left side wall bottom": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 4.932207422942474
+   },
+   "right side wall bottom": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 5.215075975896912
+   }
+  }
+ },
+ "calibrated_points_0to3": {
+  "points_labelled": 448,
+  "points_given": 448,
+  "within_10px": 1.0,
+  "within_20px": 1.0,
+  "median_err_px": 1.9682572905985554,
+  "mean_err_px": 2.101758282517753,
+  "per_point": {
+   "front wall left top": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 1.5833683188909213
+   },
+   "front wall right top": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 1.8996556553466533
+   },
+   "front wall right bottom": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 2.184986953343789
+   },
+   "front wall left bottom": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 2.291669594588762
+   }
+  }
+ },
+ "calibrated_points_4to7": {
+  "points_labelled": 448,
+  "points_given": 448,
+  "within_10px": 0.7700892857142857,
+  "within_20px": 0.9620535714285714,
+  "median_err_px": 5.786127137017942,
+  "mean_err_px": 7.388300089236059,
+  "per_point": {
+   "left side wall top": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 0.9107142857142857,
+    "median_err_px": 8.424531425044002
+   },
+   "right side wall top": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 0.9375,
+    "median_err_px": 8.443308058234662
+   },
+   "left side wall bottom": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 4.932207422942474
+   },
+   "right side wall bottom": {
+    "labelled": 112,
+    "given": 112,
+    "within_20px": 1.0,
+    "median_err_px": 5.215075975896912
+   }
+  }
+ },
+ "frame_accuracy_calibrated_20px": 0.9017857142857143,
+ "frame_accuracy_raw_pts0to3_20px": 0.017857142857142856,
+ "frame_accuracy_raw_all8_20px": 0.017857142857142856,
+ "per_venue_frame_accuracy_calibrated": {
+  "venue013": [
+   16,
+   16
+  ],
+  "venue014": [
+   5,
+   16
+  ],
+  "venue02": [
+   16,
+   16
+  ],
+  "venue020": [
+   16,
+   16
+  ],
+  "venue033": [
+   16,
+   16
+  ],
+  "venue043": [
+   16,
+   16
+  ],
+  "venue045": [
+   16,
+   16
+  ]
+ },
+ "note": "test images are 640 x 640 stretched; U-Net resizes to 512 x 288 (16:9) itself; the camera fit uses the image stretched back to 1138 x 640 (16:9 assumed); errors are measured in the 640 x 640 space like YOLO-NAS."
+}

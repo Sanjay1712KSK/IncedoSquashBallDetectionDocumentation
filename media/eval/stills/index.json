@@ -1,0 +1,534 @@
+{
+ "court": [
+  {
+   "image": "venue014_m01_c01_f02_jpg",
+   "venue": "venue014",
+   "unet_ok": true,
+   "yolonas_ok": false,
+   "src": "media/eval/stills/court/venue014_m01_c01_f02_jpg.jpg"
+  },
+  {
+   "image": "venue014_m01_c02_f02_jpg",
+   "venue": "venue014",
+   "unet_ok": true,
+   "yolonas_ok": false,
+   "src": "media/eval/stills/court/venue014_m01_c02_f02_jpg.jpg"
+  },
+  {
+   "image": "venue014_m01_c02_f04_jpg",
+   "venue": "venue014",
+   "unet_ok": true,
+   "yolonas_ok": false,
+   "src": "media/eval/stills/court/venue014_m01_c02_f04_jpg.jpg"
+  },
+  {
+   "image": "venue013_m01_c01_f01_jpg",
+   "venue": "venue013",
+   "unet_ok": true,
+   "yolonas_ok": true,
+   "src": "media/eval/stills/court/venue013_m01_c01_f01_jpg.jpg"
+  },
+  {
+   "image": "venue013_m01_c01_f02_jpg",
+   "venue": "venue013",
+   "unet_ok": true,
+   "yolonas_ok": true,
+   "src": "media/eval/stills/court/venue013_m01_c01_f02_jpg.jpg"
+  },
+  {
+   "image": "venue014_m01_c01_f01_jpg",
+   "venue": "venue014",
+   "unet_ok": false,
+   "yolonas_ok": false,
+   "src": "media/eval/stills/court/venue014_m01_c01_f01_jpg.jpg"
+  },
+  {
+   "image": "venue014_m01_c01_f03_jpg",
+   "venue": "venue014",
+   "unet_ok": false,
+   "yolonas_ok": false,
+   "src": "media/eval/stills/court/venue014_m01_c01_f03_jpg.jpg"
+  }
+ ],
+ "court22": [
+  {
+   "video": "8",
+   "frame": 300,
+   "src": "media/eval/stills/court22/8_300.jpg"
+  },
+  {
+   "video": "Match_005_Burst_100",
+   "frame": 200,
+   "src": "media/eval/stills/court22/Match_005_Burst_100_200.jpg"
+  },
+  {
+   "video": "Match_010_Burst_R119",
+   "frame": 60,
+   "src": "media/eval/stills/court22/Match_010_Burst_R119_60.jpg"
+  },
+  {
+   "video": "20",
+   "frame": 400,
+   "src": "media/eval/stills/court22/20_400.jpg"
+  }
+ ],
+ "ball": [
+  {
+   "video": "Match_005_Burst_025",
+   "venue": "Singapore",
+   "frame": 72,
+   "label": "ball",
+   "verdict": "correct",
+   "error_px": "4.5",
+   "model": "DETECTED",
+   "src": "media/eval/stills/ball/Match_005_Burst_025_72.jpg"
+  },
+  {
+   "video": "Match_005_Burst_025",
+   "venue": "Singapore",
+   "frame": 1362,
+   "label": "ball",
+   "verdict": "correct",
+   "error_px": "9.5",
+   "model": "DETECTED",
+   "src": "media/eval/stills/ball/Match_005_Burst_025_1362.jpg"
+  },
+  {
+   "video": "8",
+   "venue": "Egypt Open",
+   "frame": 286,
+   "label": "ball",
+   "verdict": "correct",
+   "error_px": "2.8",
+   "model": "DETECTED",
+   "src": "media/eval/stills/ball/8_286.jpg"
+  },
+  {
+   "video": "20",
+   "venue": "Australian Open",
+   "frame": 185,
+   "label": "ball",
+   "verdict": "correct",
+   "error_px": "1.4",
+   "model": "DETECTED",
+   "src": "media/eval/stills/ball/20_185.jpg"
+  },
+  {
+   "video": "Match_005_Burst_057",
+   "venue": "Singapore",
+   "frame": 1203,
+   "label": "ball",
+   "verdict": "wrong",
+   "error_px": "163.3",
+   "model": "DETECTED",
+   "src": "media/eval/stills/ball/Match_005_Burst_057_1203.jpg"
+  },
+  {
+   "video": "8",
+   "venue": "Egypt Open",
+   "frame": 1332,
+   "label": "ball",
+   "verdict": "wrong",
+   "error_px": "244.1",
+   "model": "DETECTED",
+   "src": "media/eval/stills/ball/8_1332.jpg"
+  },
+  {
+   "video": "Match_005_Burst_025",
+   "venue": "Singapore",
+   "frame": 83,
+   "label": "ball",
+   "verdict": "missed",
+   "error_px": null,
+   "model": "NO DETECTION",
+   "src": "media/eval/stills/ball/Match_005_Burst_025_83.jpg"
+  },
+  {
+   "video": "Match_005_Burst_057",
+   "venue": "Singapore",
+   "frame": 73,
+   "label": "ball",
+   "verdict": "missed",
+   "error_px": null,
+   "model": "NO DETECTION",
+   "src": "media/eval/stills/ball/Match_005_Burst_057_73.jpg"
+  },
+  {
+   "video": "Match_005_Burst_057",
+   "venue": "Singapore",
+   "frame": 1225,
+   "label": "ball",
+   "verdict": "missed",
+   "error_px": null,
+   "model": "NO DETECTION",
+   "src": "media/eval/stills/ball/Match_005_Burst_057_1225.jpg"
+  },
+  {
+   "video": "Match_005_Burst_057",
+   "venue": "Singapore",
+   "frame": 348,
+   "label": "no ball",
+   "verdict": "false",
+   "error_px": null,
+   "model": "DETECTED",
+   "src": "media/eval/stills/ball/Match_005_Burst_057_348.jpg"
+  },
+  {
+   "video": "Match_005_Burst_057",
+   "venue": "Singapore",
+   "frame": 364,
+   "label": "no ball",
+   "verdict": "false",
+   "error_px": null,
+   "model": "DETECTED",
+   "src": "media/eval/stills/ball/Match_005_Burst_057_364.jpg"
+  },
+  {
+   "video": "Match_005_Burst_025",
+   "venue": "Singapore",
+   "frame": 709,
+   "label": "no ball",
+   "verdict": "correct",
+   "error_px": null,
+   "model": "NO DETECTION",
+   "src": "media/eval/stills/ball/Match_005_Burst_025_709.jpg"
+  }
+ ],
+ "players": [
+  {
+   "video": "Match_004_Burst_010",
+   "venue": "Cairo",
+   "frame": 7,
+   "verdict": "OK",
+   "iou": "0.771",
+   "pose": [
+    {
+     "verdict": "OK",
+     "pck": 1.0
+    },
+    {
+     "verdict": "OK",
+     "pck": 1.0
+    }
+   ],
+   "src": "media/eval/stills/players/Match_004_Burst_010_7.jpg"
+  },
+  {
+   "video": "Match_006_Burst_008",
+   "venue": "Chicago",
+   "frame": 142,
+   "verdict": "OK",
+   "iou": "0.871",
+   "pose": [
+    {
+     "verdict": "OK",
+     "pck": 1.0
+    },
+    {
+     "verdict": "OK",
+     "pck": 1.0
+    }
+   ],
+   "src": "media/eval/stills/players/Match_006_Burst_008_142.jpg"
+  },
+  {
+   "video": "Match_006_Burst_008",
+   "venue": "Chicago",
+   "frame": 306,
+   "verdict": "OK",
+   "iou": "0.747",
+   "pose": [
+    {
+     "verdict": "OK",
+     "pck": 0.867
+    },
+    {
+     "verdict": "OK",
+     "pck": 1.0
+    }
+   ],
+   "src": "media/eval/stills/players/Match_006_Burst_008_306.jpg"
+  },
+  {
+   "video": "Match_006_Burst_008",
+   "venue": "Chicago",
+   "frame": 482,
+   "verdict": "OK",
+   "iou": "0.777",
+   "pose": [
+    {
+     "verdict": "OK",
+     "pck": 0.846
+    },
+    {
+     "verdict": "OK",
+     "pck": 1.0
+    }
+   ],
+   "src": "media/eval/stills/players/Match_006_Burst_008_482.jpg"
+  },
+  {
+   "video": "Match_004_Burst_064",
+   "venue": "Cairo",
+   "frame": 50,
+   "verdict": "missed player",
+   "iou": "0.899",
+   "pose": [
+    {
+     "verdict": "no teacher pose (not scored)",
+     "pck": null
+    },
+    {
+     "verdict": "OK",
+     "pck": 0.929
+    }
+   ],
+   "src": "media/eval/stills/players/Match_004_Burst_064_50.jpg"
+  },
+  {
+   "video": "Match_006_Burst_008",
+   "venue": "Chicago",
+   "frame": 489,
+   "verdict": "missed player",
+   "iou": "0.753",
+   "pose": [
+    {
+     "verdict": "OK",
+     "pck": 0.833
+    },
+    {
+     "verdict": "no teacher pose (not scored)",
+     "pck": null
+    }
+   ],
+   "src": "media/eval/stills/players/Match_006_Burst_008_489.jpg"
+  },
+  {
+   "video": "Match_004_Burst_010",
+   "venue": "Cairo",
+   "frame": 512,
+   "verdict": "extra/misplaced box",
+   "iou": "0.779",
+   "pose": [
+    {
+     "verdict": "no teacher pose (not scored)",
+     "pck": null
+    },
+    {
+     "verdict": "OK",
+     "pck": 1.0
+    }
+   ],
+   "src": "media/eval/stills/players/Match_004_Burst_010_512.jpg"
+  },
+  {
+   "video": "Match_006_Burst_008",
+   "venue": "Chicago",
+   "frame": 315,
+   "verdict": "extra/misplaced box",
+   "iou": "0.779",
+   "pose": [
+    {
+     "verdict": "no teacher pose (not scored)",
+     "pck": null
+    },
+    {
+     "verdict": "OK",
+     "pck": 1.0
+    }
+   ],
+   "src": "media/eval/stills/players/Match_006_Burst_008_315.jpg"
+  }
+ ],
+ "striker": [
+  {
+   "video": "5",
+   "venue": "Egypt Open",
+   "frame": 50,
+   "truth": "P1",
+   "system": "P1",
+   "verdict": "correct",
+   "cause": null,
+   "phase": "RETURN_DUE",
+   "src": "media/eval/stills/striker/5_50.jpg"
+  },
+  {
+   "video": "20",
+   "venue": "Australian Open",
+   "frame": 686,
+   "truth": "P2",
+   "system": "P2",
+   "verdict": "correct",
+   "cause": null,
+   "phase": "RETURN_DUE",
+   "src": "media/eval/stills/striker/20_686.jpg"
+  },
+  {
+   "video": "Match_005_Burst_109",
+   "venue": "Singapore",
+   "frame": 1173,
+   "truth": "P1",
+   "system": "P1",
+   "verdict": "correct",
+   "cause": null,
+   "phase": "RETURN_DUE",
+   "src": "media/eval/stills/striker/Match_005_Burst_109_1173.jpg"
+  },
+  {
+   "video": "Match_005_Burst_042",
+   "venue": "Singapore",
+   "frame": 1175,
+   "truth": "P2",
+   "system": "P2",
+   "verdict": "correct",
+   "cause": null,
+   "phase": "BALL_TO_FRONT_WALL",
+   "src": "media/eval/stills/striker/Match_005_Burst_042_1175.jpg"
+  },
+  {
+   "video": "8",
+   "venue": "Egypt Open",
+   "frame": 294,
+   "truth": "P2",
+   "system": "P1",
+   "verdict": "wrong",
+   "cause": "false_hit",
+   "phase": "BALL_TO_FRONT_WALL",
+   "src": "media/eval/stills/striker/8_294.jpg"
+  },
+  {
+   "video": "Match_005_Burst_062",
+   "venue": "Singapore",
+   "frame": 183,
+   "truth": "P1",
+   "system": "none named",
+   "verdict": "wrong",
+   "cause": "false_hit",
+   "phase": "RALLY_ENDED",
+   "src": "media/eval/stills/striker/Match_005_Burst_062_183.jpg"
+  },
+  {
+   "video": "5",
+   "venue": "Egypt Open",
+   "frame": 188,
+   "truth": "P2",
+   "system": "P1",
+   "verdict": "wrong",
+   "cause": "missed_hit",
+   "phase": "RETURN_DUE",
+   "src": "media/eval/stills/striker/5_188.jpg"
+  },
+  {
+   "video": "Match_005_Burst_109",
+   "venue": "Singapore",
+   "frame": 238,
+   "truth": "P2",
+   "system": "none named",
+   "verdict": "wrong",
+   "cause": "missed_hit",
+   "phase": "RALLY_ENDED",
+   "src": "media/eval/stills/striker/Match_005_Burst_109_238.jpg"
+  },
+  {
+   "video": "8",
+   "venue": "Egypt Open",
+   "frame": 1416,
+   "truth": "P1",
+   "system": "P2",
+   "verdict": "wrong",
+   "cause": "wrong_hitter",
+   "phase": "BALL_TO_FRONT_WALL",
+   "src": "media/eval/stills/striker/8_1416.jpg"
+  },
+  {
+   "video": "5",
+   "venue": "Egypt Open",
+   "frame": 47,
+   "truth": "P1",
+   "system": "none named",
+   "verdict": "wrong",
+   "cause": "delay",
+   "phase": "RALLY_NOT_STARTED",
+   "src": "media/eval/stills/striker/5_47.jpg"
+  },
+  {
+   "video": "12",
+   "venue": "Australian Open",
+   "frame": 813,
+   "truth": "P2",
+   "system": "none named",
+   "verdict": "wrong",
+   "cause": "rally_ended",
+   "phase": "RALLY_ENDED",
+   "src": "media/eval/stills/striker/12_813.jpg"
+  },
+  {
+   "video": "5",
+   "venue": "Egypt Open",
+   "frame": 465,
+   "truth": "P2",
+   "system": "P1",
+   "verdict": "wrong",
+   "cause": "engine",
+   "phase": "BALL_TO_FRONT_WALL",
+   "src": "media/eval/stills/striker/5_465.jpg"
+  }
+ ],
+ "integrated": [
+  {
+   "video": "8",
+   "venue": "Egypt Open",
+   "frame": 253,
+   "ball": "correct",
+   "players": null,
+   "striker": "OK",
+   "truth": "P1",
+   "system": "P1",
+   "src": "media/eval/stills/integrated/8_253.jpg"
+  },
+  {
+   "video": "8",
+   "venue": "Egypt Open",
+   "frame": 603,
+   "ball": "correct",
+   "players": null,
+   "striker": "OK",
+   "truth": "P1",
+   "system": "P1",
+   "src": "media/eval/stills/integrated/8_603.jpg"
+  },
+  {
+   "video": "8",
+   "venue": "Egypt Open",
+   "frame": 1304,
+   "ball": "correct",
+   "players": null,
+   "striker": "OK",
+   "truth": "P1",
+   "system": "P1",
+   "src": "media/eval/stills/integrated/8_1304.jpg"
+  },
+  {
+   "video": "20",
+   "venue": "Australian Open",
+   "frame": 165,
+   "ball": "correct",
+   "players": null,
+   "striker": "WRONG (delay)",
+   "truth": "P1",
+   "system": "P2",
+   "src": "media/eval/stills/integrated/20_165.jpg"
+  },
+  {
+   "video": "Match_005_Burst_021",
+   "venue": "Singapore",
+   "frame": 34,
+   "ball": null,
+   "players": "OK",
+   "striker": "WRONG (delay)",
+   "truth": "P2",
+   "system": null,
+   "src": "media/eval/stills/integrated/Match_005_Burst_021_34.jpg"
+  }
+ ]
+}
